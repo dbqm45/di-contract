@@ -6,7 +6,7 @@ policy, triage recommendation, reconstruction, design links, and the event envel
 type). The detailed description, in Polish, is in [`contract/README.md`](contract/README.md); the Decision Record
 file format is in [`contract/decision-record.md`](contract/decision-record.md).
 
-Current version: **0.21.1** (`contract/contract.json`).
+Current version: **0.27.0** (`contract/contract.json`).
 
 ## Where it came from
 
@@ -46,6 +46,6 @@ new contract version.
   every difference. Run it after a product release or a pin change, then update `suite.yaml`.
 - Tests of the check: `uv run --with 'pyyaml>=6' --with pytest python -m pytest -q tools/test_check_suite.py`.
 
-Suite release 2026.11 (checked live on 2026-11-22): DI Decision 0.10.0 and DI Agent Factory 22.8.0 on contract
-0.15.1; DI Definition 0.1.64 and DI Release 0.2.69 on 0.14.0 (behind, inside the compatible range); DI Release
-Control 0.7.3 and DI Channels 0.0.0 do not use the contract.
+Suite release 2026.11 (checked live on 2026-11-30): every product that exchanges contract events pins 0.27.0 —
+DI Decision 0.10.0, DI Agent Factory 24.27.0, DI Definition 0.1.73, DI Release 0.2.75, DI Identity 0.1.13; DI Release
+Control 0.7.6 and DI Channels 0.0.0 do not use the contract.
