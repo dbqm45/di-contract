@@ -37,16 +37,16 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.74
+    version: 0.1.77
     version_source: { file: package.json, kind: package-json }
-    contract: 0.27.0
+    contract: 0.29.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
     pin: { file: scripts/pdi-contract.json, kind: json-sets-max }
 
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.75
+    version: 0.2.78
     version_source: { file: package.json, kind: package-json }
     contract: 0.27.0
     # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.27.0.schema.json).
@@ -55,23 +55,23 @@ products:
   - id: di-release-control
     name: DI Release Control
     repo: dbqm45/evdt-shipscope-flags
-    version: 0.7.6
+    version: 0.7.8
     version_source: { file: package.json, kind: package-json }
     # Nie wymienia zdarzeń kontraktu; ma własny kontrakt dla serwisów (docs/sdk-api.md).
 
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.0
+    version: 0.1.1
     version_source: { file: package.json, kind: package-json }
     # Nie używa kontraktu: przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API).
 
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.15
+    version: 0.1.23
     version_source: { file: package.json, kind: package-json }
-    contract: 0.27.0
+    contract: 0.29.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
 
