@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-11-30
+  date: 2026-12-01
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.28.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -23,13 +23,13 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.27.0
+    contract: 0.28.0
     pin: { file: tools/contract-pin.json, kind: json-version }
 
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 24.27.0
+    version: 24.29.0
     version_source: { kind: tag }
     contract: 0.27.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -37,7 +37,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.73
+    version: 0.1.74
     version_source: { file: package.json, kind: package-json }
     contract: 0.27.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -62,23 +62,32 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.0.0
+    version: 0.1.0
     version_source: { file: package.json, kind: package-json }
     # Nie używa kontraktu: przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API).
 
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.13
+    version: 0.1.15
     version_source: { file: package.json, kind: package-json }
     contract: 0.27.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
 
 # Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
+  - id: di-quality
+    name: DI Quality
+    repo: dbqm45/qa-platform
+    version: 0.1.0
+    version_source: { file: pyproject.toml, kind: pyproject }
+    contract: 0.28.0
+    pin: { file: tools/contract-pin.json, kind: json-version }
+
 links:
   - { from: di-agent-factory, to: di-decision, events: [gate.requested, metric.breached, run.started, run.progress, run.finished, decision.recorded] }
   - { from: di-definition, to: di-decision, events: [gate.requested, readiness.changed, decision.recorded] }
   - { from: di-decision, to: di-definition, events: [gate.decided] }
   - { from: di-release, to: di-decision, events: [release.stage_changed, feature.released] }
+  - { from: di-quality, to: di-decision, events: [tests.completed] }
   - { from: di-agent-factory, to: di-definition, files: [reconstruction.schema.json] }
