@@ -29,7 +29,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 24.29.0
+    version: 24.34.0
     version_source: { kind: tag }
     contract: 0.27.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -75,7 +75,6 @@ products:
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
 
-# Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
@@ -84,6 +83,7 @@ products:
     contract: 0.28.0
     pin: { file: tools/contract-pin.json, kind: json-version }
 
+# Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
 links:
   - { from: di-agent-factory, to: di-decision, events: [gate.requested, metric.breached, run.started, run.progress, run.finished, decision.recorded] }
   - { from: di-definition, to: di-decision, events: [gate.requested, readiness.changed, decision.recorded] }
