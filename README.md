@@ -49,3 +49,9 @@ new contract version.
 Suite release 2026.11 (checked live on 2026-11-30): every product that exchanges contract events pins 0.27.0 —
 DI Decision 0.10.0, DI Agent Factory 24.27.0, DI Definition 0.1.73, DI Release 0.2.75, DI Identity 0.1.13; DI Release
 Control 0.7.6 and DI Channels 0.0.0 do not use the contract.
+## Product context for design work
+
+[`PRODUCT.md`](PRODUCT.md) (in Polish) says who the suite's applications are for, the question each one answers, the
+design principles, voice, constraints and anti-patterns. Design work on any application's interface starts from it; the
+look itself lives in the shared design system. It lives outside `contract/`, so editing it needs no new contract
+version.
