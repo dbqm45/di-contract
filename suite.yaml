@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-01
+  date: 2026-12-06
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.32.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -23,15 +23,15 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.28.0
+    contract: 0.32.0
     pin: { file: tools/contract-pin.json, kind: json-version }
 
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 24.36.0
+    version: 24.37.0
     version_source: { kind: tag }
-    contract: 0.27.0
+    contract: 0.32.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
 
   - id: di-definition
@@ -46,9 +46,9 @@ products:
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.79
+    version: 0.2.80
     version_source: { file: package.json, kind: package-json }
-    contract: 0.27.0
+    contract: 0.32.0
     # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.27.0.schema.json).
     pin: { file: server/schemas, kind: schema-filename }
 
@@ -62,11 +62,11 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.1
+    version: 0.1.5
     version_source: { file: package.json, kind: package-json }
-    contract: 0.31.0
+    contract: 0.32.0
     pin: { file: tools/contract-pin.json, kind: json-version }
-    # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported (pin dochodzi z wydaniem DI Channels).
+    # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported.
 
   - id: di-identity
     name: DI Identity
@@ -82,7 +82,7 @@ products:
     repo: dbqm45/qa-platform
     version: 0.1.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.28.0
+    contract: 0.32.0
     pin: { file: tools/contract-pin.json, kind: json-version }
 
 # Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
