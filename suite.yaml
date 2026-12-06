@@ -11,7 +11,7 @@ suite:
   release: "2026.11"
   date: 2026-12-01
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
-  contract: 0.29.0
+  contract: 0.31.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
   # historii w contract/README.md; DI Release przeszło z 0.4.0 na 0.14.0 po porównaniu schematów, krok 4 planu).
   # Przypięcie spoza zakresu [contract_compatible_from, contract] jest błędem.
@@ -64,7 +64,9 @@ products:
     repo: dbqm45/di-channels
     version: 0.1.1
     version_source: { file: package.json, kind: package-json }
-    # Nie używa kontraktu: przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API).
+    contract: 0.31.0
+    pin: { file: tools/contract-pin.json, kind: json-version }
+    # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported (pin dochodzi z wydaniem DI Channels).
 
   - id: di-identity
     name: DI Identity
@@ -90,4 +92,5 @@ links:
   - { from: di-decision, to: di-definition, events: [gate.decided] }
   - { from: di-release, to: di-decision, events: [release.stage_changed, feature.released] }
   - { from: di-quality, to: di-decision, events: [tests.completed] }
+  - { from: di-channels, to: di-decision, events: [problem.reported] }
   - { from: di-agent-factory, to: di-definition, files: [reconstruction.schema.json] }
