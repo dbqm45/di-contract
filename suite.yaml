@@ -37,7 +37,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.77
+    version: 0.1.78
     version_source: { file: package.json, kind: package-json }
     contract: 0.32.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -62,11 +62,11 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.5
+    version: 0.1.6
     version_source: { file: package.json, kind: package-json }
     contract: 0.32.0
     pin: { file: tools/contract-pin.json, kind: json-version }
-    # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported.
+    # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
 
   - id: di-identity
     name: DI Identity
@@ -92,5 +92,5 @@ links:
   - { from: di-decision, to: di-definition, events: [gate.decided] }
   - { from: di-release, to: di-decision, events: [release.stage_changed, feature.released] }
   - { from: di-quality, to: di-decision, events: [tests.completed] }
-  - { from: di-channels, to: di-decision, events: [problem.reported] }
+  - { from: di-channels, to: di-decision, events: [problem.reported, decision.recorded] }
   - { from: di-agent-factory, to: di-definition, files: [reconstruction.schema.json] }
