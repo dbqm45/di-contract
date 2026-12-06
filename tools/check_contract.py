@@ -16,7 +16,9 @@ What it checks (ported from pdi tests/test_contract.py, where the contract lived
   8. a decision's status is only recorded or superseded (0.23.0: reverted removed — undoing a decision is a new
      decision that supersedes it, decision-record.md §7);
   9. the problem and the triage recommendation have the same rejection reasons and the same no_code object, required
-     with rejection_reason no_code (0.24.0, DV7).
+     with rejection_reason no_code (0.24.0, DV7);
+ 10. the service catalog (0.33.0, AN4): service names are unique, depends_on names only services of the same
+     catalog and never the service itself, and a service name has the shape of applies_to.components.
 Exit code: 0 — consistent, 1 — a problem (each one listed). Prints nothing from the files beyond names and paths.
 """
 
@@ -109,6 +111,7 @@ def check() -> list[str]:
     problems += reversibility_problems()
     problems += applies_to_problems()
     problems += no_code_problems()
+    problems += catalog_problems()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -230,6 +233,47 @@ def no_code_problems() -> list[str]:
         out.append("triage-recommendation.schema.json: accepts rejection_reason no_code without no_code")
     good = {**base, "no_code": {"kind": "configuration", "how": "Set the tariff for a charger group in Settings."}}
     out += problems_in("triage-recommendation.schema.json", good, "no_code recommendation")
+    return out
+
+
+def catalog_reference_problems(catalog: dict[str, Any], where: str) -> list[str]:
+    """Reference check of a service catalog beyond its schema (0.33.0, AN4): names unique, each `depends_on` names a
+    service of the same catalog and never the service itself. Apps reading a catalog run the same rules."""
+    names = [s.get("name") for s in catalog.get("services", [])]
+    out = [f"{where}: service {n!r} listed more than once" for n in sorted({n for n in names if names.count(n) > 1})]
+    known = set(names)
+    for service in catalog.get("services", []):
+        for dep in service.get("depends_on", []):
+            if dep == service.get("name"):
+                out.append(f"{where}: service {dep!r} depends on itself")
+            elif dep not in known:
+                out.append(f"{where}: service {service.get('name')!r} depends on {dep!r}, which is not in the catalog")
+    return out
+
+
+def catalog_problems() -> list[str]:
+    """Service catalog (0.33.0, AN4): the example passes the reference rules, a service name is a component name of
+    `applies_to`, and the rules and the schema reject the broken variants (unknown or own dependency, duplicate name,
+    an e-mail on a person)."""
+    schema = load("service-catalog.schema.json")
+    component = load("decision.schema.json")["properties"]["applies_to"]["properties"]["components"]["items"]
+    out = []
+    if schema["$defs"]["name"]["pattern"] != component["pattern"]:
+        out.append("service-catalog.schema.json: the service name pattern differs from applies_to.components")
+    sample = load("examples/service-catalog.json")
+    out += catalog_reference_problems(sample, "examples/service-catalog.json")
+    first = sample["services"][0]
+    broken = {
+        "unknown dependency": [{**first, "depends_on": ["no-such-service"]}],
+        "own dependency": [{**first, "depends_on": [first["name"]]}],
+        "duplicate name": [first, first],
+    }
+    for label, services in broken.items():
+        if not catalog_reference_problems({**sample, "services": services}, label):
+            out.append(f"catalog_reference_problems: accepts a catalog with {label}")
+    with_email = {**sample, "services": [{**first, "owner": {**first["owner"], "email": "anna@example.com"}}]}
+    if not problems_in("service-catalog.schema.json", with_email, "owner with e-mail"):
+        out.append("service-catalog.schema.json: accepts an e-mail on a person (DI3)")
     return out
 
 
