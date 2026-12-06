@@ -39,7 +39,7 @@ products:
     repo: dbqm45/ci_for_sdlc
     version: 0.1.77
     version_source: { file: package.json, kind: package-json }
-    contract: 0.29.0
+    contract: 0.32.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
     pin: { file: scripts/pdi-contract.json, kind: json-sets-max }
 
@@ -71,9 +71,9 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.23
+    version: 0.1.24
     version_source: { file: package.json, kind: package-json }
-    contract: 0.29.0
+    contract: 0.32.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
 
