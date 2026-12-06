@@ -62,7 +62,7 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.6
+    version: 0.1.7
     version_source: { file: package.json, kind: package-json }
     contract: 0.32.0
     pin: { file: tools/contract-pin.json, kind: json-version }
