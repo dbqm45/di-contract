@@ -23,7 +23,7 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.34.0
+    contract: 0.35.0
     pin: { file: tools/contract-pin.json, kind: json-version }
 
   - id: di-agent-factory
@@ -83,19 +83,22 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.25
+    version: 0.1.26
     version_source: { file: package.json, kind: package-json }
     contract: 0.34.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
+    # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
+    # dla `qa login`.
 
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
     version: 0.1.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.34.0
+    contract: 0.35.0
     pin: { file: tools/contract-pin.json, kind: json-version }
+    # `qa login` / `qa whoami` / `qa logout` przez DI Identity; `qa test` wysyła `started_by` (kontrakt 0.35.0).
 
 # Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
 links:
