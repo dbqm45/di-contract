@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-06
+  date: 2026-12-07
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.34.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -23,7 +23,7 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.33.0
+    contract: 0.34.0
     pin: { file: tools/contract-pin.json, kind: json-version }
 
   - id: di-agent-factory
@@ -46,11 +46,12 @@ products:
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.81
+    version: 0.2.82
     version_source: { file: package.json, kind: package-json }
-    contract: 0.32.0
-    # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.27.0.schema.json). Przypięcie liczy się po
-    # kopii schematu zdarzeń (0.32.0); od 0.2.81 czyta też katalog usług AN4 z kopii service-catalog.v0.33.0.
+    contract: 0.33.0
+    # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.33.0.schema.json). Przypięcie liczy się po
+    # kopii schematu zdarzeń; od 0.2.82 wszystkie kopie (zdarzenia, plan wydania, podsumowanie połączeń, katalog
+    # usług AN4) są z 0.33.0.
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
@@ -63,11 +64,12 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.7
+    version: 0.1.8
     version_source: { file: package.json, kind: package-json }
     contract: 0.32.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
+    # Od 0.1.8 przypomnienie gate.waiting idzie do osób z pola `to` (model operacyjny pdi, N1), inaczej do zatwierdzającego.
 
   - id: di-identity
     name: DI Identity
