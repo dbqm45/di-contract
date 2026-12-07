@@ -64,13 +64,14 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.9
+    version: 0.1.10
     version_source: { file: package.json, kind: package-json }
     contract: 0.32.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
     # Od 0.1.8 przypomnienie gate.waiting idzie do osób z pola `to` (model operacyjny pdi, N1), inaczej do zatwierdzającego.
     # Od 0.1.9 znaczniki „już wysłane” są w katalogu DI_CHANNELS_STATE_DIR (wolumen), wspólnym dla replik i trwałym po restarcie.
+    # Od 0.1.10 propozycja decyzji dla odpowiedzi w wątku ocenia ją z wcześniejszymi wiadomościami wątku (krótka zgoda daje decyzję wątku).
 
   - id: di-identity
     name: DI Identity
