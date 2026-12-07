@@ -29,15 +29,16 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 24.40.0
+    version: 24.41.0
     version_source: { kind: tag }
     contract: 0.34.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
+    # Od 24.41.0 mode-pdi czyta skrzynkę i kopię decyzji suity z API pdi (`PDI_URL`, token z `TF_PDI_TOKEN_CMD`, DA4).
 
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.84
+    version: 0.1.85
     version_source: { file: package.json, kind: package-json }
     contract: 0.34.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -46,6 +47,7 @@ products:
     # (decyzja `finding.defer` do pdi, zgodna z kontraktem 0.34.0) i „to też moje pytanie”.
     # 0.1.83: tabele z Confluence czytane z nagłówkami („Plan: Pro; Limit EU: 5”); 0.1.84: reguła AC-005 (próg
     # liczbowy bez scenariusza na granicy). Bez zmian w kontrakcie.
+    # 0.1.85: kopia indeksu decyzji z API pdi (`CI_PDI_URL`) własnym kontem usługowym (DA4).
 
   - id: di-release
     name: DI Release
@@ -83,13 +85,14 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.26
+    version: 0.1.27
     version_source: { file: package.json, kind: package-json }
     contract: 0.34.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
     # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
     # dla `qa login`.
+    # Od 0.1.27 role tylko dla kont usługowych (`serviceOnlyRoles`): `di-decision:decisions-reader` dla DI Definition.
 
   - id: di-quality
     name: DI Quality
