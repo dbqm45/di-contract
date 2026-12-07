@@ -37,11 +37,13 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.78
+    version: 0.1.82
     version_source: { file: package.json, kind: package-json }
     contract: 0.34.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
     pin: { file: scripts/pdi-contract.json, kind: json-sets-max }
+    # Od 0.1.82 refinement R2–R4: brzmienie pytania proponowane przez AI, łączenie pytań o to samo, odłożenie do daty
+    # (decyzja `finding.defer` do pdi, zgodna z kontraktem 0.34.0) i „to też moje pytanie”.
 
   - id: di-release
     name: DI Release
