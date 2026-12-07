@@ -29,9 +29,9 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 24.38.0
+    version: 24.39.0
     version_source: { kind: tag }
-    contract: 0.32.0
+    contract: 0.34.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
 
   - id: di-definition
@@ -39,19 +39,19 @@ products:
     repo: dbqm45/ci_for_sdlc
     version: 0.1.78
     version_source: { file: package.json, kind: package-json }
-    contract: 0.32.0
+    contract: 0.34.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
     pin: { file: scripts/pdi-contract.json, kind: json-sets-max }
 
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.82
+    version: 0.2.83
     version_source: { file: package.json, kind: package-json }
-    contract: 0.33.0
-    # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.33.0.schema.json). Przypięcie liczy się po
-    # kopii schematu zdarzeń; od 0.2.82 wszystkie kopie (zdarzenia, plan wydania, podsumowanie połączeń, katalog
-    # usług AN4) są z 0.33.0.
+    contract: 0.34.0
+    # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.34.0.schema.json). Przypięcie liczy się po
+    # kopii schematu zdarzeń; od 0.2.83 wszystkie kopie (zdarzenia, plan wydania, podsumowanie połączeń, katalog
+    # usług AN4) są z 0.34.0.
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
@@ -64,22 +64,23 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.11
+    version: 0.1.12
     version_source: { file: package.json, kind: package-json }
-    contract: 0.32.0
+    contract: 0.34.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
     # Od 0.1.8 przypomnienie gate.waiting idzie do osób z pola `to` (model operacyjny pdi, N1), inaczej do zatwierdzającego.
     # Od 0.1.9 znaczniki „już wysłane” są w katalogu DI_CHANNELS_STATE_DIR (wolumen), wspólnym dla replik i trwałym po restarcie.
     # Od 0.1.10 propozycja decyzji dla odpowiedzi w wątku ocenia ją z wcześniejszymi wiadomościami wątku (krótka zgoda daje decyzję wątku).
     # Od 0.1.11 w długim wątku kontekstem jest jego pierwsza wiadomość i najnowsze przed odpowiedzią (czytane stronami do odpowiedzi).
+    # Od 0.1.12 przypięty kontrakt 0.34.0.
 
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.24
+    version: 0.1.25
     version_source: { file: package.json, kind: package-json }
-    contract: 0.32.0
+    contract: 0.34.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
 
@@ -88,7 +89,7 @@ products:
     repo: dbqm45/qa-platform
     version: 0.1.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.32.0
+    contract: 0.34.0
     pin: { file: tools/contract-pin.json, kind: json-version }
 
 # Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
