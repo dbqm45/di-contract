@@ -91,7 +91,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.30
+    version: 0.1.31
     version_source: { file: package.json, kind: package-json }
     contract: 0.37.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -104,6 +104,7 @@ products:
     # `OPERATING_MODEL_SECRET_DI_DECISION`), edycja tylko z `di-decision:admin`.
     # Od 0.1.30 strona Channels: stan instalacji Slacka i ustawienia DI Channels przez jego API (AC4,
     # `CHANNELS_ADMIN_SECRET_DI_CHANNELS`), edycja z `di-admin:admin` i `di-channels:admin`.
+    # 0.1.31: organizacja szukana po aliasie, nie wyszukiwarką nazw Keycloak (alias spoza nazwy, np. `di`, dbqm45/di-identity#42).
 
   - id: di-quality
     name: DI Quality
