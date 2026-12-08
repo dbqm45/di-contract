@@ -74,9 +74,9 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.13
+    version: 0.1.14
     version_source: { file: package.json, kind: package-json }
-    contract: 0.34.0
+    contract: 0.37.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
     # Od 0.1.8 przypomnienie gate.waiting idzie do osób z pola `to` (model operacyjny pdi, N1), inaczej do zatwierdzającego.
@@ -85,13 +85,15 @@ products:
     # Od 0.1.11 w długim wątku kontekstem jest jego pierwsza wiadomość i najnowsze przed odpowiedzią (czytane stronami do odpowiedzi).
     # Od 0.1.12 przypięty kontrakt 0.34.0.
     # Od 0.1.13 „Summarize thread” czyta długi wątek stronami; model dostaje pierwszą wiadomość i najnowsze ze znacznikiem pominiętych.
+    # Od 0.1.14 ustawienia powiadomień (godziny ciszy, zatwierdzający zapasowy, obserwowane kanały, propozycje) w pliku
+    # na wolumenie; z `SUITE_ADMIN_SECRET` podpisane GET/PUT /api/suite/channels-settings dla konsoli (AC4, 0.37.0).
 
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.29
+    version: 0.1.30
     version_source: { file: package.json, kind: package-json }
-    contract: 0.36.0
+    contract: 0.37.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
     # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
@@ -100,6 +102,8 @@ products:
     # Od 0.1.28 publiczny klient `di-agent-factory-cli` z device grant i sesją offline (24 h bezczynności, 14 dni) dla `tf login`.
     # Od 0.1.29 strona Operating model w Admin Console: model DI Decision przez API pdi (AC3,
     # `OPERATING_MODEL_SECRET_DI_DECISION`), edycja tylko z `di-decision:admin`.
+    # Od 0.1.30 strona Channels: stan instalacji Slacka i ustawienia DI Channels przez jego API (AC4,
+    # `CHANNELS_ADMIN_SECRET_DI_CHANNELS`), edycja z `di-admin:admin` i `di-channels:admin`.
 
   - id: di-quality
     name: DI Quality
