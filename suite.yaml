@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-07
+  date: 2026-12-08
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.36.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -23,9 +23,10 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.35.0
+    contract: 0.36.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
+    # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
 
   - id: di-agent-factory
     name: DI Agent Factory
@@ -88,15 +89,17 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.28
+    version: 0.1.29
     version_source: { file: package.json, kind: package-json }
-    contract: 0.34.0
+    contract: 0.36.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
     # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
     # dla `qa login`.
     # Od 0.1.27 role tylko dla kont usługowych (`serviceOnlyRoles`): `di-decision:decisions-reader` dla DI Definition.
     # Od 0.1.28 publiczny klient `di-agent-factory-cli` z device grant i sesją offline (24 h bezczynności, 14 dni) dla `tf login`.
+    # Od 0.1.29 strona Operating model w Admin Console: model DI Decision przez API pdi (AC3,
+    # `OPERATING_MODEL_SECRET_DI_DECISION`), edycja tylko z `di-decision:admin`.
 
   - id: di-quality
     name: DI Quality
