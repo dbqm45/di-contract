@@ -55,3 +55,10 @@ Control 0.7.6 and DI Channels 0.0.0 do not use the contract.
 design principles, voice, constraints and anti-patterns. Design work on any application's interface starts from it; the
 look itself lives in the shared design system. It lives outside `contract/`, so editing it needs no new contract
 version.
+
+## Design tokens
+
+[`design/`](design/README.md) holds the shared design system's tokens: `tokens.json` (the export, unchanged) and
+`tokens.css`, generated from it by `tools/build_tokens.py` with the variable names the design system's components use.
+Every application adopts the one look of the suite and loads this stylesheet; CI checks that `tokens.css` matches
+`tokens.json` and that text tokens keep WCAG AA contrast. Outside `contract/`: no contract version needed.

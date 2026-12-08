@@ -19,3 +19,5 @@ jobs:
       - run: uv run --with 'jsonschema>=4.23' python tools/check_contract.py
       - run: uv run --with 'pyyaml>=6' python tools/check_suite.py
       - run: uv run --with 'pyyaml>=6' --with pytest python -m pytest -q tools/test_check_suite.py
+      - run: uv run python tools/build_tokens.py --check
+      - run: uv run --with pytest python -m pytest -q tools/test_build_tokens.py
