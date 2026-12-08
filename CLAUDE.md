@@ -11,6 +11,8 @@ JSON schemas, examples and fixtures in `contract/`, and check scripts in `tools/
 - `suite.yaml` (outside `contract/`, no contract version needed) says which product versions and contract pins form
   a suite release; check it with `uv run --with 'pyyaml>=6' python tools/check_suite.py` (`--live` compares with the
   product repositories) and keep it in step after a product release or a pin change.
+- `design/` holds the suite's design tokens (outside `contract/`, no contract version): `tokens.css` is generated from
+  `tokens.json` by `uv run python tools/build_tokens.py`, never edited by hand; CI runs it with `--check`.
 - Never move or delete a `contract-v*` tag; `contract-release.yml` creates them on `main`.
 - Commits and pull request titles: Conventional Commits in English, imperative, no trailing period, at most 72
   characters. Work on a branch and open a pull request to `main`.

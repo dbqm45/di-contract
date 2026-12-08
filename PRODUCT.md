@@ -1,7 +1,7 @@
 # PRODUCT.md — Delivery Intelligence Suite
 
 Trwały kontekst produktu dla pracy projektowej nad interfejsami suity. Opisuje, dla kogo i po co są aplikacje, nie
-jak wyglądają (wygląd: „DI Suite Design System” i kanwa „DI Suite — wspólny design v3”). Stan: 2026-12-05, wydanie
+jak wyglądają (wygląd: „DI Suite Design System” i kanwa „DI Suite — wspólny design v3”, tokeny w [`design/`](design/README.md)). Stan: 2026-12-05, wydanie
 suity 2026.11.
 
 ## Czym jest suita
