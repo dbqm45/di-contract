@@ -113,6 +113,7 @@ def check() -> list[str]:
     problems += no_code_problems()
     problems += catalog_problems()
     problems += operating_model_check()
+    problems += channels_settings_check()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -311,6 +312,33 @@ def operating_model_check() -> list[str]:
         errors = list(Draft202012Validator(sub).iter_errors(data))
         if errors:
             out.append(f"operating-model.schema.json: $defs.{name} rejects the sample: {errors[0].message}")
+    return out
+
+
+def channels_settings_check() -> list[str]:
+    """The schema rejects the broken variants (an e-mail on the approver, hour 24, a private channel id); a sample
+    answer and update of the suite console pass `$defs.state` and `$defs.update` (0.37.0, AC4)."""
+    sample = load("examples/channels-settings.json")
+    out: list[str] = []
+    broken = {
+        "approver with e-mail": {**sample, "approver": {**sample["approver"], "email": "ola@example.com"}},
+        "hour 24": {**sample, "quiet_hours": {**sample["quiet_hours"], "until": 24}},
+        "private channel": {**sample, "watch": ["G0123ABCD"]},
+    }
+    for where, data in broken.items():
+        if not problems_in("channels-settings.schema.json", data, where):
+            out.append(f"channels-settings.schema.json: accepts {where}")
+    schema = load("channels-settings.schema.json")
+    settings = {k: v for k, v in sample.items() if k != "updated_at"}
+    state = {"organization": "ck-global", "settings": {**sample, "approver": None}, "managed": ["approver"],
+             "editable": True, "slack": {"state": "connected", "team": "CK Global", "missing_scopes": []},
+             "history": [{"at": sample["updated_at"], "by": sample["approver"]["name"], "what": "quiet hours"}]}
+    update = {"settings": settings, "base": sample["updated_at"], "by": sample["approver"], "what": "quiet hours"}
+    for name, data in (("state", state), ("update", update)):
+        sub = {**schema, "$ref": f"#/$defs/{name}"}
+        errors = list(Draft202012Validator(sub).iter_errors(data))
+        if errors:
+            out.append(f"channels-settings.schema.json: $defs.{name} rejects the sample: {errors[0].message}")
     return out
 
 
