@@ -112,6 +112,7 @@ def check() -> list[str]:
     problems += applies_to_problems()
     problems += no_code_problems()
     problems += catalog_problems()
+    problems += operating_model_check()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -274,6 +275,42 @@ def catalog_problems() -> list[str]:
     with_email = {**sample, "services": [{**first, "owner": {**first["owner"], "email": "anna@example.com"}}]}
     if not problems_in("service-catalog.schema.json", with_email, "owner with e-mail"):
         out.append("service-catalog.schema.json: accepts an e-mail on a person (DI3)")
+    return out
+
+
+def operating_model_problems(model: dict[str, Any], where: str) -> list[str]:
+    """Operating model (0.36.0, N1, AC3) beyond its schema: in each rule the deputy (own or the default one) is not
+    the decider of that rule (own or the default one). DI Decision and the suite console run the same rule."""
+    out = []
+    rules = [("(default)", model), *((f"types.{t}", own) for t, own in (model.get("types") or {}).items())]
+    for label, own in rules:
+        decider = own.get("decider") or model.get("decider") or {}
+        deputy = own["deputy"] if "deputy" in own else model.get("deputy")
+        if deputy and deputy.get("id") == decider.get("id"):
+            out.append(f"{where}: {label}: the deputy is the decider")
+    return out
+
+
+def operating_model_check() -> list[str]:
+    """The example passes the rule; the rule and the schema reject the broken variants (deputy = decider, an e-mail on
+    a person); a sample answer and update of the suite console pass `$defs.state` and `$defs.update`."""
+    sample = load("examples/operating-model.json")
+    out = operating_model_problems(sample, "examples/operating-model.json")
+    same = {**sample, "types": {"gate.b1": {"deputy": sample["decider"]}}}
+    if not operating_model_problems(same, "deputy = decider"):
+        out.append("operating_model_problems: accepts a deputy who is the decider")
+    with_email = {**sample, "decider": {**sample["decider"], "email": "ola@example.com"}}
+    if not problems_in("operating-model.schema.json", with_email, "decider with e-mail"):
+        out.append("operating-model.schema.json: accepts an e-mail on a person (DI3)")
+    schema = load("operating-model.schema.json")
+    state = {"organization": "ck-global", "model": sample, "editable": True, "types": ["gate.b3"],
+             "history": [{"at": sample["updated_at"], "by": sample["decider"]["name"], "what": "default rule"}]}
+    update = {"model": sample, "base": sample["updated_at"], "by": sample["decider"], "what": "default rule"}
+    for name, data in (("state", state), ("update", update)):
+        sub = {**schema, "$ref": f"#/$defs/{name}"}
+        errors = list(Draft202012Validator(sub).iter_errors(data))
+        if errors:
+            out.append(f"operating-model.schema.json: $defs.{name} rejects the sample: {errors[0].message}")
     return out
 
 
