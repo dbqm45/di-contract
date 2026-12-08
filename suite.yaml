@@ -25,15 +25,18 @@ products:
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.35.0
     pin: { file: tools/contract-pin.json, kind: json-version }
+    # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
 
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 24.41.0
+    version: 24.42.0
     version_source: { kind: tag }
     contract: 0.34.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
     # Od 24.41.0 mode-pdi czyta skrzynkę i kopię decyzji suity z API pdi (`PDI_URL`, token z `TF_PDI_TOKEN_CMD`, DA4).
+    # Od 24.42.0 `tf login` (kod urządzenia, sesja offline suity): mode-pdi bierze token z tej sesji, gdy nie ma
+    # `TF_PDI_TOKEN_CMD`.
 
   - id: di-definition
     name: DI Definition
@@ -85,7 +88,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.27
+    version: 0.1.28
     version_source: { file: package.json, kind: package-json }
     contract: 0.34.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -93,6 +96,7 @@ products:
     # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
     # dla `qa login`.
     # Od 0.1.27 role tylko dla kont usługowych (`serviceOnlyRoles`): `di-decision:decisions-reader` dla DI Definition.
+    # Od 0.1.28 publiczny klient `di-agent-factory-cli` z device grant i sesją offline (24 h bezczynności, 14 dni) dla `tf login`.
 
   - id: di-quality
     name: DI Quality
