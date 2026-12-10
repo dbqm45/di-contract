@@ -1,4 +1,4 @@
-"""Builds design/components.css from design/components/*.css and checks it and design/marks/*.svg.
+"""Builds design/components.css from design/components/*.css and checks it, the marks, the icons and the fonts.
 
     uv run python tools/build_components.py           # writes design/components.css
     uv run python tools/build_components.py --check   # exit 1 when components.css is not what the sources give (CI)
@@ -23,10 +23,19 @@ glyph, not text).
 
 Marks. design/marks/<client id>.svg are the application marks of the "DI Suite — wspólny design v3" canvas, shown as
 <img>. Each is checked: only shapes (no script, no link, no style), and only the colours of the mark family.
+
+Icons. design/icons/<name>.svg are the icons the shared classes need (the five states of dis-pill, the menu button,
+the chevron, the application grid, the AI spark). An application puts the file's content inline in its HTML, so the
+icon takes the colour of the text (currentColor). Each is checked: the one fixed root (24 by 24, stroked, no fill)
+and plain shapes with geometry only, so no icon carries a colour or anything that runs.
+
+Fonts. design/fonts/ holds Inter (variable, weights 100 to 900) as two woff2 subsets and its licence. The files are
+binary and nobody edits them, so the check is their SHA-256: a changed or swapped file fails until FONT_FILES says so.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -40,6 +49,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "design" / "components"
 TARGET = ROOT / "design" / "components.css"
 MARKS = ROOT / "design" / "marks"
+ICONS = ROOT / "design" / "icons"
+FONTS = ROOT / "design" / "fonts"
 # The order of the parts in components.css.
 PARTS = ("base", "shell", "popover", "controls", "content")
 HEADER = (
@@ -64,6 +75,27 @@ MARK_ATTRIBUTES = frozenset({
     "stroke-linecap", "stroke-linejoin", "stroke-dasharray", "stroke-opacity",
 })  # fmt: skip
 SVG_NS = "{http://www.w3.org/2000/svg}"
+
+# The icons of the shared classes: the states of dis-pill, then the shell's buttons and the label of dis-ai.
+# An application's own icons (its menu items) stay in the application.
+ICON_NAMES = frozenset({"ok", "progress", "waiting", "problem", "neutral", "menu", "chevron", "grid", "spark"})
+# The root of every icon, apart from xmlns: an application adds only width, height and aria-hidden when it inlines it.
+ICON_ROOT = {
+    "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor", "stroke-width": "2", "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+}  # fmt: skip
+ICON_SHAPES = {
+    "path": frozenset({"d"}),
+    "circle": frozenset({"cx", "cy", "r"}),
+    "rect": frozenset({"x", "y", "width", "height", "rx"}),
+}
+
+# Inter 4.001, variable (wght 100-900), in the latin and latin-ext subsets, and its licence (SIL OFL 1.1): SHA-256.
+FONT_FILES = {
+    "inter-latin.woff2": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+    "inter-latin-ext.woff2": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+    "OFL.txt": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+}
 
 VAR = re.compile(r"var\(\s*--([a-z0-9-]+)\s*\)")
 ONE_VAR = re.compile(r"^var\(--([a-z0-9-]+)\)$")
@@ -343,12 +375,65 @@ def check_marks(tokens: Tokens, directory: Path = MARKS) -> int:
     return len(found)
 
 
+def check_icon(name: str, text: str) -> None:
+    """One shared icon: the fixed root and plain shapes, so it takes the text colour and carries nothing else."""
+    if "<!" in text or "<?" in text:
+        raise ValueError(f"icons/{name}.svg: no doctype, entity, comment or processing instruction")
+    try:
+        root = ET.fromstring(text)
+    except ET.ParseError as err:
+        raise ValueError(f"icons/{name}.svg: not well-formed XML ({err})") from err
+    if root.tag != f"{SVG_NS}svg" or dict(root.attrib) != ICON_ROOT:
+        raise ValueError(f"icons/{name}.svg: the root is <svg xmlns=…> with exactly {ICON_ROOT}")
+    if len(root) == 0:
+        raise ValueError(f"icons/{name}.svg: no shape")
+    for el in root.iter():
+        tag = el.tag.removeprefix(SVG_NS)
+        if el is not root and (tag not in ICON_SHAPES or len(el)):
+            raise ValueError(f"icons/{name}.svg: <{tag}> is not allowed (only path, circle and rect under the root)")
+        if (el.text or "").strip() or (el.tail or "").strip():
+            raise ValueError(f"icons/{name}.svg: no text")
+        for attr in el.attrib if el is not root else ():
+            if attr not in ICON_SHAPES[tag]:
+                raise ValueError(f"icons/{name}.svg: attribute {attr!r} is not allowed on <{tag}> (geometry only)")
+
+
+def icon_shapes(text: str) -> str:
+    """What stands between <svg …> and </svg> in an icon file: what an application puts in its own <svg>."""
+    return text[text.index(">") + 1 : text.rindex("</svg>")]
+
+
+def check_icons(directory: Path = ICONS) -> int:
+    found = {p.stem for p in directory.glob("*.svg")}
+    others = sorted(p.name for p in directory.iterdir() if p.suffix != ".svg")
+    if found != ICON_NAMES or others:
+        missing, extra = sorted(ICON_NAMES - found), sorted(found - ICON_NAMES) + others
+        raise ValueError(f"design/icons/: missing {missing}, unexpected {extra}")
+    for name in sorted(found):
+        check_icon(name, (directory / f"{name}.svg").read_text(encoding="utf-8"))
+    return len(found)
+
+
+def check_fonts(directory: Path = FONTS) -> int:
+    """The font files and their licence are the listed ones, byte for byte. Returns the number of font files."""
+    found = {p.name for p in directory.iterdir()}
+    if found != set(FONT_FILES):
+        raise ValueError(f"design/fonts/: missing {sorted(set(FONT_FILES) - found)}, unexpected {sorted(found - set(FONT_FILES))}")
+    for name, expected in sorted(FONT_FILES.items()):
+        data = (directory / name).read_bytes()
+        if name.endswith(".woff2") and data[:4] != b"wOF2":
+            raise ValueError(f"fonts/{name}: not a woff2 file")
+        if hashlib.sha256(data).hexdigest() != expected:
+            raise ValueError(f"fonts/{name}: not the file FONT_FILES names (a new font file needs its SHA-256 there)")
+    return sum(name.endswith(".woff2") for name in found)
+
+
 def main(argv: list[str]) -> int:
     tokens = Tokens.load()
     try:
         sources = read_sources()
         css = build(sources, tokens)
-        marks = check_marks(tokens)
+        checked = f"{check_marks(tokens)} marks, {check_icons()} icons and {check_fonts()} font files checked"
     except ValueError as err:
         print(f"design/components: {err}", file=sys.stderr)
         return 1
@@ -361,10 +446,10 @@ def main(argv: list[str]) -> int:
         if not TARGET.exists() or TARGET.read_text(encoding="utf-8") != css:
             print("design/components.css is not what design/components/*.css give: run tools/build_components.py", file=sys.stderr)
             return 1
-        print(f"design/components.css matches design/components/*.css; {marks} marks checked")
+        print(f"design/components.css matches design/components/*.css; {checked}")
         return 0
     TARGET.write_text(css, encoding="utf-8")
-    print(f"wrote {TARGET.relative_to(ROOT)}; {marks} marks checked")
+    print(f"wrote {TARGET.relative_to(ROOT)}; {checked}")
     return 0
 
 
