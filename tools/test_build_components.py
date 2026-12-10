@@ -314,3 +314,22 @@ def test_c26_the_licence_is_inter_s_open_font_licence() -> None:
     licence = (bc.FONTS / "OFL.txt").read_text(encoding="utf-8")
     assert "The Inter Project Authors" in licence and "SIL Open Font License, Version 1.1" in licence
 
+
+def test_c27_the_menu_button_shows_only_where_the_menu_folds() -> None:
+    """The label carries dis-iconbtn and dis-menu-button: outside @media the rule that wins its display hides it."""
+    css = re.sub(r"/\*.*?\*/", "", bc.TARGET.read_text(encoding="utf-8"), flags=re.S)
+    media = re.compile(r"@media[^{]*\{((?:[^{}]*\{[^{}]*\})*)\s*\}")
+    on = {"dis-iconbtn", "dis-menu-button"}
+
+    def display(rules: list[bc.Rule]) -> str:
+        found = [
+            (r.selector.count("."), i, r.declarations["display"])
+            for i, r in enumerate(rules)
+            if "display" in r.declarations and re.fullmatch(r"(\.[a-z0-9_-]+)+", r.selector) and set(r.selector[1:].split(".")) <= on
+        ]
+        return max(found)[2]
+
+    wide = bc.parse(media.sub("", css))
+    assert display(wide) == "none"
+    folded = [r for block in media.findall(css) for r in bc.parse(block)]
+    assert display(wide + folded) == "flex"
