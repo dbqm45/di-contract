@@ -1,0 +1,76 @@
+/* ---------- Shell: sidebar on the canvas, the page in one white card ---------- */
+/* @surface canvas */
+.dis-shell { display: flex; min-height: 100vh; }
+.dis-sidebar { width: var(--sidebar-w); box-sizing: border-box; padding: 14px 10px; display: flex; flex-direction: column; gap: 22px; background: var(--canvas); color: var(--ink); flex: none; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.dis-sidebar__group { display: flex; flex-direction: column; gap: 2px; }
+.dis-sidebar__app { display: flex; align-items: center; gap: 10px; padding: 0 10px 10px; }
+.dis-sidebar__app-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.dis-sidebar__app-name { font-size: var(--text-label-size); font-weight: 600; }
+.dis-sidebar__app-code { font-size: var(--text-meta-size); color: var(--muted); }
+.dis-sidebar__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: 6px 12px 4px; }
+.dis-sidebar__label { padding: 6px 12px 4px; font-size: var(--text-meta-size); font-weight: 600; color: var(--muted); }
+.dis-sidebar__head .dis-sidebar__label { padding: 0; }
+.dis-sidebar__more { font-size: var(--text-meta-size); color: var(--muted); text-decoration: none; }
+.dis-sidebar__rule { height: 1px; background: var(--line); margin: 0 12px; }
+.dis-sidebar__spacer { flex: 1; }
+.dis-sidebar__user { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--frame); border: 1px solid var(--line); }
+.dis-sidebar__user-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.dis-sidebar__user-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dis-sidebar__user-role { font-size: var(--text-meta-size); color: var(--muted); }
+
+/* Workspace (or organization) at the top of the sidebar: a plain block, or the <summary> of a <details> menu. */
+.dis-ws { font: inherit; display: flex; align-items: center; gap: var(--space-3); width: 100%; box-sizing: border-box; padding: var(--space-2); border: 0; border-radius: var(--radius-md); background: transparent; color: var(--ink); text-align: left; }
+summary.dis-ws { cursor: pointer; }
+summary.dis-ws:hover { background: var(--nav-active); }
+.dis-ws svg { color: var(--muted); flex: none; }
+.dis-ws__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dis-ws__name { font-size: var(--text-lead-size); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dis-ws__org { font-size: var(--text-label-size); color: var(--muted); }
+
+/* Navigation item; with a logo and a state it is a row of the Connected section. */
+.dis-snav { display: flex; align-items: center; gap: var(--space-3); min-height: var(--control-h-min); padding: 8px 12px; box-sizing: border-box; border-radius: var(--radius-md); color: var(--ink); text-decoration: none; font-size: var(--text-lead-size); }
+.dis-snav svg { color: var(--ink-2); flex: none; }
+.dis-snav:hover { background: var(--hover); }
+.dis-snav.is-active { background: var(--nav-active); font-weight: 600; }
+.dis-snav.is-active svg { color: var(--ink); }
+.dis-snav__label { flex: 1; min-width: 0; }
+.dis-snav--tool { min-height: 32px; padding: 4px 12px; font-size: var(--text-body-size); }
+.dis-snav__logo { flex: none; width: 18px; height: 18px; }
+.dis-snav__state { font-size: var(--text-meta-size); color: var(--muted); white-space: nowrap; }
+.dis-snav.is-off .dis-snav__logo { filter: grayscale(1); opacity: .5; }
+.dis-snav.is-off .dis-snav__label { color: var(--muted); }
+
+/* @surface card */
+.dis-main { flex: 1; min-width: 0; padding: 10px 10px 10px 0; box-sizing: border-box; }
+.dis-page { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); min-height: calc(100vh - 20px); box-sizing: border-box; }
+.dis-topbar { display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: var(--card); border-bottom: 1px solid var(--line-soft); border-radius: var(--radius-xl) var(--radius-xl) 0 0; }
+.dis-crumbs { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dis-crumbs__sep { /* @decorative */ color: var(--mark-grey); margin: 0 4px; }
+.dis-crumbs__here { color: var(--ink); font-weight: 500; }
+.dis-topbar__right { margin-left: auto; display: flex; align-items: center; gap: 6px; flex: none; }
+.dis-content { padding: var(--space-6) var(--space-8) var(--space-12); max-width: 1120px; }
+
+/* A page outside the shell (sign-in refusal, confirmation of a destructive action): one framed card. */
+.dis-solo { max-width: 560px; margin: 12vh auto; padding: 0 var(--space-6); }
+
+/* The menu folds on a phone without script: <input type="checkbox" class="dis-menu-toggle"> before
+   .dis-sidebar__app, a <label class="dis-iconbtn dis-menu-button"> inside it, and the rest of the sidebar in .dis-menu. */
+.dis-menu { display: contents; }
+.dis-menu-toggle, .dis-menu-button { display: none; }
+/* A table wider than a phone scrolls inside its own box (give it tabindex="0" so it scrolls from the keyboard). */
+.dis-scroll { min-width: 0; }
+
+@media (max-width: 1023px) {
+  .dis-shell { flex-direction: column; }
+  .dis-sidebar { width: auto; height: auto; position: static; gap: 10px; }
+  .dis-sidebar__app { padding-bottom: 0; }
+  .dis-menu-toggle { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+  .dis-iconbtn.dis-menu-button { display: flex; }
+  .dis-menu-toggle:focus-visible + .dis-sidebar__app .dis-menu-button { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .dis-menu-toggle:checked + .dis-sidebar__app .dis-menu-button { background: var(--nav-active); }
+  .dis-menu { display: none; }
+  .dis-menu-toggle:checked ~ .dis-menu { display: flex; flex-direction: column; gap: 10px; }
+  .dis-main { padding: 0 8px 8px; }
+  .dis-content { padding: var(--space-4); }
+  .dis-scroll { overflow-x: auto; }
+}

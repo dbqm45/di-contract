@@ -1,0 +1,12 @@
+/* ---------- Base: the root of a page in the suite look ---------- */
+/* @surface canvas card frame */
+.dis-app { margin: 0; font-family: var(--font-sans); font-size: var(--text-body-size); line-height: var(--text-body-leading); color: var(--ink); background: var(--canvas); }
+.dis-app :where(a, button, input, select, textarea, summary, label, [tabindex]):focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dis-app :where(a) { color: inherit; text-underline-offset: 2px; }
+.dis-mono { font-family: var(--font-mono); font-size: var(--text-code-size); }
+.dis-muted { color: var(--muted); }
+.dis-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dis-h1 { margin: 4px 0 var(--space-4); font-size: var(--text-page-title-size); font-weight: var(--text-page-title-weight); line-height: var(--text-page-title-leading); letter-spacing: var(--text-page-title-tracking); }
+.dis-h2 { margin: var(--space-8) 0 var(--space-3); font-size: var(--text-card-title-size); font-weight: var(--text-card-title-weight); line-height: var(--text-card-title-leading); }
+.dis-h3 { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-lead-size); font-weight: 600; line-height: var(--text-lead-leading); }
+.dis-lead { margin: 0 0 var(--space-4); max-width: 80ch; font-size: var(--text-lead-size); line-height: var(--text-lead-leading); color: var(--muted); }

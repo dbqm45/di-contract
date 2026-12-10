@@ -1,0 +1,49 @@
+/* ---------- Content: frames, cards, tables, lists ---------- */
+/* @surface card frame */
+/* Frame: a soft gray frame (6 px) around one or more white cards. */
+.dis-frame { background: var(--frame); border: 1px solid var(--line-soft); border-radius: var(--radius-xl); padding: 6px; margin: 0 0 var(--space-4); box-shadow: var(--shadow-card); }
+.dis-frame__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); padding: 12px 14px 10px; }
+.dis-frame__title { margin: 0; font-size: var(--text-lead-size); font-weight: 600; }
+.dis-card { background: var(--card); border: 1px solid var(--line-soft); border-radius: var(--radius-lg); padding: var(--space-4); }
+.dis-card--pad-lg { padding: var(--space-6); }
+.dis-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-4); margin: 0 0 var(--space-4); }
+.dis-cards > .dis-frame { margin: 0; }
+
+/* Summary figure: a label, one number, one line of context. */
+.dis-stat { display: flex; flex-direction: column; gap: 2px; }
+.dis-stat__label { font-size: var(--text-label-size); color: var(--muted); }
+.dis-stat__value { font-size: var(--text-section-title-size); font-weight: var(--text-section-title-weight); line-height: var(--text-section-title-leading); }
+.dis-stat__note { font-size: var(--text-meta-size); color: var(--muted); }
+
+/* Table: white card, frame-coloured header, soft row lines. */
+.dis-table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; margin: 0 0 var(--space-4); }
+.dis-table th { padding: 12px 16px; background: var(--frame); border-bottom: 1px solid var(--line-soft); text-align: left; font-size: var(--text-label-size); font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.dis-table td { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
+.dis-table tbody tr:last-child td { border-bottom: 0; }
+.dis-table tr.is-selected td { background: var(--violet-soft); }
+
+/* Attention list: the pattern of every inbox. Icon in a round state tile, title, one line, state, one action. */
+.dis-attn { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: var(--space-4) 0; border-bottom: 1px solid var(--line-soft); }
+.dis-attn:last-child { border-bottom: 0; }
+.dis-attn__icon { display: flex; align-items: center; justify-content: center; flex: none; width: 40px; height: 40px; border-radius: var(--radius-pill); background: var(--neutral-bg); color: var(--neutral); }
+.dis-attn__icon--ok { background: var(--ok-bg); color: var(--ok); }
+.dis-attn__icon--progress { background: var(--progress-bg); color: var(--progress); }
+.dis-attn__icon--waiting { background: var(--waiting-bg); color: var(--waiting); }
+.dis-attn__icon--problem { background: var(--problem-bg); color: var(--problem); }
+.dis-attn__text { flex: 1 1 240px; min-width: 0; }
+.dis-attn__title { font-size: var(--text-lead-size); font-weight: var(--text-lead-weight); }
+.dis-attn__note { color: var(--muted); }
+
+/* Banner: one thing that blocks the screen's work. Text stays ink; only the surface and the icon carry the state. */
+.dis-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 14px var(--space-4); margin: 0 0 var(--space-4); border: 1px solid var(--neutral-line); border-radius: var(--radius-lg); background: var(--neutral-bg); color: var(--ink); }
+.dis-banner--waiting { background: var(--waiting-bg); border-color: var(--waiting-line); }
+.dis-banner--problem { background: var(--problem-bg); border-color: var(--problem-line); }
+.dis-banner__text { flex: 1 1 320px; min-width: 0; }
+.dis-banner__title { font-weight: 600; }
+
+/* Content made by AI or an agent: violet-soft, labelled. */
+.dis-ai { padding: var(--space-4); border: 1px solid var(--violet-line); border-radius: var(--radius-lg); background: var(--violet-soft); color: var(--ink); }
+.dis-ai__label { display: inline-flex; align-items: center; gap: var(--space-1); margin: 0 0 var(--space-2); font-size: var(--text-meta-size); font-weight: 600; color: var(--violet-ink); }
+
+/* The actions of a form or a confirmation: the main one last, on the right. */
+.dis-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); margin: var(--space-4) 0 0; }

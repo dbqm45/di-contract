@@ -56,9 +56,16 @@ design principles, voice, constraints and anti-patterns. Design work on any appl
 look itself lives in the shared design system. It lives outside `contract/`, so editing it needs no new contract
 version.
 
-## Design tokens
+## Design: tokens, components, marks
 
-[`design/`](design/README.md) holds the shared design system's tokens: `tokens.json` (the export, unchanged) and
-`tokens.css`, generated from it by `tools/build_tokens.py` with the variable names the design system's components use.
-Every application adopts the one look of the suite and loads this stylesheet; CI checks that `tokens.css` matches
-`tokens.json` and that text tokens keep WCAG AA contrast. Outside `contract/`: no contract version needed.
+[`design/`](design/README.md) holds what carries the one look of the suite between applications:
+
+- `tokens.json` (the design system's export, unchanged) and `tokens.css`, generated from it by `tools/build_tokens.py`;
+- `components.css`, the shared `dis-*` classes (shell, status pills, buttons, fields, tables, frames), built by
+  `tools/build_components.py` from `design/components/*.css`; `components.html` shows the markup for every class;
+- `marks/`, the application marks as SVG, named by client id.
+
+An application pins a copy of these files from a commit of `main` and writes its own HTML. CI checks that both
+stylesheets match their sources, that `components.css` uses only tokens and `dis-*` selectors, that text keeps WCAG AA
+contrast on its backgrounds, and that the marks hold only shapes in the family colours. Outside `contract/`: no
+contract version needed.

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DI Suite components</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<!-- The markup that goes with components.css: every dis-* class, no style attribute, no script.
+     tools/test_build_components.py keeps this page and the stylesheet in step. -->
+<body class="dis-app">
+<div class="dis-shell">
+<aside class="dis-sidebar">
+<input type="checkbox" id="menu" class="dis-menu-toggle">
+<div class="dis-sidebar__app"><span class="dis-mark-tile"><img src="marks/di-decision.svg" alt=""></span><span class="dis-sidebar__app-text"><span class="dis-sidebar__app-name">DI Decision</span><span class="dis-sidebar__app-code">DI Suite</span></span><label for="menu" class="dis-iconbtn dis-menu-button" title="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="dis-sr">Menu</span></label></div>
+<div class="dis-menu">
+<details class="dis-menu-pop"><summary class="dis-ws"><span class="dis-mark-tile dis-mark-tile--sm" aria-hidden="true">EV</span><span class="dis-ws__text"><span class="dis-ws__name">EV Platform</span><span class="dis-ws__org">CK Global</span></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 10 4 4 4-4"/></svg></summary>
+<div class="dis-pop"><div class="dis-pop__card"><a class="dis-snav" href="#"><span class="dis-mark-tile dis-mark-tile--sm" aria-hidden="true">BO</span><span class="dis-snav__label">Back Office</span></a></div></div></details>
+<nav class="dis-sidebar__group" aria-label="DI Decision">
+<a class="dis-snav is-active" aria-current="page" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg><span class="dis-snav__label">Gate inbox</span><span class="dis-count">3</span></a>
+<a class="dis-snav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="dis-snav__label">Decision log</span></a>
+<a class="dis-snav" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 12h5M12 6v12M12 6h5M12 18h5"/></svg><span class="dis-snav__label">Change trace</span></a>
+</nav>
+<div class="dis-sidebar__rule"></div>
+<nav class="dis-sidebar__group" aria-label="Connected">
+<div class="dis-sidebar__head"><span class="dis-sidebar__label">Connected</span><a class="dis-sidebar__more" href="#" aria-label="Manage connections in Admin Console">Manage ›</a></div>
+<a class="dis-snav dis-snav--tool" href="#"><span class="dis-mark-tile dis-mark-tile--sm dis-snav__logo" aria-hidden="true">G</span><span class="dis-snav__label">GitHub</span><span class="dis-snav__state">12 repos</span></a>
+<a class="dis-snav dis-snav--tool is-off" href="#"><span class="dis-mark-tile dis-mark-tile--sm dis-snav__logo" aria-hidden="true">M</span><span class="dis-snav__label">Miro</span><span class="dis-snav__state">Connect</span></a>
+</nav>
+<div class="dis-sidebar__spacer"></div>
+<div class="dis-sidebar__user"><span class="dis-avatar dis-avatar--me" aria-hidden="true">A</span><span class="dis-sidebar__user-text"><span class="dis-sidebar__user-name">Anna</span><span class="dis-sidebar__user-role">Approver</span></span><button type="button" class="dis-btn dis-btn--ghost dis-btn--sm">Sign out</button></div>
+</div>
+</aside>
+<main class="dis-main"><div class="dis-page">
+<header class="dis-topbar"><nav class="dis-crumbs" aria-label="Breadcrumb">DI Decision<span class="dis-crumbs__sep" aria-hidden="true">/</span><span class="dis-crumbs__here" aria-current="page">Gate inbox</span></nav>
+<div class="dis-topbar__right"><details class="dis-menu-pop"><summary class="dis-iconbtn" title="Delivery Intelligence apps"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="5" r="1.6"/><circle cx="12" cy="5" r="1.6"/><circle cx="19" cy="5" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="5" cy="19" r="1.6"/><circle cx="12" cy="19" r="1.6"/><circle cx="19" cy="19" r="1.6"/></svg><span class="dis-sr">Delivery Intelligence apps</span></summary>
+<div class="dis-switcher"><div class="dis-switcher__head"><span class="dis-switcher__title">Apps</span><span class="dis-muted">CK Global</span></div>
+<div class="dis-switcher__card"><div class="dis-switcher__label">Your apps</div><div class="dis-switcher__grid">
+<span class="dis-swtile is-current" aria-current="page"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-decision.svg" alt=""></span><span class="dis-swtile__label">Decision</span></span><a class="dis-swtile" href="#"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-definition.svg" alt=""></span><span class="dis-swtile__label">Definition</span></a><a class="dis-swtile" href="#"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-release.svg" alt=""></span><span class="dis-swtile__label">Release</span></a><a class="dis-swtile" href="#"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-release-control.svg" alt=""></span><span class="dis-swtile__label">Release Control</span></a><a class="dis-swtile" href="#"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-quality.svg" alt=""></span><span class="dis-swtile__label">Quality</span></a><a class="dis-swtile" href="#"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-agent-factory.svg" alt=""></span><span class="dis-swtile__label">Agent Factory</span></a><a class="dis-swtile" href="#"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-channels.svg" alt=""></span><span class="dis-swtile__label">Channels</span></a><a class="dis-swtile" href="#"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-admin.svg" alt=""></span><span class="dis-swtile__label">Admin Console</span></a><a class="dis-swtile" href="#"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/sprintdeck.svg" alt=""></span><span class="dis-swtile__label">SprintDeck</span></a>
+</div><div class="dis-switcher__label">More in the suite</div><div class="dis-switcher__grid">
+<span class="dis-swtile is-locked"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-team.svg" alt=""></span><span class="dis-swtile__label">Team</span><span class="dis-swtile__note">No access</span></span><span class="dis-swtile is-locked"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-knowledge.svg" alt=""></span><span class="dis-swtile__label">Knowledge</span><span class="dis-swtile__note">No access</span></span><span class="dis-swtile is-locked"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-assistant.svg" alt=""></span><span class="dis-swtile__label">Assistant</span><span class="dis-swtile__note">No access</span></span><span class="dis-swtile is-locked"><span class="dis-mark-tile dis-mark-tile--lg"><img src="marks/di-ai-registry.svg" alt=""></span><span class="dis-swtile__label">AI Registry</span><span class="dis-swtile__note">No access</span></span>
+</div></div><div class="dis-switcher__foot">Manage apps in Admin Console ›</div></div></details></div></header>
+<div class="dis-content">
+<h1 class="dis-h1">Gate inbox</h1>
+<p class="dis-lead">Every class of components.css on one page. <span class="dis-mono">dis-*</span> classes only; the colours, sizes and radii come from tokens.css.</p>
+
+<div class="dis-tabs"><a class="dis-tab is-active" href="#" aria-current="true">Waiting for you <span class="dis-count">3</span></a><a class="dis-tab" href="#">Everyone</a><a class="dis-tab" href="#">Decided</a></div>
+
+<div class="dis-banner dis-banner--problem"><span class="dis-attn__icon dis-attn__icon--problem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg></span><div class="dis-banner__text"><div class="dis-banner__title">Gate B2 is 2 h past its SLA</div><div>CHG-41 Retry queue. The deputy gets it at 16:00.</div></div><a class="dis-btn dis-btn--ghost" href="#">Open gate</a></div>
+<div class="dis-banner dis-banner--waiting"><span class="dis-attn__icon dis-attn__icon--waiting"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div class="dis-banner__text"><div class="dis-banner__title">roamingPricingV2 cannot be turned on in PROD yet</div><div>The promotion rule needs it on in QA first.</div></div></div>
+<div class="dis-banner"><div class="dis-banner__text"><div class="dis-banner__title">Agents are paused</div><div>Marek paused them at 14:10.</div></div></div>
+
+<div class="dis-cards">
+<section class="dis-frame"><div class="dis-card dis-stat"><span class="dis-stat__label">Waiting for you</span><span class="dis-stat__value">3</span><span class="dis-stat__note">oldest: 6 h</span></div></section>
+<section class="dis-frame"><div class="dis-card dis-stat"><span class="dis-stat__label">Decided this week</span><span class="dis-stat__value">14</span><span class="dis-stat__note">median 2 h 10 m</span></div></section>
+</div>
+
+<h2 class="dis-h2">States</h2>
+<div class="dis-scroll" tabindex="0" role="region" aria-label="Changes"><table class="dis-table">
+<thead><tr><th scope="col">Change</th><th scope="col">Decides</th><th scope="col">State</th><th scope="col">Role</th></tr></thead>
+<tbody>
+<tr class="is-selected"><td><span class="dis-mono">CHG-12</span> Jira import</td><td><span class="dis-avatar dis-avatar--1" aria-hidden="true">A</span> Anna</td><td><span class="dis-pill dis-pill--waiting"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Waiting</span></span></td><td><span class="dis-tag">approver</span></td></tr>
+<tr><td><span class="dis-mono">CHG-11</span> Risk deck</td><td><span class="dis-avatar dis-avatar--2" aria-hidden="true">M</span> Marek</td><td><span class="dis-pill dis-pill--progress"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/></svg><span>In progress</span></span></td><td><span class="dis-tag">editor</span></td></tr>
+<tr><td><span class="dis-mono">CHG-9</span> Disconnect recovery</td><td><span class="dis-avatar dis-avatar--3" aria-hidden="true">O</span> Ola</td><td><span class="dis-pill dis-pill--ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Released</span></span></td><td><span class="dis-tag">editor</span></td></tr>
+<tr><td><span class="dis-mono">CHG-8</span> CSV export</td><td><span class="dis-avatar dis-avatar--4" aria-hidden="true">K</span> Kasia</td><td><span class="dis-pill dis-pill--problem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg><span>Failed</span></span></td><td><span class="dis-tag">viewer</span></td></tr>
+<tr><td><span class="dis-mono">CHG-7</span> Card sets</td><td><span class="dis-avatar" aria-hidden="true">T</span> Tomasz</td><td><span class="dis-pill dis-pill--neutral"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg><span>Hidden</span></span></td><td><span class="dis-tag">viewer</span></td></tr>
+</tbody></table></div>
+
+<section class="dis-frame"><div class="dis-frame__head"><h2 class="dis-frame__title">Attention list</h2><span class="dis-muted">the pattern of every inbox</span></div>
+<div class="dis-card">
+<div class="dis-attn"><span class="dis-attn__icon dis-attn__icon--problem"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg></span><div class="dis-attn__text"><div class="dis-attn__title">Gate B2 is 2 h past its SLA</div><div class="dis-attn__note">CHG-41 Retry queue. The deputy gets it at 16:00.</div></div><span class="dis-pill dis-pill--problem"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg><span>Overdue</span></span><a class="dis-btn dis-btn--ghost" href="#">Decide</a></div>
+<div class="dis-attn"><span class="dis-attn__icon dis-attn__icon--waiting"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div class="dis-attn__text"><div class="dis-attn__title">Plan: 4 cuts, 2 days, $11</div><div class="dis-attn__note">CHG-12 Jira import · gate B3 · due in 6 h</div></div><span class="dis-pill dis-pill--waiting"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Waiting</span></span><a class="dis-btn dis-btn--ghost" href="#">Open</a></div>
+<div class="dis-attn"><span class="dis-attn__icon dis-attn__icon--progress"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/></svg></span><div class="dis-attn__text"><div class="dis-attn__title">delivery is writing the first failing test</div><div class="dis-attn__note">TSK-47 · cut 1 of 4</div></div><span class="dis-pill dis-pill--progress"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/></svg><span>In progress</span></span></div>
+<div class="dis-attn"><span class="dis-attn__icon dis-attn__icon--ok"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div class="dis-attn__text"><div class="dis-attn__title">7 flags ready to clean up</div><div class="dis-attn__note">On for everyone in PROD for more than 30 days.</div></div><span class="dis-pill dis-pill--ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>Released</span></span></div>
+<div class="dis-attn"><span class="dis-attn__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg></span><div class="dis-attn__text"><div class="dis-attn__title">No owner yet</div><div class="dis-attn__note">PRB-110 waits for triage.</div></div><span class="dis-pill dis-pill--neutral"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"/></svg><span>Not started</span></span></div>
+</div></section>
+
+<div class="dis-ai"><div class="dis-ai__label"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4c.9 4.6 3.4 7.1 8 8-4.6.9-7.1 3.4-8 8-.9-4.6-3.4-7.1-8-8 4.6-.9 7.1-3.4 8-8z"/></svg> Proposed by the architect agent</div><div>Import limit set to 200 in DEC-31. The plan stays within the $11 budget.</div></div>
+
+<h2 class="dis-h2">Record a decision</h2>
+<h3 class="dis-h3">Gate B3 · Plan for room import from Jira</h3>
+<form action="#" method="get">
+<div class="dis-field"><label class="dis-label" for="who">Decides</label><input class="dis-input" id="who" type="text" value="Anna"><span class="dis-hint">Shown next to the decision.</span></div>
+<div class="dis-field"><label class="dis-label" for="why">Rationale</label><textarea class="dis-input" id="why" placeholder="Why this decision"></textarea></div>
+<div class="dis-field"><label class="dis-label" for="due">Due</label><select class="dis-input dis-input--sm" id="due"><option>Today</option><option>Tomorrow</option></select></div>
+<fieldset class="dis-fieldset"><legend>Tell the team</legend><label><input type="checkbox" checked> Post the decision to #ev-delivery</label></fieldset>
+<div class="dis-actions"><a class="dis-btn" href="#">Cancel</a><button type="button" class="dis-btn dis-btn--danger">Reject</button><button type="submit" class="dis-btn dis-btn--primary">Record decision</button></div>
+</form>
+
+<h2 class="dis-h2">A page outside the shell</h2>
+<div class="dis-solo"><div class="dis-pop"><div class="dis-card dis-card--pad-lg"><h3 class="dis-h3">Remove Anna from CK Global?</h3><p class="dis-muted">She loses her roles in every application. This cannot be undone.</p><div class="dis-actions"><a class="dis-btn" href="#">Cancel</a><button type="button" class="dis-btn dis-btn--danger-solid">Remove</button></div></div></div></div>
+</div></div></main>
+</div>
+</body>
+</html>
