@@ -13,9 +13,11 @@ JSON schemas, examples and fixtures in `contract/`, and check scripts in `tools/
   product repositories) and keep it in step after a product release or a pin change.
 - `design/` holds the suite's look (outside `contract/`, no contract version). `tokens.css` is generated from
   `tokens.json` by `uv run python tools/build_tokens.py`, and `components.css` (the shared `dis-*` classes) from
-  `design/components/*.css` by `uv run python tools/build_components.py`, which also checks `design/marks/*.svg`;
-  neither is edited by hand, and CI runs both with `--check`. In `design/components/` use only tokens (no colour
-  written out) and only `dis-*` selectors, and show every new class in `design/components.html`.
+  `design/components/*.css` by `uv run python tools/build_components.py`, which also checks `design/marks/*.svg`,
+  `design/icons/*.svg` and `design/fonts/` (by SHA-256, `FONT_FILES`); neither stylesheet is edited by hand, and CI
+  runs both with `--check`. In `design/components/` use only tokens (no colour written out) and only `dis-*`
+  selectors, and show every new class in `design/components.html`. An icon is plain shapes under the one fixed root
+  (`ICON_ROOT`), listed in `ICON_NAMES` and shown in `design/components.html` exactly as its file has it.
 - Never move or delete a `contract-v*` tag; `contract-release.yml` creates them on `main`.
 - Commits and pull request titles: Conventional Commits in English, imperative, no trailing period, at most 72
   characters. Work on a branch and open a pull request to `main`.

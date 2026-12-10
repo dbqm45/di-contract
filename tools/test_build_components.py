@@ -1,5 +1,6 @@
 """Tests of tools/build_components.py: components.css in the repo is the built one, and what the suite's look forbids
-goes red (a colour written out, a selector outside dis-*, a pair below WCAG AA, a mark that could run something).
+goes red (a colour written out, a selector outside dis-*, a pair below WCAG AA, a mark or an icon that could run
+something, a font file that is not the listed one).
 
     uv run --with pytest python -m pytest -q tools/test_build_components.py
 """
@@ -20,6 +21,10 @@ TOKENS = bc.Tokens.load()
 SOURCES = bc.read_sources()
 EXAMPLE = (bc.ROOT / "design" / "components.html").read_text(encoding="utf-8")
 MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">{}</svg>'
+ICON = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+    'stroke-linecap="round" stroke-linejoin="round">{}</svg>'
+)
 
 
 def build(css: str) -> str:
@@ -30,7 +35,7 @@ def all_rules() -> list[bc.Rule]:
     return [r for name, text in SOURCES.items() for r in bc.parse(text, name)]
 
 
-def test_c01_components_css_in_the_repo_is_built_from_the_parts_and_the_marks_pass() -> None:
+def test_c01_components_css_in_the_repo_is_built_and_the_marks_icons_and_fonts_pass() -> None:
     assert bc.main(["--check"]) == 0
 
 
@@ -220,3 +225,92 @@ def test_c20_the_parts_are_exactly_the_listed_ones(tmp_path: Path) -> None:
     (tmp_path / "base.css").write_text(".dis-x { margin: 0; }", encoding="utf-8")
     with pytest.raises(ValueError, match="expected"):
         bc.read_sources(tmp_path)
+
+
+def test_c21_the_icons_are_the_expected_set() -> None:
+    assert bc.check_icons() == len(bc.ICON_NAMES) == 9
+    # The five states of dis-pill each have their icon.
+    assert {"ok", "progress", "waiting", "problem", "neutral"} <= bc.ICON_NAMES
+
+
+@pytest.mark.parametrize(("text", "why"), [
+    (ICON.format('<script>alert(1)</script>'), "<script> is not allowed"),
+    (ICON.format('<a href="https://example.com"><path d="M0 0"/></a>'), "<a> is not allowed"),
+    (ICON.format('<g><path d="M0 0"/></g>'), "<g> is not allowed"),
+    (ICON.format('<path d="M0 0" fill="#ff0000"/>'), "attribute 'fill'"),
+    (ICON.format('<path d="M0 0" stroke="red"/>'), "attribute 'stroke'"),
+    (ICON.format('<path d="M0 0" style="stroke:red"/>'), "attribute 'style'"),
+    (ICON.format('<circle cx="1" cy="1" r="1" onclick="x()"/>'), "attribute 'onclick'"),
+    (ICON.format('<path d="M0 0">text</path>'), "no text"),
+    (ICON.format(""), "no shape"),
+    (ICON.format('<!-- x --><path d="M0 0"/>'), "no doctype"),
+    (ICON.format('<path d="M0 0"'), "not well-formed"),
+    (ICON.format('<path d="M0 0"/>').replace('stroke="currentColor"', 'stroke="#111114"'), "the root is"),
+    (ICON.format('<path d="M0 0"/>').replace('stroke-width="2"', 'stroke-width="1.5"'), "the root is"),
+    (ICON.format('<path d="M0 0"/>').replace("<svg ", '<svg width="24" '), "the root is"),
+    (ICON.format('<path d="M0 0"/>').replace(' xmlns="http://www.w3.org/2000/svg"', ""), "the root is"),
+])  # fmt: skip
+def test_c22_an_icon_that_is_more_than_plain_shapes_under_the_fixed_root_is_refused(text: str, why: str) -> None:
+    with pytest.raises(ValueError, match=re.escape(why)):
+        bc.check_icon("x", text)
+
+
+def test_c23_a_missing_or_unexpected_file_in_icons_is_refused(tmp_path: Path) -> None:
+    for name in bc.ICON_NAMES - {"ok"}:
+        (tmp_path / f"{name}.svg").write_text(ICON.format('<path d="M0 0"/>'), encoding="utf-8")
+    with pytest.raises(ValueError, match=r"missing \['ok'\]"):
+        bc.check_icons(tmp_path)
+    (tmp_path / "ok.svg").write_text(ICON.format('<rect x="1" y="1" width="2" height="2" rx="1"/>'), encoding="utf-8")
+    assert bc.check_icons(tmp_path) == 9
+    (tmp_path / "home.svg").write_text(ICON.format('<path d="M0 0"/>'), encoding="utf-8")
+    with pytest.raises(ValueError, match=r"unexpected \['home'\]"):
+        bc.check_icons(tmp_path)
+
+
+def test_c24_the_example_page_shows_the_icons_as_the_files_have_them() -> None:
+    shapes = {name: bc.icon_shapes((bc.ICONS / f"{name}.svg").read_text(encoding="utf-8")) for name in bc.ICON_NAMES}
+    inline = re.findall(r"<svg ([^>]*)>(.*?)</svg>", EXAMPLE)
+    assert inline
+    root = " ".join(f'{k}="{v}"' for k, v in bc.ICON_ROOT.items())
+    for attrs, _ in inline:
+        # An inline icon is the files' root with a size, hidden from a screen reader (the word beside it speaks).
+        assert re.fullmatch(rf'width="(\d+)" height="\1" {re.escape(root)} aria-hidden="true"', attrs), attrs
+    bodies = [body for _, body in inline]
+    for name, body in shapes.items():
+        assert body in bodies, f"the example does not show icons/{name}.svg"
+    # A pill of a state carries the icon of that state.
+    pills = re.findall(r'<span class="dis-pill dis-pill--([a-z]+)"><svg [^>]*>(.*?)</svg>', EXAMPLE)
+    assert {state for state, _ in pills} == {"ok", "progress", "waiting", "problem", "neutral"}
+    for state, body in pills:
+        assert body == shapes[state], state
+    assert re.search(r'class="dis-ai__label"><svg [^>]*>' + re.escape(shapes["spark"]), EXAMPLE)
+    assert re.search(r'class="[^"]*\bdis-menu-button"[^>]*><svg [^>]*>' + re.escape(shapes["menu"]), EXAMPLE)
+
+
+def test_c25_the_fonts_are_the_listed_files_byte_for_byte(tmp_path: Path) -> None:
+    assert bc.check_fonts() == 2
+    for name in bc.FONT_FILES:
+        (tmp_path / name).write_bytes((bc.FONTS / name).read_bytes())
+    assert bc.check_fonts(tmp_path) == 2
+    latin = tmp_path / "inter-latin.woff2"
+    original = latin.read_bytes()
+    latin.write_bytes(original + b"\0")
+    with pytest.raises(ValueError, match="inter-latin.woff2: not the file FONT_FILES names"):
+        bc.check_fonts(tmp_path)
+    latin.write_bytes(b"<svg/>")
+    with pytest.raises(ValueError, match="not a woff2 file"):
+        bc.check_fonts(tmp_path)
+    latin.write_bytes(original)
+    (tmp_path / "OFL.txt").unlink()
+    with pytest.raises(ValueError, match=r"missing \['OFL.txt'\]"):
+        bc.check_fonts(tmp_path)
+    (tmp_path / "OFL.txt").write_bytes((bc.FONTS / "OFL.txt").read_bytes())
+    (tmp_path / "geist.woff2").write_bytes(b"wOF2")
+    with pytest.raises(ValueError, match=r"unexpected \['geist.woff2'\]"):
+        bc.check_fonts(tmp_path)
+
+
+def test_c26_the_licence_is_inter_s_open_font_licence() -> None:
+    licence = (bc.FONTS / "OFL.txt").read_text(encoding="utf-8")
+    assert "The Inter Project Authors" in licence and "SIL Open Font License, Version 1.1" in licence
+
