@@ -21,3 +21,5 @@ jobs:
       - run: uv run --with 'pyyaml>=6' --with pytest python -m pytest -q tools/test_check_suite.py
       - run: uv run python tools/build_tokens.py --check
       - run: uv run --with pytest python -m pytest -q tools/test_build_tokens.py
+      - run: uv run python tools/build_components.py --check
+      - run: uv run --with pytest python -m pytest -q tools/test_build_components.py

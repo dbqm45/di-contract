@@ -1,0 +1,62 @@
+/* ---------- Marks and avatars ---------- */
+/* @surface card canvas frame */
+/* The tile around an application mark (<img src="marks/di-release.svg" alt="">) or around initials. */
+.dis-mark-tile { display: inline-flex; align-items: center; justify-content: center; flex: none; box-sizing: border-box; width: 38px; height: 38px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent); font-size: var(--text-label-size); font-weight: 700; color: var(--ink-2); }
+.dis-mark-tile img { width: 60%; height: 60%; }
+.dis-mark-tile--lg { width: 48px; height: 48px; }
+.dis-mark-tile--sm { width: 30px; height: 30px; border-radius: var(--radius-sm); font-size: var(--text-meta-size); }
+/* Avatars are for people only: agents and applications get a mark tile. */
+.dis-avatar { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; border-radius: var(--radius-pill); background: var(--neutral-bg); font-size: var(--text-meta-size); font-weight: 600; color: var(--ink); }
+.dis-avatar--1 { background: var(--avatar-1); }
+.dis-avatar--2 { background: var(--avatar-2); }
+.dis-avatar--3 { background: var(--avatar-3); }
+.dis-avatar--4 { background: var(--avatar-4); }
+.dis-avatar--me { background: var(--ink); color: var(--card); }
+
+/* ---------- States, tags, counts ---------- */
+/* StatusPill: always an icon (inline <svg>, 14 px, stroke currentColor) and a word. */
+.dis-pill { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 10px 0 8px; box-sizing: border-box; border-radius: var(--radius-pill); border: 1px solid; font-size: var(--text-meta-size); font-weight: 600; white-space: nowrap; vertical-align: middle; }
+.dis-pill svg { flex: none; }
+.dis-pill--ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }
+.dis-pill--progress { background: var(--progress-bg); border-color: var(--progress-line); color: var(--progress); }
+.dis-pill--waiting { background: var(--waiting-bg); border-color: var(--waiting-line); color: var(--waiting); }
+.dis-pill--problem { background: var(--problem-bg); border-color: var(--problem-line); color: var(--problem); }
+.dis-pill--neutral { background: var(--neutral-bg); border-color: var(--neutral-line); color: var(--neutral); }
+/* A neutral tag: a role, a key, a type. Never a state. */
+.dis-tag { display: inline-flex; align-items: center; gap: 4px; min-height: 22px; padding: 0 8px; box-sizing: border-box; border-radius: var(--radius-sm); border: 1px solid var(--line); background: var(--card); color: var(--ink-2); font-family: var(--font-mono); font-size: var(--text-meta-size); font-weight: 500; white-space: nowrap; }
+/* A count next to a menu item or a tab; violet because it marks what is selected for you. */
+.dis-count { display: inline-flex; align-items: center; padding: 1px 8px; border-radius: var(--radius-pill); background: var(--violet-soft); color: var(--violet-ink); font-size: var(--text-meta-size); font-weight: 600; }
+
+/* ---------- Buttons ---------- */
+/* One .dis-btn--primary (black) on a screen: the next thing to do. */
+.dis-btn { font: inherit; font-size: var(--text-body-size); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: var(--control-h); min-height: var(--control-h-min); padding: 0 var(--space-4); box-sizing: border-box; border-radius: var(--radius-md); border: 1px solid var(--neutral-line); background: var(--card); color: var(--ink); cursor: pointer; white-space: nowrap; vertical-align: middle; text-decoration: none; }
+.dis-btn:hover { background: var(--hover); }
+.dis-btn--sm { height: var(--control-h-min); padding: 0 var(--space-3); font-size: var(--text-label-size); }
+.dis-btn--primary { background: var(--ink); color: var(--card); border-color: var(--ink); }
+.dis-btn--primary:hover { background: var(--ink-2); }
+.dis-btn--ghost { background: var(--neutral-bg); border-color: transparent; border-radius: var(--radius-pill); }
+.dis-btn--ghost:hover { background: var(--nav-active); }
+.dis-btn--danger { color: var(--problem); border-color: var(--problem-line); }
+.dis-btn--danger:hover { background: var(--problem-bg); }
+.dis-btn--danger-solid { background: var(--problem); color: var(--card); border-color: var(--problem); }
+.dis-btn--danger-solid:hover { background: var(--problem); filter: brightness(.92); }
+.dis-iconbtn { position: relative; width: 38px; height: 38px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; flex: none; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--card); color: var(--ink-2); cursor: pointer; }
+.dis-iconbtn:hover { background: var(--hover); color: var(--ink); }
+
+/* Tabs and filters: the selected one on violet-soft. */
+.dis-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0 0 var(--space-4); }
+.dis-tab { font: inherit; font-size: var(--text-body-size); display: inline-flex; align-items: center; gap: var(--space-2); height: 40px; padding: 0 14px; box-sizing: border-box; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; cursor: pointer; white-space: nowrap; }
+.dis-tab:hover { background: var(--hover); }
+.dis-tab.is-active { background: var(--violet-soft); border-color: var(--violet-line); color: var(--violet-ink); font-weight: 500; }
+
+/* ---------- Fields ---------- */
+.dis-field { display: flex; flex-direction: column; gap: var(--space-2); margin: 0 0 var(--space-3); }
+.dis-label { font-size: var(--text-label-size); font-weight: var(--text-label-weight); color: var(--ink-2); }
+.dis-hint { font-size: var(--text-meta-size); color: var(--muted); }
+.dis-input { font: inherit; height: var(--control-h); box-sizing: border-box; max-width: 100%; padding: 0 var(--space-3); border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--card); color: var(--ink); vertical-align: middle; }
+textarea.dis-input { height: auto; min-height: 96px; padding: var(--space-2) var(--space-3); }
+.dis-input::placeholder { color: var(--muted); }
+.dis-input:focus-visible { border-color: var(--violet); }
+.dis-input--sm { height: var(--control-h-min); }
+.dis-fieldset { min-width: 0; margin: 0 0 var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); }
+.dis-fieldset > legend { padding: 0 6px; font-size: var(--text-label-size); font-weight: 600; }
