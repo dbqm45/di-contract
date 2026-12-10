@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-08
+  date: 2026-12-10
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.37.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -91,7 +91,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.31
+    version: 0.1.38
     version_source: { file: package.json, kind: package-json }
     contract: 0.37.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -105,6 +105,10 @@ products:
     # Od 0.1.30 strona Channels: stan instalacji Slacka i ustawienia DI Channels przez jego API (AC4,
     # `CHANNELS_ADMIN_SECRET_DI_CHANNELS`), edycja z `di-admin:admin` i `di-channels:admin`.
     # 0.1.31: organizacja szukana po aliasie, nie wyszukiwarką nazw Keycloak (alias spoza nazwy, np. `di`, dbqm45/di-identity#42).
+    # 0.1.32–0.1.37: Admin Console w wyglądzie suity (tokeny z `design/`, powłoka, pytanie przed usunięciem, strona
+    # startowa dla każdego członka organizacji, sekcja Connected, WCAG 2.2 AA i telefon sprawdzane w Chromium).
+    # Od 0.1.38 konsola przypina z `design/` także `components.css`, znaki, ikony i czcionkę (commit `f4b0306`): pierwsza
+    # aplikacja na wspólnym arkuszu (krok 2 planu redesignu, dbqm45/pdi docs/plan-redesign-suity.md).
 
   - id: di-quality
     name: DI Quality
