@@ -43,9 +43,9 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.85
+    version: 0.1.86
     version_source: { file: package.json, kind: package-json }
-    contract: 0.34.0
+    contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
     pin: { file: scripts/pdi-contract.json, kind: json-sets-max }
     # Od 0.1.82 refinement R2–R4: brzmienie pytania proponowane przez AI, łączenie pytań o to samo, odłożenie do daty
@@ -53,6 +53,7 @@ products:
     # 0.1.83: tabele z Confluence czytane z nagłówkami („Plan: Pro; Limit EU: 5”); 0.1.84: reguła AC-005 (próg
     # liczbowy bez scenariusza na granicy). Bez zmian w kontrakcie.
     # 0.1.85: kopia indeksu decyzji z API pdi (`CI_PDI_URL`) własnym kontem usługowym (DA4).
+    # 0.1.86: menu aplikacji suity (W5): lista z `applications.schema.json` (kontrakt 0.38.0) od DI Identity.
 
   - id: di-release
     name: DI Release
