@@ -60,7 +60,7 @@ products:
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.90
+    version: 0.2.91
     version_source: { file: package.json, kind: package-json }
     contract: 0.34.0
     # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.34.0.schema.json). Przypięcie liczy się po
@@ -76,6 +76,8 @@ products:
     # GitHuba, Jirę i źródło flag, potem zaprasza zespół. Bez zmian w kontrakcie.
     # 0.2.90: logowanie, strona błędu logowania, zaproszenie i /status w wyglądzie suity (S3c). Bez zmian w
     # kontrakcie.
+    # 0.2.91: polityka CSP bez stylów w kodzie HTML (style-src 'self') i sprawdzanie dostępności przez axe-core
+    # (S4). Bez zmian w kontrakcie.
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
