@@ -18,7 +18,9 @@ What it checks (ported from pdi tests/test_contract.py, where the contract lived
   9. the problem and the triage recommendation have the same rejection reasons and the same no_code object, required
      with rejection_reason no_code (0.24.0, DV7);
  10. the service catalog (0.33.0, AN4): service names are unique, depends_on names only services of the same
-     catalog and never the service itself, and a service name has the shape of applies_to.components.
+     catalog and never the service itself, and a service name has the shape of applies_to.components;
+ 11. the applications list (0.38.0, W5): each app once, and the schema refuses an e-mail, a link with a query,
+     credentials or plain http outside localhost.
 Exit code: 0 — consistent, 1 — a problem (each one listed). Prints nothing from the files beyond names and paths.
 """
 
@@ -114,6 +116,7 @@ def check() -> list[str]:
     problems += catalog_problems()
     problems += operating_model_check()
     problems += channels_settings_check()
+    problems += applications_check()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -339,6 +342,41 @@ def channels_settings_check() -> list[str]:
         errors = list(Draft202012Validator(sub).iter_errors(data))
         if errors:
             out.append(f"channels-settings.schema.json: $defs.{name} rejects the sample: {errors[0].message}")
+    return out
+
+
+def applications_problems(answer: dict[str, Any], where: str) -> list[str]:
+    """An application appears once in the list (the switcher draws one tile per app)."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for app in answer.get("applications", []):
+        if app["app"] in seen:
+            out.append(f"{where}: {app['app']} is listed twice")
+        seen.add(app["app"])
+    return out
+
+
+def applications_check() -> list[str]:
+    """The sample lists each app once, and the schema rejects the broken variants: an e-mail, a link with a query,
+    with credentials or on plain http outside localhost (0.38.0, the app switcher, W5); http on localhost passes."""
+    sample = load("examples/applications.json")
+    out = applications_problems(sample, "examples/applications.json")
+    twice = {**sample, "applications": [*sample["applications"], sample["applications"][0]]}
+    if not applications_problems(twice, "twice"):
+        out.append("check_contract.py: an app listed twice is not caught")
+    first = sample["applications"][0]
+    broken = {
+        "an e-mail": {**first, "email": "ola@example.com"},
+        "a link with a query": {**first, "url": "https://identity.example.com/admin?next=x"},
+        "a link with credentials": {**first, "url": "https://ola:secret@identity.example.com/admin"},
+        "plain http": {**first, "url": "http://identity.example.com/admin"},
+        "a script link": {**first, "url": "javascript:alert(1)"},
+    }
+    for where, app in broken.items():
+        if not problems_in("applications.schema.json", {**sample, "applications": [app]}, where):
+            out.append(f"applications.schema.json: accepts {where}")
+    local = {**sample, "applications": [{**first, "url": "http://localhost:8080/admin"}]}
+    out += problems_in("applications.schema.json", local, "http on localhost")
     return out
 
 
