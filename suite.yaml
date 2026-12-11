@@ -60,7 +60,7 @@ products:
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.89
+    version: 0.2.90
     version_source: { file: package.json, kind: package-json }
     contract: 0.34.0
     # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.34.0.schema.json). Przypięcie liczy się po
@@ -74,6 +74,8 @@ products:
     # wdrożenia. Bez zmian w kontrakcie.
     # 0.2.89: kreator pierwszego uruchomienia (S3b): /start wybiera źródła i nazwę workspace'u, /t/<id>/start łączy
     # GitHuba, Jirę i źródło flag, potem zaprasza zespół. Bez zmian w kontrakcie.
+    # 0.2.90: logowanie, strona błędu logowania, zaproszenie i /status w wyglądzie suity (S3c). Bez zmian w
+    # kontrakcie.
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
