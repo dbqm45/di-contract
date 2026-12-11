@@ -69,9 +69,11 @@ products:
   - id: di-release-control
     name: DI Release Control
     repo: dbqm45/evdt-shipscope-flags
-    version: 0.7.8
+    version: 0.7.9
     version_source: { file: package.json, kind: package-json }
     # Nie wymienia zdarzeń kontraktu; ma własny kontrakt dla serwisów (docs/sdk-api.md).
+    # 0.7.9: menu aplikacji suity (W5): lista z `applications.schema.json` (0.38.0) od DI Identity, schemat przypięty
+    # jako kopia w test/fixtures/di-contract-0.38.0 (bez pliku przypięcia).
 
   - id: di-channels
     name: DI Channels
