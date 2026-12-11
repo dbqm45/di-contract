@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-10
+  date: 2026-12-11
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.38.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -23,10 +23,11 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.36.0
+    contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
+    # Siatka konsoli otwiera menu aplikacji osoby z /api/suite/applications di-identity (kontrakt 0.38.0, dbqm45/pdi#307).
 
   - id: di-agent-factory
     name: DI Agent Factory
@@ -91,9 +92,9 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.38
+    version: 0.1.39
     version_source: { file: package.json, kind: package-json }
-    contract: 0.37.0
+    contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
     # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
@@ -109,6 +110,9 @@ products:
     # startowa dla każdego członka organizacji, sekcja Connected, WCAG 2.2 AA i telefon sprawdzane w Chromium).
     # Od 0.1.38 konsola przypina z `design/` także `components.css`, znaki, ikony i czcionkę (commit `f4b0306`): pierwsza
     # aplikacja na wspólnym arkuszu (krok 2 planu redesignu, dbqm45/pdi docs/plan-redesign-suity.md).
+    # Od 0.1.39 `GET /api/suite/applications` (kontrakt 0.38.0) dla przełącznika aplikacji w każdej aplikacji: konta
+    # usługowe DI Decision, DI Release, DI Definition i DI Release Control z rolą `di-identity:applications-reader`;
+    # adres strony aplikacji z `PAGE_URL_<KLIENT>` (dbqm45/di-identity#51).
 
   - id: di-quality
     name: DI Quality
