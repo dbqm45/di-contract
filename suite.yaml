@@ -60,7 +60,7 @@ products:
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.87
+    version: 0.2.88
     version_source: { file: package.json, kind: package-json }
     contract: 0.34.0
     # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.34.0.schema.json). Przypięcie liczy się po
@@ -70,6 +70,8 @@ products:
     # w kontrakcie.
     # 0.2.87: rama suity (S2): menu boczne R1 (widoki z adresami, Deployment history osobno, ustawienia w tym samym
     # menu), ikony stanów, lang="en" i daty en-GB. Bez zmian w kontrakcie.
+    # 0.2.88: ekran Environments wg kanwy (S3a): jeden stan usługi na etapie, panel driftu między etapami, ostatnie
+    # wdrożenia. Bez zmian w kontrakcie.
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
