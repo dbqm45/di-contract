@@ -32,13 +32,15 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 24.42.0
+    version: 25.0.0
     version_source: { kind: tag }
     contract: 0.34.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
     # Od 24.41.0 mode-pdi czyta skrzynkę i kopię decyzji suity z API pdi (`PDI_URL`, token z `TF_PDI_TOKEN_CMD`, DA4).
     # Od 24.42.0 `tf login` (kod urządzenia, sesja offline suity): mode-pdi bierze token z tej sesji, gdy nie ma
     # `TF_PDI_TOKEN_CMD`.
+    # 25.0.0: jedno `tf init` uczy się repozytorium (wiedza w `.claude/`); usunięte `tf onboard`, `tf learn`, `tf addon`
+    # i dodatki (`.tf/addons/`). Bez zmian w kontrakcie i zdarzeniach do pdi.
 
   - id: di-definition
     name: DI Definition
