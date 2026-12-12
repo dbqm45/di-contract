@@ -159,11 +159,13 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.1.0
+    version: 0.2.0
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.35.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # `qa login` / `qa whoami` / `qa logout` przez DI Identity; `qa test` wysyła `started_by` (kontrakt 0.35.0).
+    # Od 0.2.0 `report.html` w wyglądzie suity: przypięte `design/` (tools/design-pin.json), nadal jeden plik bez
+    # zasobów z sieci (krok 9 redesignu, dbqm45/qa-platform#6).
 
 # Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
 links:
