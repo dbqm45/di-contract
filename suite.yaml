@@ -32,7 +32,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.11.0
+    version: 25.14.0
     version_source: { kind: tag }
     contract: 0.34.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -41,16 +41,17 @@ products:
     # `TF_PDI_TOKEN_CMD`.
     # 25.0.0: jedno `tf init` uczy się repozytorium (wiedza w `.claude/`); usunięte `tf onboard`, `tf learn`, `tf addon`
     # i dodatki (`.tf/addons/`). Bez zmian w kontrakcie i zdarzeniach do pdi.
-    # 25.1.0–25.11.0: rdzeń fabryki: samosprawdzenie bramek i poprawki od odtworzenia błędu, raport metryk (przegląd
+    # 25.1.0–25.14.0: rdzeń fabryki: samosprawdzenie bramek i poprawki od odtworzenia błędu, raport metryk (przegląd
     # planu, koszt na fazę), odrzucone decyzje z komentarzy zgłoszeń, specyfikacje modułów z kryteriów zadań (pilot),
     # sędzia ewaluacji mierzony etykietami ludzi, zgłoszenia bez nadzoru tylko od zaufanych autorów, werdykt klasy B dla
-    # obcych skilli, wstrzymane niezaufane komentarze PR i zgoda na obce paczki, drabina minimalizmu w `tf-task`. Bez
-    # zmian w kontrakcie (przypięcie 0.34.0) i zdarzeniach do pdi.
+    # obcych skilli, wstrzymane niezaufane komentarze PR i zgoda na obce paczki, drabina minimalizmu w `tf-task`;
+    # skille: granica zaufania w ustaleniach bezpieczeństwa LLM, wrogie atrapy i dane jak z produkcji w testach,
+    # sceptyczna weryfikacja ustaleń audytu kodu. Bez zmian w kontrakcie (przypięcie 0.34.0) i zdarzeniach do pdi.
 
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.86
+    version: 0.1.87
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -61,6 +62,8 @@ products:
     # liczbowy bez scenariusza na granicy). Bez zmian w kontrakcie.
     # 0.1.85: kopia indeksu decyzji z API pdi (`CI_PDI_URL`) własnym kontem usługowym (DA4).
     # 0.1.86: menu aplikacji suity (W5): lista z `applications.schema.json` (kontrakt 0.38.0) od DI Identity.
+    # 0.1.87: wygląd suity (Q1): tokeny i Inter z przypiętego `design/` (bez Google Fonts), daty en-GB. Bez zmian
+    # w kontrakcie.
 
   - id: di-release
     name: DI Release
