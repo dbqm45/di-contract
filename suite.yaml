@@ -32,7 +32,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.10.0
+    version: 25.10.1
     version_source: { kind: tag }
     contract: 0.34.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -41,7 +41,7 @@ products:
     # `TF_PDI_TOKEN_CMD`.
     # 25.0.0: jedno `tf init` uczy się repozytorium (wiedza w `.claude/`); usunięte `tf onboard`, `tf learn`, `tf addon`
     # i dodatki (`.tf/addons/`). Bez zmian w kontrakcie i zdarzeniach do pdi.
-    # 25.1.0–25.10.0: rdzeń fabryki: samosprawdzenie bramek i poprawki od odtworzenia błędu, raport metryk (przegląd
+    # 25.1.0–25.10.1: rdzeń fabryki: samosprawdzenie bramek i poprawki od odtworzenia błędu, raport metryk (przegląd
     # planu, koszt na fazę), odrzucone decyzje z komentarzy zgłoszeń, specyfikacje modułów z kryteriów zadań (pilot),
     # sędzia ewaluacji mierzony etykietami ludzi, zgłoszenia bez nadzoru tylko od zaufanych autorów, werdykt klasy B dla
     # obcych skilli, wstrzymane niezaufane komentarze PR i zgoda na obce paczki. Bez zmian w kontrakcie (przypięcie
@@ -88,12 +88,14 @@ products:
   - id: di-release-control
     name: DI Release Control
     repo: dbqm45/evdt-shipscope-flags
-    version: 0.7.10
+    version: 0.7.11
     version_source: { file: package.json, kind: package-json }
     # Nie wymienia zdarzeń kontraktu; ma własny kontrakt dla serwisów (docs/sdk-api.md).
     # 0.7.9: menu aplikacji suity (W5): lista z `applications.schema.json` (0.38.0) od DI Identity, schemat przypięty
     # jako kopia w test/fixtures/di-contract-0.38.0 (bez pliku przypięcia).
     # 0.7.10: wygląd suity (F1): tokeny i fonty Inter z przypiętej kopii `design/` (f3ca912), tylko jasny.
+    # 0.7.11: powłoka suity (F2): menu boczne `dis-shell`, pigułki stanów z ikonami suity, `dis-btn`/`dis-input`,
+    # strona logowania jak w suicie; ta sama przypięta kopia `design/` (f3ca912).
 
   - id: di-channels
     name: DI Channels
