@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-11
+  date: 2026-12-12
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.38.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -132,7 +132,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.39
+    version: 0.1.40
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -153,6 +153,8 @@ products:
     # Od 0.1.39 `GET /api/suite/applications` (kontrakt 0.38.0) dla przełącznika aplikacji w każdej aplikacji: konta
     # usługowe DI Decision, DI Release, DI Definition i DI Release Control z rolą `di-identity:applications-reader`;
     # adres strony aplikacji z `PAGE_URL_<KLIENT>` (dbqm45/di-identity#51).
+    # Od 0.1.40 strony logowania Keycloak w wyglądzie suity: motyw `suite` w obrazie `di-identity-keycloak` (te same
+    # tagi co usługa), `loginTheme` ustawia `configure` (krok 8 redesignu, dbqm45/di-identity#52).
 
   - id: di-quality
     name: DI Quality
