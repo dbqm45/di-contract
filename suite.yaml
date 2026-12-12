@@ -32,7 +32,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.10.2
+    version: 25.11.0
     version_source: { kind: tag }
     contract: 0.34.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -41,11 +41,11 @@ products:
     # `TF_PDI_TOKEN_CMD`.
     # 25.0.0: jedno `tf init` uczy się repozytorium (wiedza w `.claude/`); usunięte `tf onboard`, `tf learn`, `tf addon`
     # i dodatki (`.tf/addons/`). Bez zmian w kontrakcie i zdarzeniach do pdi.
-    # 25.1.0–25.10.2: rdzeń fabryki: samosprawdzenie bramek i poprawki od odtworzenia błędu, raport metryk (przegląd
+    # 25.1.0–25.11.0: rdzeń fabryki: samosprawdzenie bramek i poprawki od odtworzenia błędu, raport metryk (przegląd
     # planu, koszt na fazę), odrzucone decyzje z komentarzy zgłoszeń, specyfikacje modułów z kryteriów zadań (pilot),
     # sędzia ewaluacji mierzony etykietami ludzi, zgłoszenia bez nadzoru tylko od zaufanych autorów, werdykt klasy B dla
-    # obcych skilli, wstrzymane niezaufane komentarze PR i zgoda na obce paczki. Bez zmian w kontrakcie (przypięcie
-    # 0.34.0) i zdarzeniach do pdi.
+    # obcych skilli, wstrzymane niezaufane komentarze PR i zgoda na obce paczki, drabina minimalizmu w `tf-task`. Bez
+    # zmian w kontrakcie (przypięcie 0.34.0) i zdarzeniach do pdi.
 
   - id: di-definition
     name: DI Definition
@@ -88,7 +88,7 @@ products:
   - id: di-release-control
     name: DI Release Control
     repo: dbqm45/evdt-shipscope-flags
-    version: 0.7.12
+    version: 0.7.13
     version_source: { file: package.json, kind: package-json }
     # Nie wymienia zdarzeń kontraktu; ma własny kontrakt dla serwisów (docs/sdk-api.md).
     # 0.7.9: menu aplikacji suity (W5): lista z `applications.schema.json` (0.38.0) od DI Identity, schemat przypięty
@@ -98,6 +98,8 @@ products:
     # strona logowania jak w suicie; ta sama przypięta kopia `design/` (f3ca912).
     # 0.7.12: ekran flag według kanwy (F3): liczniki, szybkie filtry, baner „co wymaga uwagi”, tabela z właścicielem,
     # trzy karty; sprawdzanie dostępności (Playwright i axe-core) w CI.
+    # 0.7.13: Settings podzielone na strony Rules i Notifications jak w kanwie (F4); `/settings` prowadzi na Rules,
+    # API bez zmian.
 
   - id: di-channels
     name: DI Channels
