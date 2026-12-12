@@ -32,7 +32,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.15.0
+    version: 25.16.0
     version_source: { kind: tag }
     contract: 0.34.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -41,10 +41,11 @@ products:
     # `TF_PDI_TOKEN_CMD`.
     # 25.0.0: jedno `tf init` uczy się repozytorium (wiedza w `.claude/`); usunięte `tf onboard`, `tf learn`, `tf addon`
     # i dodatki (`.tf/addons/`). Bez zmian w kontrakcie i zdarzeniach do pdi.
-    # 25.1.0–25.15.0: rdzeń fabryki: samosprawdzenie bramek i poprawki od odtworzenia błędu, raport metryk (przegląd
+    # 25.1.0–25.16.0: rdzeń fabryki: samosprawdzenie bramek i poprawki od odtworzenia błędu, raport metryk (przegląd
     # planu, koszt na fazę), odrzucone decyzje z komentarzy zgłoszeń, specyfikacje modułów z kryteriów zadań (pilot),
     # sędzia ewaluacji mierzony etykietami ludzi, zgłoszenia bez nadzoru tylko od zaufanych autorów, werdykt klasy B dla
-    # obcych skilli, wstrzymane niezaufane komentarze PR i zgoda na obce paczki, drabina minimalizmu w `tf-task`;
+    # obcych skilli, wstrzymane niezaufane komentarze PR i zgoda na obce paczki, drabina minimalizmu w `tf-task`,
+    # właściciele obszarów z bramką i zapisana zgoda przed PR w trybie Auto (`tf-risk`);
     # skille: granica zaufania w ustaleniach bezpieczeństwa LLM, wrogie atrapy i dane jak z produkcji w testach,
     # sceptyczna weryfikacja ustaleń audytu kodu, rozstrzyganie uwag z przeglądu specyfikacji względem kodu. Bez zmian
     # w kontrakcie (przypięcie 0.34.0) i zdarzeniach do pdi.
@@ -52,7 +53,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.88
+    version: 0.1.89
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -67,6 +68,8 @@ products:
     # w kontrakcie.
     # 0.1.88: powłoka suity (Q2): menu `dis-sidebar` i górny pasek, stany jako pigułki z ikoną suity, logowanie
     # w wyglądzie suity. Bez zmian w kontrakcie.
+    # 0.1.89: ekran historyjki według planszy suity (Q3): wiersz klucza i epiki, pigułki stanu, ramka na konflikt
+    # źródeł ze źródłami obok siebie, wiersze gotowości. Bez zmian w kontrakcie.
 
   - id: di-release
     name: DI Release
