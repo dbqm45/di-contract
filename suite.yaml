@@ -33,7 +33,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.31.0
+    version: 25.31.2
     version_source: { kind: tag }
     contract: 0.34.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -55,6 +55,8 @@ products:
     # w metrykach, raport zatrzymanej pracy, kolejka `tf-work` po limicie konta, plan zatrzymany przy wspólnych plikach
     # z innym zadaniem, wzorce bazowe projektu i `core-sweep` w trybie kodu, jeden przegląd całej gałęzi przed PR.
     # Bez zmian w kontrakcie (przypięcie 0.34.0) i zdarzeniach do pdi.
+    # 25.31.1–25.31.2: plan `tf-task` podaje pętli tryb końcowego przeglądu, sprawdzenia scenariuszy `qrm-task-check`
+    # przyjmują wywołanie skryptu (dbqm45/tf#543, #545). Bez zmian w kontrakcie i zdarzeniach do pdi.
 
   - id: di-definition
     name: DI Definition
