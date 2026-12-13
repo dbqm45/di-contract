@@ -142,7 +142,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.41
+    version: 0.1.42
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -167,6 +167,7 @@ products:
     # tagi co usługa), `loginTheme` ustawia `configure` (krok 8 redesignu, dbqm45/di-identity#52).
     # 0.1.41: konsola i motyw logowania na kopii design/ z f3ca912 (zbyt wysokie menu boczne przewija się,
     # dbqm45/di-identity#53).
+    # 0.1.42: konto usługowe Sprintdecka też z rolą `di-identity:applications-reader` (dbqm45/di-identity#54).
 
   - id: di-quality
     name: DI Quality
@@ -190,6 +191,9 @@ products:
     # Od 2026-12-13 na serwerze suity przez di-deploy (obraz z `main`, bez wydań: sha-153464f), baza, logowanie
     # Supabase i Realtime w projekcie Supabase Cloud (dbqm45/di-deploy#53, #54). Ze stroną startową, która pokazuje osobę
     # zalogowaną przez suitę i „Sign out” (dbqm45/sprintdeck#27).
+    # Menu aplikacji suity (siatka w pasku): lista z `applications.schema.json` (0.38.0) od DI Identity, schemat
+    # przypięty jako kopia w src/lib/suite/contract/ (bez pliku przypięcia), jak w DI Release Control
+    # (dbqm45/sprintdeck#28); na serwerze obraz sha-a0bc713 (dbqm45/di-deploy#55).
 
 # Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
 links:
