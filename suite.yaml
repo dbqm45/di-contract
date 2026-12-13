@@ -33,9 +33,9 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.31.2
+    version: 25.32.0
     version_source: { kind: tag }
-    contract: 0.34.0
+    contract: 0.38.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
     # Od 24.41.0 mode-pdi czyta skrzynkę i kopię decyzji suity z API pdi (`PDI_URL`, token z `TF_PDI_TOKEN_CMD`, DA4).
     # Od 24.42.0 `tf login` (kod urządzenia, sesja offline suity): mode-pdi bierze token z tej sesji, gdy nie ma
@@ -57,6 +57,8 @@ products:
     # Bez zmian w kontrakcie (przypięcie 0.34.0) i zdarzeniach do pdi.
     # 25.31.1–25.31.2: plan `tf-task` podaje pętli tryb końcowego przeglądu, sprawdzenia scenariuszy `qrm-task-check`
     # przyjmują wywołanie skryptu (dbqm45/tf#543, #545). Bez zmian w kontrakcie i zdarzeniach do pdi.
+    # 25.32.0: przypięty kontrakt 0.38.0 (kopie w mode-pdi i pack-it; zdarzenia i rekomendacje triażu niosą 0.38.0,
+    # pola bez zmian, dbqm45/tf#550).
 
   - id: di-definition
     name: DI Definition
@@ -84,12 +86,12 @@ products:
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.92
+    version: 0.2.93
     version_source: { file: package.json, kind: package-json }
-    contract: 0.34.0
-    # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.34.0.schema.json). Przypięcie liczy się po
+    contract: 0.38.0
+    # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.38.0.schema.json). Przypięcie liczy się po
     # kopii schematu zdarzeń; od 0.2.83 wszystkie kopie (zdarzenia, plan wydania, podsumowanie połączeń, katalog
-    # usług AN4) są z 0.34.0, a od 0.2.85 dochodzi kopia aplikacji (przełącznik aplikacji) z 0.38.0.
+    # usług AN4) były z 0.34.0, a od 0.2.85 doszła kopia aplikacji (przełącznik aplikacji) z 0.38.0.
     # 0.2.86: wygląd suity (S1): tokeny i Inter z przypiętej kopii design/, tylko jasny, bez Google Fonts. Bez zmian
     # w kontrakcie.
     # 0.2.87: rama suity (S2): menu boczne R1 (widoki z adresami, Deployment history osobno, ustawienia w tym samym
@@ -104,6 +106,8 @@ products:
     # (S4). Bez zmian w kontrakcie.
     # 0.2.92: przypięta kopia design/ z f3ca912: zbyt wysokie menu boczne przewija się zamiast ściskać grupy
     # (dbqm45/evdt-service-shipscope#166). Bez zmian w kontrakcie.
+    # 0.2.93: wszystkie kopie schematów z 0.38.0 (`*.v0.38.0.schema.json`); wychodzące zdarzenia niosą 0.38.0, pola
+    # bez zmian (dbqm45/evdt-service-shipscope#167).
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
@@ -125,9 +129,9 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.14
+    version: 0.1.15
     version_source: { file: package.json, kind: package-json }
-    contract: 0.37.0
+    contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
     # Od 0.1.8 przypomnienie gate.waiting idzie do osób z pola `to` (model operacyjny pdi, N1), inaczej do zatwierdzającego.
@@ -138,6 +142,7 @@ products:
     # Od 0.1.13 „Summarize thread” czyta długi wątek stronami; model dostaje pierwszą wiadomość i najnowsze ze znacznikiem pominiętych.
     # Od 0.1.14 ustawienia powiadomień (godziny ciszy, zatwierdzający zapasowy, obserwowane kanały, propozycje) w pliku
     # na wolumenie; z `SUITE_ADMIN_SECRET` podpisane GET/PUT /api/suite/channels-settings dla konsoli (AC4, 0.37.0).
+    # Od 0.1.15 przypięty kontrakt 0.38.0; zdarzenia niosą 0.38.0, pola bez zmian (dbqm45/di-channels#31).
 
   - id: di-identity
     name: DI Identity
@@ -174,11 +179,13 @@ products:
     repo: dbqm45/qa-platform
     version: 0.2.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.35.0
+    contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # `qa login` / `qa whoami` / `qa logout` przez DI Identity; `qa test` wysyła `started_by` (kontrakt 0.35.0).
     # Od 0.2.0 `report.html` w wyglądzie suity: przypięte `design/` (tools/design-pin.json), nadal jeden plik bez
     # zasobów z sieci (krok 9 redesignu, dbqm45/qa-platform#6).
+    # Przypięty kontrakt 0.38.0 (`tests.completed` niesie 0.38.0, pola bez zmian, dbqm45/qa-platform#7); repo nie ma
+    # workflow wydań, więc wersja pakietu zostaje 0.2.0.
 
   - id: sprintdeck
     name: Sprintdeck
