@@ -177,6 +177,18 @@ products:
     # Od 0.2.0 `report.html` w wyglądzie suity: przypięte `design/` (tools/design-pin.json), nadal jeden plik bez
     # zasobów z sieci (krok 9 redesignu, dbqm45/qa-platform#6).
 
+  - id: sprintdeck
+    name: Sprintdeck
+    repo: dbqm45/sprintdeck
+    version: 0.1.0
+    version_source: { file: package.json, kind: package-json }
+    # Planning poker z Consensus Engine; nie wymienia zdarzeń kontraktu. Logowanie przez DI Identity (klient
+    # `sprintdeck`, rola `member` w organizacji); pokój z agendy DI Decision podpisany własnym sekretem
+    # (`PDI_SPRINTDECK_SECRET`), poza kontraktem. Wygląd z przypiętej kopii `design/` (scripts/design-pin.json).
+    # Od 2026-12-13 na serwerze suity przez di-deploy (obraz z `main`, bez wydań: sha-153464f), baza, logowanie
+    # Supabase i Realtime w projekcie Supabase Cloud (dbqm45/di-deploy#53, #54). Ze stroną startową, która pokazuje osobę
+    # zalogowaną przez suitę i „Sign out” (dbqm45/sprintdeck#27).
+
 # Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
 links:
   - { from: di-agent-factory, to: di-decision, events: [gate.requested, metric.breached, run.started, run.progress, run.finished, decision.recorded] }
