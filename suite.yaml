@@ -33,7 +33,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.17.0
+    version: 25.31.0
     version_source: { kind: tag }
     contract: 0.34.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -49,6 +49,11 @@ products:
     # paczki, drabina minimalizmu w `tf-task`, właściciele obszarów z bramką i zapisana zgoda przed PR w trybie Auto
     # (`tf-risk`); skille: granica zaufania w ustaleniach bezpieczeństwa LLM, wrogie atrapy i dane jak z produkcji
     # w testach, sceptyczna weryfikacja ustaleń audytu kodu, rozstrzyganie uwag z przeglądu specyfikacji względem kodu.
+    # Bez zmian w kontrakcie (przypięcie 0.34.0) i zdarzeniach do pdi.
+    # 25.18.0–25.31.0: hook mode-pdi pokazuje na starcie sesji kolejkę strażnika założeń z API pdi
+    # (`GET /api/v1/guardian/pending`, dbqm45/tf#525); poza tym rdzeń fabryki: przejęcie zadania przez człowieka
+    # w metrykach, raport zatrzymanej pracy, kolejka `tf-work` po limicie konta, plan zatrzymany przy wspólnych plikach
+    # z innym zadaniem, wzorce bazowe projektu i `core-sweep` w trybie kodu, jeden przegląd całej gałęzi przed PR.
     # Bez zmian w kontrakcie (przypięcie 0.34.0) i zdarzeniach do pdi.
 
   - id: di-definition
