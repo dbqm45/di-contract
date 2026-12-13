@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-12
+  date: 2026-12-13
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.38.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -28,6 +28,7 @@ products:
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
     # Siatka konsoli otwiera menu aplikacji osoby z /api/suite/applications di-identity (kontrakt 0.38.0, dbqm45/pdi#307).
+    # Konsola na kopii design/ z f3ca912 (dbqm45/pdi#314); wersja pakietu bez zmian, na serwerze obraz sha-7215d21.
 
   - id: di-agent-factory
     name: DI Agent Factory
@@ -76,7 +77,7 @@ products:
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.91
+    version: 0.2.92
     version_source: { file: package.json, kind: package-json }
     contract: 0.34.0
     # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.34.0.schema.json). Przypięcie liczy się po
@@ -94,6 +95,8 @@ products:
     # kontrakcie.
     # 0.2.91: polityka CSP bez stylów w kodzie HTML (style-src 'self') i sprawdzanie dostępności przez axe-core
     # (S4). Bez zmian w kontrakcie.
+    # 0.2.92: przypięta kopia design/ z f3ca912: zbyt wysokie menu boczne przewija się zamiast ściskać grupy
+    # (dbqm45/evdt-service-shipscope#166). Bez zmian w kontrakcie.
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
@@ -132,7 +135,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.40
+    version: 0.1.41
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -155,6 +158,8 @@ products:
     # adres strony aplikacji z `PAGE_URL_<KLIENT>` (dbqm45/di-identity#51).
     # Od 0.1.40 strony logowania Keycloak w wyglądzie suity: motyw `suite` w obrazie `di-identity-keycloak` (te same
     # tagi co usługa), `loginTheme` ustawia `configure` (krok 8 redesignu, dbqm45/di-identity#52).
+    # 0.1.41: konsola i motyw logowania na kopii design/ z f3ca912 (zbyt wysokie menu boczne przewija się,
+    # dbqm45/di-identity#53).
 
   - id: di-quality
     name: DI Quality
