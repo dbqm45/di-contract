@@ -202,7 +202,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.2.8
+    version: 0.2.9
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -236,6 +236,10 @@ products:
     # zostaje, idzie za przenumerowanym kryterium, dostaje `# REVIEW` przy zmienionej treści albo `@obsolete` przy
     # usuniętej (kasowany przy następnej synchronizacji); nowe AC przez bramkę 1 (krok D4, dbqm45/qa-platform#18).
     # Bez zmian w kontrakcie.
+    # 0.2.9: `qa scenario draft KLUCZ --assist [--pages PLIK]` — Claude (Anthropic API, dodatek `assist`) proponuje
+    # przypadki `@neg` i `@edge` wybranych kryteriów; każdy z cytatem kryterium, sprawdzony (cytat, kroki, `Then`,
+    # limit 3 na AC-n) i przyjęty pytaniem; tylko na żądanie, kryteria idą do Anthropic dopiero z `--assist`
+    # (krok D5, dbqm45/qa-platform#19). Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
