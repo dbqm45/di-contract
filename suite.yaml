@@ -33,7 +33,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.39.0
+    version: 25.40.0
     version_source: { kind: tag }
     contract: 0.38.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -71,6 +71,8 @@ products:
     # 25.37.0–25.39.0: `tf-task`: szybka ścieżka zachowuje głębokość testu kryterium, nowa operacja robi to, co
     # operacje obok niej, a kryteria UI są sprawdzane uruchomieniem kodu, nie jego tekstem (dbqm45/tf#565–#567).
     # Bez zmian w kontrakcie i zdarzeniach do pdi.
+    # 25.40.0: `tf-task`: reguła mieszka w module obok trasy, trasa tylko ją wywołuje (dbqm45/tf#568). Bez zmian
+    # w kontrakcie i zdarzeniach do pdi.
 
   - id: di-definition
     name: DI Definition
