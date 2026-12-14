@@ -218,7 +218,7 @@ products:
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.1.2
+    version: 0.1.3
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -233,6 +233,10 @@ products:
     # 0.1.2: lista przebiegów projektu (po 50, filtr środowiska), strona przebiegu z przypadkami testowymi,
     # kryteriami akceptacji i plikami, `report.html` jako osobna strona w piaskownicy CSP, bez ciasteczek (krok Q3,
     # dbqm45/di-quality#3). Bez zmian w kontrakcie.
+    # 0.1.3: historyjki projektu i strona historyjki: kryteria akceptacji z DI Definition (`GET /api/suite/criteria`,
+    # rola `di-definition:items-reader`, DI Definition 0.1.92, DI Identity 0.1.44) i najnowszy wynik każdego kryterium
+    # w każdym środowisku; bez DI Definition kryteria z tagów testów (krok Q4, dbqm45/di-quality#4). Bez zmian
+    # w kontrakcie.
 
   - id: sprintdeck
     name: Sprintdeck
