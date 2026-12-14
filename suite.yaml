@@ -65,7 +65,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.90
+    version: 0.1.91
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -83,6 +83,9 @@ products:
     # 0.1.89: ekran historyjki według planszy suity (Q3): wiersz klucza i epiki, pigułki stanu, ramka na konflikt
     # źródeł ze źródłami obok siebie, wiersze gotowości. Bez zmian w kontrakcie.
     # 0.1.90: CSP bez wyjątku dla stylów (Q4): `style-src 'self'`; style Reacta idą przez CSSOM. Bez zmian
+    # w kontrakcie.
+    # 0.1.91: kryteria akceptacji każdej pozycji ponumerowane AC-1…AC-n w `GET /api/items/:key` (`acScenarios`),
+    # z każdego źródła, nie tylko z Jiry (dbqm45/ci_for_sdlc#181); czyta je `qa story show` DI Quality. Bez zmian
     # w kontrakcie.
 
   - id: di-release
@@ -179,7 +182,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.2.0
+    version: 0.2.2
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -189,6 +192,12 @@ products:
     # Przypięty kontrakt 0.38.0 (`tests.completed` niesie 0.38.0, pola bez zmian, dbqm45/qa-platform#7).
     # Od 2026-12-14 wydania z tagami: workflow Release liczy wersję z Conventional Commits, tag `vX.Y.Z` i GitHub
     # Release (dbqm45/qa-platform#8); pierwszy tag v0.2.0. Akcja `qa-test` przypinana do tagu (`qa-test@v0.2.0`).
+    # 0.2.1: `qa test --junit` (JUnit XML, który DI Definition łączy z kryteriami) i tagi `@KLUCZ` / `@KLUCZ:AC-n`
+    # w scenariuszach; klucze historyjek trafiają do `items` w `tests.completed`, gdy nie ma `--item`
+    # (dbqm45/qa-platform#10). Bez zmian w kontrakcie.
+    # 0.2.2: `qa story show KLUCZ` czyta historyjkę z DI Definition (`QA_DEFINITION_URL`, `QA_DEFINITION_TOKEN`)
+    # albo z zapisanej odpowiedzi (`--file`): gotowość i kryteria AC-n (dbqm45/qa-platform#11). Bez zmian
+    # w kontrakcie.
 
   - id: sprintdeck
     name: Sprintdeck
