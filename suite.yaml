@@ -33,7 +33,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.33.0
+    version: 25.34.0
     version_source: { kind: tag }
     contract: 0.38.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -61,6 +61,8 @@ products:
     # pola bez zmian, dbqm45/tf#550).
     # 25.32.1–25.33.0: rdzeń fabryki: końcowy przegląd domyślnie w pętli `tf-task`, poprawki testu obciążeniowego
     # i recenzentów (dbqm45/tf#552–#557). Bez zmian w kontrakcie i zdarzeniach do pdi.
+    # 25.34.0: `tf-task` sprawdza specyfikację z dokumentami domeny i trzyma się nazw testów repozytorium; test
+    # obciążeniowy tf vs Maister 3 (dbqm45/tf#558, #559). Bez zmian w kontrakcie i zdarzeniach do pdi.
 
   - id: di-definition
     name: DI Definition
