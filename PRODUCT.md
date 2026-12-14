@@ -17,7 +17,7 @@ na jedno pytanie:
 | DI Agent Factory | dbqm45/tf | Kto (który agent) buduje i za ile? |
 | DI Release | dbqm45/evdt-service-shipscope | Co jest wdrożone i co naprawdę widzą użytkownicy? |
 | DI Release Control | dbqm45/evdt-shipscope-flags | Jak bezpiecznie włączyć funkcję per usługa i środowisko? |
-| DI Quality | dbqm45/qa-platform | Czy to działa i na jakiej podstawie? |
+| DI Quality | dbqm45/qa-platform (CLI `qa`), dbqm45/di-quality (strona w suicie) | Czy to działa i na jakiej podstawie? |
 | DI Team | (planowana; znak i ekrany w kanwie v3) | Co zespół i jego agenci robią teraz? |
 | DI Knowledge | dbqm45/knowledge-topology | Co organizacja wie i jak spójna jest ta wiedza? |
 | DI Assistant | (planowana) | Odpowiedź z cytatami dla osób spoza IT |

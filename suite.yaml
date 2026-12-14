@@ -152,7 +152,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.42
+    version: 0.1.43
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -178,6 +178,7 @@ products:
     # 0.1.41: konsola i motyw logowania na kopii design/ z f3ca912 (zbyt wysokie menu boczne przewija się,
     # dbqm45/di-identity#53).
     # 0.1.42: konto usługowe Sprintdecka też z rolą `di-identity:applications-reader` (dbqm45/di-identity#54).
+    # 0.1.43: konto usługowe DI Quality też z rolą `di-identity:applications-reader` (dbqm45/di-identity#55).
 
   - id: di-quality
     name: DI Quality
@@ -198,6 +199,19 @@ products:
     # 0.2.2: `qa story show KLUCZ` czyta historyjkę z DI Definition (`QA_DEFINITION_URL`, `QA_DEFINITION_TOKEN`)
     # albo z zapisanej odpowiedzi (`--file`): gotowość i kryteria AC-n (dbqm45/qa-platform#11). Bez zmian
     # w kontrakcie.
+
+  - id: di-quality-service
+    name: DI Quality (service)
+    repo: dbqm45/di-quality
+    version: 0.1.0
+    version_source: { file: package.json, kind: package-json }
+    contract: 0.38.0
+    pin: { file: tools/contract-pin.json, kind: json-version }
+    # Usługa DI Quality ze stroną w suicie (krok Q1 planu dbqm45/qa-platform docs/plan-quality-service.pl.md);
+    # z szablonu dbqm45/di-service-template. Logowanie przez DI Identity (poufny klient `di-quality`, PKCE, bez
+    # zakresu `email`), powłoka suity z przypiętej kopii `design/` (tools/design-pin.json), przełącznik aplikacji
+    # z `/api/suite/applications` (kontrakt 0.38.0); na razie pusta strona Projects. Nie wymienia zdarzeń
+    # kontraktu (dbqm45/di-quality#1).
 
   - id: sprintdeck
     name: Sprintdeck
