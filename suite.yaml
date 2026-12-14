@@ -33,7 +33,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.41.0
+    version: 25.42.0
     version_source: { kind: tag }
     contract: 0.38.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -74,6 +74,9 @@ products:
     # 25.40.0: `tf-task`: reguła mieszka w module obok trasy, trasa tylko ją wywołuje (dbqm45/tf#568). Bez zmian
     # w kontrakcie i zdarzeniach do pdi.
     # 25.41.0: `tf-task`: przykład domenowy z `breaks` trafia do testu w całości (dbqm45/tf#570). Bez zmian
+    # w kontrakcie i zdarzeniach do pdi.
+    # 25.42.0: `tf-task`: nowy plik trafia na listę, która wymienia jego sąsiadów (skrypt w `package.json`, cel
+    # Makefile, eksporty `index`); `run_state.py verify` ostrzega, gdy go tam brak (dbqm45/tf#571). Bez zmian
     # w kontrakcie i zdarzeniach do pdi.
 
   - id: di-definition
