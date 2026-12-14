@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-13
+  date: 2026-12-14
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.38.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -69,7 +69,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.91
+    version: 0.1.92
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -91,6 +91,9 @@ products:
     # 0.1.91: kryteria akceptacji każdej pozycji ponumerowane AC-1…AC-n w `GET /api/items/:key` (`acScenarios`),
     # z każdego źródła, nie tylko z Jiry (dbqm45/ci_for_sdlc#181); czyta je `qa story show` DI Quality. Bez zmian
     # w kontrakcie.
+    # 0.1.92: `GET /api/suite/criteria` — kryteria akceptacji historyjki dla konta usługowego DI Quality (rola
+    # `di-definition:items-reader`, tylko organizacja `CI_SUITE_ORGANIZATION`; krok Q4, dbqm45/ci_for_sdlc#182).
+    # Bez zmian w kontrakcie.
 
   - id: di-release
     name: DI Release
@@ -156,7 +159,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.43
+    version: 0.1.44
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -183,6 +186,8 @@ products:
     # dbqm45/di-identity#53).
     # 0.1.42: konto usługowe Sprintdecka też z rolą `di-identity:applications-reader` (dbqm45/di-identity#54).
     # 0.1.43: konto usługowe DI Quality też z rolą `di-identity:applications-reader` (dbqm45/di-identity#55).
+    # 0.1.44: klient `di-definition` z rolą `items-reader` tylko dla kont usługowych; ma ją konto DI Quality
+    # (kryteria historyjki obok wyników testów, krok Q4, dbqm45/di-identity#56).
 
   - id: di-quality
     name: DI Quality
