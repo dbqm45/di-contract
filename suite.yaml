@@ -33,7 +33,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.35.0
+    version: 25.36.0
     version_source: { kind: tag }
     contract: 0.38.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -65,6 +65,9 @@ products:
     # obciążeniowy tf vs Maister 3 (dbqm45/tf#558, #559). Bez zmian w kontrakcie i zdarzeniach do pdi.
     # 25.35.0: specyfikacja wymaga przykładów z dokumentów domeny sprawdzonych na obecnym kodzie (dbqm45/tf#561).
     # Bez zmian w kontrakcie i zdarzeniach do pdi.
+    # 25.36.0: `tf-task` bez nadzoru robi z STORY-001 plastry w jednym PR zamiast zatrzymania na podziale, a testy
+    # kryteriów obejmują każdą klasę błędnego wejścia i regułę modułu (dbqm45/tf#562, #563). Bez zmian w kontrakcie
+    # i zdarzeniach do pdi.
 
   - id: di-definition
     name: DI Definition
