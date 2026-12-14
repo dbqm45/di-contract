@@ -183,7 +183,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.2.2
+    version: 0.2.3
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -199,11 +199,14 @@ products:
     # 0.2.2: `qa story show KLUCZ` czyta historyjkę z DI Definition (`QA_DEFINITION_URL`, `QA_DEFINITION_TOKEN`)
     # albo z zapisanej odpowiedzi (`--file`): gotowość i kryteria AC-n (dbqm45/qa-platform#11). Bez zmian
     # w kontrakcie.
+    # 0.2.3: `qa test` i `qa rerun` wysyłają przebieg z raportem i JUnit do usługi DI Quality (`QA_QUALITY_URL`,
+    # `QA_QUALITY_TOKEN` z tokenem wysyłki projektu), `qa execution upload <id>`, wejścia `quality-url` i
+    # `quality-token` akcji `qa-test` (krok Q2, dbqm45/qa-platform#13). Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.1.0
+    version: 0.1.1
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -212,6 +215,9 @@ products:
     # zakresu `email`), powłoka suity z przypiętej kopii `design/` (tools/design-pin.json), przełącznik aplikacji
     # z `/api/suite/applications` (kontrakt 0.38.0); na razie pusta strona Projects. Nie wymienia zdarzeń
     # kontraktu (dbqm45/di-quality#1).
+    # 0.1.1: projekty organizacji, tokeny wysyłki projektu (`dqu_…`, 30/90/365 dni, pokazane raz), przyjmowanie
+    # przebiegów z `qa` przez `POST /api/v1/executions` i retencja 90 dni (krok Q2, dbqm45/di-quality#2). Bez zmian
+    # w kontrakcie.
 
   - id: sprintdeck
     name: Sprintdeck
