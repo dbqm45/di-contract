@@ -195,7 +195,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.2.4
+    version: 0.2.5
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -217,6 +217,9 @@ products:
     # 0.2.4: przy DI Quality i pdi najpierw wysyłka do DI Quality, a `report_url` w `tests.completed` to strona
     # przebiegu z jej odpowiedzi (tylko https; `QA_REPORT_BASE_URL` jako zapas) (krok Q3, dbqm45/qa-platform#14).
     # Bez zmian w kontrakcie.
+    # 0.2.5: bez `QA_QUALITY_TOKEN` przebieg idzie do DI Quality w imieniu osoby zalogowanej przez `qa login`
+    # (świeży token dostępu sesji, nigdy zapisany; `QA_QUALITY_ORG` wskazuje organizację); `qa login` prosi o
+    # `openid organization:*` (dbqm45/qa-platform#15, wymaga DI Quality 0.1.5). Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
