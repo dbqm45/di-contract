@@ -200,7 +200,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.2.7
+    version: 0.2.8
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -230,6 +230,10 @@ products:
     # nadpisówka; `docs/test-design.md` (krok D3, dbqm45/qa-platform#16). Bez zmian w kontrakcie.
     # 0.2.7: akcja `qa-test` trzyma cache na `uv.lock` platformy i wysyła artefakty `upload-artifact@v7` (Node 24)
     # (dbqm45/qa-platform#17). Bez zmian w kontrakcie.
+    # 0.2.8: `qa scenario draft KLUCZ` dla istniejącego pliku synchronizuje go z historyjką: scenariusz `@KLUCZ:AC-n`
+    # zostaje, idzie za przenumerowanym kryterium, dostaje `# REVIEW` przy zmienionej treści albo `@obsolete` przy
+    # usuniętej (kasowany przy następnej synchronizacji); nowe AC przez bramkę 1 (krok D4, dbqm45/qa-platform#18).
+    # Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
