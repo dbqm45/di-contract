@@ -33,7 +33,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.34.0
+    version: 25.35.0
     version_source: { kind: tag }
     contract: 0.38.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -63,6 +63,8 @@ products:
     # i recenzentów (dbqm45/tf#552–#557). Bez zmian w kontrakcie i zdarzeniach do pdi.
     # 25.34.0: `tf-task` sprawdza specyfikację z dokumentami domeny i trzyma się nazw testów repozytorium; test
     # obciążeniowy tf vs Maister 3 (dbqm45/tf#558, #559). Bez zmian w kontrakcie i zdarzeniach do pdi.
+    # 25.35.0: specyfikacja wymaga przykładów z dokumentów domeny sprawdzonych na obecnym kodzie (dbqm45/tf#561).
+    # Bez zmian w kontrakcie i zdarzeniach do pdi.
 
   - id: di-definition
     name: DI Definition
@@ -185,7 +187,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.2.3
+    version: 0.2.4
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -204,11 +206,14 @@ products:
     # 0.2.3: `qa test` i `qa rerun` wysyłają przebieg z raportem i JUnit do usługi DI Quality (`QA_QUALITY_URL`,
     # `QA_QUALITY_TOKEN` z tokenem wysyłki projektu), `qa execution upload <id>`, wejścia `quality-url` i
     # `quality-token` akcji `qa-test` (krok Q2, dbqm45/qa-platform#13). Bez zmian w kontrakcie.
+    # 0.2.4: przy DI Quality i pdi najpierw wysyłka do DI Quality, a `report_url` w `tests.completed` to strona
+    # przebiegu z jej odpowiedzi (tylko https; `QA_REPORT_BASE_URL` jako zapas) (krok Q3, dbqm45/qa-platform#14).
+    # Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.1.1
+    version: 0.1.2
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -220,6 +225,9 @@ products:
     # 0.1.1: projekty organizacji, tokeny wysyłki projektu (`dqu_…`, 30/90/365 dni, pokazane raz), przyjmowanie
     # przebiegów z `qa` przez `POST /api/v1/executions` i retencja 90 dni (krok Q2, dbqm45/di-quality#2). Bez zmian
     # w kontrakcie.
+    # 0.1.2: lista przebiegów projektu (po 50, filtr środowiska), strona przebiegu z przypadkami testowymi,
+    # kryteriami akceptacji i plikami, `report.html` jako osobna strona w piaskownicy CSP, bez ciasteczek (krok Q3,
+    # dbqm45/di-quality#3). Bez zmian w kontrakcie.
 
   - id: sprintdeck
     name: Sprintdeck
