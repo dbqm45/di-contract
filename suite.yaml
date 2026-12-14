@@ -221,7 +221,7 @@ products:
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.1.4
+    version: 0.1.5
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -242,6 +242,9 @@ products:
     # w kontrakcie.
     # 0.1.4: przewodnik „Get started” na pustej liście projektów i na stronie projektu bez przebiegów (projekt, token,
     # `qa test`, fragmenty do skopiowania), dbqm45/di-quality#5. Bez zmian w kontrakcie.
+    # 0.1.5: przebieg wysłany z laptopa po `qa login`, w imieniu osoby i bez tokenu wysyłki (token publicznego
+    # klienta `di-quality-cli`, tylko osoba z rolą `editor` albo `admin` w organizacji projektu, nagłówek
+    # `X-Quality-Organization`), przewodnik z drogą „laptop” i „CI”, dbqm45/di-quality#6. Bez zmian w kontrakcie.
 
   - id: sprintdeck
     name: Sprintdeck
