@@ -184,8 +184,9 @@ products:
     # `qa login` / `qa whoami` / `qa logout` przez DI Identity; `qa test` wysyła `started_by` (kontrakt 0.35.0).
     # Od 0.2.0 `report.html` w wyglądzie suity: przypięte `design/` (tools/design-pin.json), nadal jeden plik bez
     # zasobów z sieci (krok 9 redesignu, dbqm45/qa-platform#6).
-    # Przypięty kontrakt 0.38.0 (`tests.completed` niesie 0.38.0, pola bez zmian, dbqm45/qa-platform#7); repo nie ma
-    # workflow wydań, więc wersja pakietu zostaje 0.2.0.
+    # Przypięty kontrakt 0.38.0 (`tests.completed` niesie 0.38.0, pola bez zmian, dbqm45/qa-platform#7).
+    # Od 2026-12-14 wydania z tagami: workflow Release liczy wersję z Conventional Commits, tag `vX.Y.Z` i GitHub
+    # Release (dbqm45/qa-platform#8); pierwszy tag v0.2.0. Akcja `qa-test` przypinana do tagu (`qa-test@v0.2.0`).
 
   - id: sprintdeck
     name: Sprintdeck
