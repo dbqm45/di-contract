@@ -28,7 +28,11 @@ products:
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
     # Siatka konsoli otwiera menu aplikacji osoby z /api/suite/applications di-identity (kontrakt 0.38.0, dbqm45/pdi#307).
-    # Konsola na kopii design/ z f3ca912 (dbqm45/pdi#314); wersja pakietu bez zmian, na serwerze obraz sha-7215d21.
+    # Konsola na kopii design/ z f3ca912 (dbqm45/pdi#314).
+    # Na serwerze obraz sha-9383852 (wersja pakietu bez zmian, kontrakt 0.38.0): przeglądanie decyzji P1–P9 (Connect
+    # i tokeny osobiste, duplikaty, przegląd okresowy, tematy, eksport, link w wątku Slacka, Jira i Confluence przez
+    # /api/v1/related i /api/v1/drafts) oraz podpowiedzi z miarami trafności i po znaczeniu (pdi[semantic] w obrazie,
+    # włączane PDI_SEMANTIC=1; dbqm45/pdi#322–#327).
 
   - id: di-agent-factory
     name: DI Agent Factory
@@ -154,7 +158,7 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.15
+    version: 0.1.16
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -168,6 +172,8 @@ products:
     # Od 0.1.14 ustawienia powiadomień (godziny ciszy, zatwierdzający zapasowy, obserwowane kanały, propozycje) w pliku
     # na wolumenie; z `SUITE_ADMIN_SECRET` podpisane GET/PUT /api/suite/channels-settings dla konsoli (AC4, 0.37.0).
     # Od 0.1.15 przypięty kontrakt 0.38.0; zdarzenia niosą 0.38.0, pola bez zmian (dbqm45/di-channels#31).
+    # Od 0.1.16 po zapisie decyzji ze Slacka odpowiedź w wątku z linkiem do niej w konsoli pdi (`decision_url`,
+    # dbqm45/di-channels#32, dbqm45/pdi#322).
 
   - id: di-identity
     name: DI Identity
