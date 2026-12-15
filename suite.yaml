@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-14
+  date: 2026-12-15
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.39.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -23,7 +23,7 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.38.0
+    contract: 0.39.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
@@ -33,11 +33,14 @@ products:
     # i tokeny osobiste, duplikaty, przegląd okresowy, tematy, eksport, link w wątku Slacka, Jira i Confluence przez
     # /api/v1/related i /api/v1/drafts) oraz podpowiedzi z miarami trafności i po znaczeniu (pdi[semantic] w obrazie,
     # włączane PDI_SEMANTIC=1; dbqm45/pdi#322–#327).
+    # Na serwerze obraz sha-ed86722 (kontrakt 0.39.0, AN15): inwentarz AI organizacji w `ai-inventory.yaml` rejestru
+    # (`pdi-records inventory`) i dziennik działań agentów przyjmowany przez odbiornik na POST /audit/tf, podpisany
+    # sekretem tf (`pdi-records audit`; dbqm45/pdi#330).
 
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.42.0
+    version: 25.47.0
     version_source: { kind: tag }
     contract: 0.38.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -82,6 +85,9 @@ products:
     # 25.42.0: `tf-task`: nowy plik trafia na listę, która wymienia jego sąsiadów (skrypt w `package.json`, cel
     # Makefile, eksporty `index`); `run_state.py verify` ostrzega, gdy go tam brak (dbqm45/tf#571). Bez zmian
     # w kontrakcie i zdarzeniach do pdi.
+    # 25.43.0–25.47.0: `tf-task`: kryterium w komentarzu testu, test kryterium UI bez zależności, ostrzeżenie o zbyt
+    # cienkim teście odmowy i warstwie bez testu; hook podpowiada decyzje pdi związane z poleceniem, przez API pdi
+    # (dbqm45/tf#574–#582). Bez zmian w kontrakcie i zdarzeniach do pdi.
 
   - id: di-definition
     name: DI Definition
