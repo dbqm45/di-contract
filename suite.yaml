@@ -28,7 +28,11 @@ products:
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
     # Siatka konsoli otwiera menu aplikacji osoby z /api/suite/applications di-identity (kontrakt 0.38.0, dbqm45/pdi#307).
-    # Konsola na kopii design/ z f3ca912 (dbqm45/pdi#314); wersja pakietu bez zmian, na serwerze obraz sha-7215d21.
+    # Konsola na kopii design/ z f3ca912 (dbqm45/pdi#314).
+    # Na serwerze obraz sha-9383852 (wersja pakietu bez zmian, kontrakt 0.38.0): przeglądanie decyzji P1–P9 (Connect
+    # i tokeny osobiste, duplikaty, przegląd okresowy, tematy, eksport, link w wątku Slacka, Jira i Confluence przez
+    # /api/v1/related i /api/v1/drafts) oraz podpowiedzi z miarami trafności i po znaczeniu (pdi[semantic] w obrazie,
+    # włączane PDI_SEMANTIC=1; dbqm45/pdi#322–#327).
 
   - id: di-agent-factory
     name: DI Agent Factory
