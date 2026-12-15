@@ -20,7 +20,12 @@ What it checks (ported from pdi tests/test_contract.py, where the contract lived
  10. the service catalog (0.33.0, AN4): service names are unique, depends_on names only services of the same
      catalog and never the service itself, and a service name has the shape of applies_to.components;
  11. the applications list (0.38.0, W5): each app once, and the schema refuses an e-mail, a link with a query,
-     credentials or plain http outside localhost.
+     credentials or plain http outside localhost;
+ 12. the AI inventory (0.39.0, AN15): system ids are unique, services named in runs_in are in the service catalog
+     (for the example, the example catalog), and the schema refuses a system in pilot or production without a risk
+     class or with a prohibited one, an agent without agent_id and an e-mail;
+ 13. the agent audit record (0.39.0, AN15): the example carries the current contract_version, and the schema refuses
+     an agent without an owner and any content field (a prompt, a command, a file's content).
 Exit code: 0 — consistent, 1 — a problem (each one listed). Prints nothing from the files beyond names and paths.
 """
 
@@ -117,6 +122,8 @@ def check() -> list[str]:
     problems += operating_model_check()
     problems += channels_settings_check()
     problems += applications_check()
+    problems += inventory_check()
+    problems += audit_check(version)
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -377,6 +384,62 @@ def applications_check() -> list[str]:
             out.append(f"applications.schema.json: accepts {where}")
     local = {**sample, "applications": [{**first, "url": "http://localhost:8080/admin"}]}
     out += problems_in("applications.schema.json", local, "http on localhost")
+    return out
+
+
+def inventory_problems(inventory: dict[str, Any], services: set[str] | None, where: str) -> list[str]:
+    """System ids are unique; with the organization's service names given, runs_in.services names only those."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for system in inventory.get("systems", []):
+        if system["id"] in seen:
+            out.append(f"{where}: {system['id']} is listed twice")
+        seen.add(system["id"])
+        for name in system.get("runs_in", {}).get("services", []):
+            if services is not None and name not in services:
+                out.append(f"{where}: {system['id']} runs in {name}, which is not in the service catalog")
+    return out
+
+
+def inventory_check() -> list[str]:
+    """The sample is consistent with the sample catalog, and the schema refuses the broken variants (0.39.0, AN15)."""
+    sample = load("examples/ai-inventory.json")
+    services = {s["name"] for s in load("examples/service-catalog.json")["services"]}
+    out = inventory_problems(sample, services, "examples/ai-inventory.json")
+    first = sample["systems"][0]
+    if not inventory_problems({**sample, "systems": [first, first]}, services, "twice"):
+        out.append("check_contract.py: a system listed twice is not caught")
+    unknown = {**first, "runs_in": {"services": ["no-such-service"]}}
+    if not inventory_problems({**sample, "systems": [unknown]}, services, "unknown"):
+        out.append("check_contract.py: a service outside the catalog is not caught")
+    broken = {
+        "a system in production without a risk class": {**first, "risk": {"class": "unclassified"}},
+        "a prohibited system in a pilot": {**first, "status": "pilot", "risk": {"class": "prohibited"}},
+        "an agent without agent_id": {**first, "kind": "agent"},
+        "an owner's e-mail": {**first, "owner": {"name": "Anna", "email": "anna@example.com"}},
+    }
+    for where, system in broken.items():
+        if not problems_in("ai-inventory.schema.json", {**sample, "systems": [system]}, where):
+            out.append(f"ai-inventory.schema.json: accepts {where}")
+    planned = {**first, "status": "planned", "risk": {"class": "unclassified"}}
+    out += problems_in("ai-inventory.schema.json", {**sample, "systems": [planned]}, "an unclassified planned system")
+    return out
+
+
+def audit_check(version: str) -> list[str]:
+    """The sample carries the current version; the record has no place for content (0.39.0, AN15)."""
+    sample = load("examples/agent-audit-event.json")
+    out = [] if sample.get("contract_version") == version else [f"examples/agent-audit-event.json: contract_version is not {version}"]
+    agent = {k: v for k, v in sample["agent"].items() if k != "owner"}
+    broken = {
+        "an agent without an owner": {**sample, "agent": agent},
+        "a prompt": {**sample, "prompt": "..."},
+        "a command": {**sample, "action": {**sample["action"], "command": "rm -rf build"}},
+        "a file's content": {**sample, "action": {**sample["action"], "target": {**sample["action"]["target"], "content": "..."}}},
+    }
+    for where, record in broken.items():
+        if not problems_in("agent-audit-event.schema.json", record, where):
+            out.append(f"agent-audit-event.schema.json: accepts {where}")
     return out
 
 
