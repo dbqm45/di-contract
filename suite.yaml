@@ -40,9 +40,9 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.47.0
+    version: 25.48.0
     version_source: { kind: tag }
-    contract: 0.38.0
+    contract: 0.39.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
     # Od 24.41.0 mode-pdi czyta skrzynkę i kopię decyzji suity z API pdi (`PDI_URL`, token z `TF_PDI_TOKEN_CMD`, DA4).
     # Od 24.42.0 `tf login` (kod urządzenia, sesja offline suity): mode-pdi bierze token z tej sesji, gdy nie ma
@@ -88,6 +88,9 @@ products:
     # 25.43.0–25.47.0: `tf-task`: kryterium w komentarzu testu, test kryterium UI bez zależności, ostrzeżenie o zbyt
     # cienkim teście odmowy i warstwie bez testu; hook podpowiada decyzje pdi związane z poleceniem, przez API pdi
     # (dbqm45/tf#574–#582). Bez zmian w kontrakcie i zdarzeniach do pdi.
+    # 25.48.0: kontrakt 0.39.0; hook `audit_report.py` trybu mode-pdi zapisuje działania agentów jako `agent-audit-event`
+    # w `.tf/logs/agent-audit.jsonl` i wysyła je paczkami na POST /audit/tf DI Decision; włączany przez
+    # `PDI_SUITE_ORGANIZATION` (AN15, dbqm45/tf#583).
 
   - id: di-definition
     name: DI Definition
