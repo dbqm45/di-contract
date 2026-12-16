@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-15
+  date: 2026-12-16
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.39.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -36,6 +36,8 @@ products:
     # Na serwerze obraz sha-ed86722 (kontrakt 0.39.0, AN15): inwentarz AI organizacji w `ai-inventory.yaml` rejestru
     # (`pdi-records inventory`) i dziennik działań agentów przyjmowany przez odbiornik na POST /audit/tf, podpisany
     # sekretem tf (`pdi-records audit`; dbqm45/pdi#330).
+    # Od sha-3705da6 konsola ma stronę „AI inventory” (`/ai`): inwentarz i dziennik agentów z filtrami, tylko do
+    # odczytu, dla każdej roli organizacji (dbqm45/pdi#332, na serwerze od dbqm45/di-deploy#69).
 
   - id: di-agent-factory
     name: DI Agent Factory
