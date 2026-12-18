@@ -25,7 +25,11 @@ What it checks (ported from pdi tests/test_contract.py, where the contract lived
      (for the example, the example catalog), and the schema refuses a system in pilot or production without a risk
      class or with a prohibited one, an agent without agent_id and an e-mail;
  13. the agent audit record (0.39.0, AN15): the example carries the current contract_version, and the schema refuses
-     an agent without an owner and any content field (a prompt, a command, a file's content).
+     an agent without an owner and any content field (a prompt, a command, a file's content);
+ 14. the model connection (0.40.0, AN14, DS5): at most one check per model, a check's model is the default or the fast
+     one, and the schema refuses a key or any other secret, an address with credentials, a query, plain http outside
+     localhost or /v1 at the end, a protocol outside openai and anthropic, a failed check or listing without a reason
+     and an e-mail; the samples of $defs.listing, $defs.check_request and $defs.status pass.
 Exit code: 0 — consistent, 1 — a problem (each one listed). Prints nothing from the files beyond names and paths.
 """
 
@@ -124,6 +128,7 @@ def check() -> list[str]:
     problems += applications_check()
     problems += inventory_check()
     problems += audit_check(version)
+    problems += model_connection_check()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -440,6 +445,68 @@ def audit_check(version: str) -> list[str]:
     for where, record in broken.items():
         if not problems_in("agent-audit-event.schema.json", record, where):
             out.append(f"agent-audit-event.schema.json: accepts {where}")
+    return out
+
+
+def model_connection_problems(connection: dict[str, Any], where: str) -> list[str]:
+    """A check is about the default or the fast model, and there is at most one per model."""
+    chosen = {connection.get("default_model"), connection.get("fast_model")} - {None}
+    seen: set[str] = set()
+    out: list[str] = []
+    for check in connection.get("checks", []):
+        if check["model"] in seen:
+            out.append(f"{where}: {check['model']} is checked twice")
+        if check["model"] not in chosen:
+            out.append(f"{where}: a check of {check['model']}, which is neither the default nor the fast model")
+        seen.add(check["model"])
+    return out
+
+
+def model_connection_check() -> list[str]:
+    """The sample is consistent, and the schema refuses a secret and the broken variants (0.40.0, AN14, DS5)."""
+    sample = load("examples/model-connection.json")
+    out = model_connection_problems(sample, "examples/model-connection.json")
+    first = sample["checks"][0]
+    if not model_connection_problems({**sample, "checks": [first, first]}, "twice"):
+        out.append("check_contract.py: a model checked twice is not caught")
+    if not model_connection_problems({**sample, "checks": [{**first, "model": "other-model"}]}, "other"):
+        out.append("check_contract.py: a check of a model that is not chosen is not caught")
+    passed = {k: v for k, v in first.items() if k != "by"}
+    broken = {
+        "an API key": {**sample, "api_key": "sk-test"},
+        "a key in the listing": {**sample, "listing": {**sample["listing"], "key": "sk-test"}},
+        "a token header": {**sample, "headers": {"Authorization": "Bearer x"}},
+        "an address with credentials": {**sample, "base_url": "https://ola:secret@llm.example.com"},
+        "an address with a query": {**sample, "base_url": "https://llm.example.com?key=x"},
+        "an address with /v1": {**sample, "base_url": "https://llm.example.com/v1"},
+        "plain http": {**sample, "base_url": "http://llm.example.com"},
+        "a chosen protocol": {**sample, "protocol": "gemini"},
+        "a failed check without a reason": {**sample, "checks": [{**passed, "outcome": "failed"}]},
+        "a passed check with a reason": {**sample, "checks": [{**passed, "reason": "timeout"}]},
+        "a failed listing with models": {**sample, "listing": {**sample["listing"], "outcome": "failed", "reason": "timeout"}},
+        "an answer's text": {**sample, "checks": [{**passed, "answer": "..."}]},
+        "an e-mail": {**sample, "updated_by": {**sample["updated_by"], "email": "ola@example.com"}},
+        "a model id with a space": {**sample, "default_model": "claude opus"},
+    }
+    for where, data in broken.items():
+        if not problems_in("model-connection.schema.json", data, where):
+            out.append(f"model-connection.schema.json: accepts {where}")
+    fresh = {**sample, "auth": "suite_token", "protocol": None, "default_model": None, "fast_model": None}
+    for key in ("listing", "checks"):
+        fresh.pop(key)
+    out += problems_in("model-connection.schema.json", fresh, "a connection before the first listing")
+    out += problems_in("model-connection.schema.json", {**sample, "base_url": "http://localhost:4000/gateway"}, "http on localhost")
+    schema = load("model-connection.schema.json")
+    samples = {
+        "listing": {"at": sample["updated_at"], "outcome": "failed", "reason": "unauthorized", "protocol": None, "models": []},
+        "check_request": {"model": sample["default_model"], "by": sample["updated_by"]},
+        "status": {"app": "di-channels", "source": "env", "ai": "off", "reason": "no_key", "key": "missing"},
+    }
+    for name, data in samples.items():
+        sub = {**schema, "$ref": f"#/$defs/{name}"}
+        errors = list(Draft202012Validator(sub).iter_errors(data))
+        if errors:
+            out.append(f"model-connection.schema.json: $defs.{name} rejects the sample: {errors[0].message}")
     return out
 
 
