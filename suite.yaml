@@ -23,7 +23,7 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.39.0
+    contract: 0.40.1
     pin: { file: tools/contract-pin.json, kind: json-version }
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
@@ -38,6 +38,10 @@ products:
     # sekretem tf (`pdi-records audit`; dbqm45/pdi#330).
     # Od sha-3705da6 konsola ma stronę „AI inventory” (`/ai`): inwentarz i dziennik agentów z filtrami, tylko do
     # odczytu, dla każdej roli organizacji (dbqm45/pdi#332, na serwerze od dbqm45/di-deploy#69).
+    # Od sha-56c20b1 przypięty kontrakt 0.40.1; odbiornik daje drugiemu przeglądowi tf model organizacji (AN14, DS5):
+    # podpisane sekretem tf `GET /model` z połączeniem z `GET /api/suite/model-connection` di-identity (rola
+    # `di-identity:model-connection-reader`) i, dla gatewaya przyjmującego tokeny suity, krótkim tokenem klienta
+    # `di-decision-model` (dbqm45/pdi#336, na serwerze od dbqm45/di-deploy#74).
 
   - id: di-agent-factory
     name: DI Agent Factory
@@ -197,7 +201,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.48
+    version: 0.1.49
     version_source: { file: package.json, kind: package-json }
     contract: 0.40.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -236,6 +240,8 @@ products:
     # dla konta usługowego DI Channels (AN14, dbqm45/di-identity#60).
     # 0.1.48: klient `di-quality-model` (bez ról) i rola `di-identity:model-connection-reader` dla konta usługowego
     # DI Quality, które przekazuje połączenie z modelem `qa --assist` (AN14, dbqm45/di-identity#61).
+    # 0.1.49: klient `di-decision-model` (bez ról) i rola `di-identity:model-connection-reader` dla konta usługowego
+    # DI Decision, którego odbiornik przekazuje połączenie z modelem drugiemu przeglądowi tf (AN14, dbqm45/di-identity#62).
 
   - id: di-quality
     name: DI Quality
