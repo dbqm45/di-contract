@@ -173,9 +173,9 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.16
+    version: 0.1.17
     version_source: { file: package.json, kind: package-json }
-    contract: 0.38.0
+    contract: 0.40.1
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
     # Od 0.1.8 przypomnienie gate.waiting idzie do osób z pola `to` (model operacyjny pdi, N1), inaczej do zatwierdzającego.
@@ -189,11 +189,15 @@ products:
     # Od 0.1.15 przypięty kontrakt 0.38.0; zdarzenia niosą 0.38.0, pola bez zmian (dbqm45/di-channels#31).
     # Od 0.1.16 po zapisie decyzji ze Slacka odpowiedź w wątku z linkiem do niej w konsoli pdi (`decision_url`,
     # dbqm45/di-channels#32, dbqm45/pdi#322).
+    # Od 0.1.17 przypięty kontrakt 0.40.1; sugestie i podsumowania wątków na modelu organizacji (AN14, DS5): połączenie
+    # z `GET /api/suite/model-connection` di-identity (rola `di-identity:model-connection-reader`), token klienta
+    # `di-channels-model` albo klucz dla gatewaya, podpisane trasy strony AI model; bez połączenia organizacji
+    # `ANTHROPIC_API_KEY`, przy nieczytelnym połączeniu bez AI (dbqm45/di-channels#33).
 
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.46
+    version: 0.1.47
     version_source: { file: package.json, kind: package-json }
     contract: 0.40.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -228,6 +232,8 @@ products:
     # 0.1.46: klient gatewaya modelu `di-definition-model` (`modelClients`): client_credentials, bez żadnej roli,
     # tylko audience `di-model-gateway`; jego token aplikacja pokazuje gatewayowi organizacji (AN14 krok 3,
     # dbqm45/di-identity#58).
+    # 0.1.47: klient `di-channels-model` (jak `di-definition-model`, bez ról) i rola `di-identity:model-connection-reader`
+    # dla konta usługowego DI Channels (AN14, dbqm45/di-identity#60).
 
   - id: di-quality
     name: DI Quality
