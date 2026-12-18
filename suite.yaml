@@ -189,9 +189,9 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.44
+    version: 0.1.45
     version_source: { file: package.json, kind: package-json }
-    contract: 0.38.0
+    contract: 0.40.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
     # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
@@ -218,6 +218,9 @@ products:
     # 0.1.43: konto usługowe DI Quality też z rolą `di-identity:applications-reader` (dbqm45/di-identity#55).
     # 0.1.44: klient `di-definition` z rolą `items-reader` tylko dla kont usługowych; ma ją konto DI Quality
     # (kryteria historyjki obok wyników testów, krok Q4, dbqm45/di-identity#56).
+    # 0.1.45: przypięty kontrakt 0.40.0; strona AI model w Admin Console i `GET /api/suite/model-connection` dla kont
+    # usługowych z rolą `di-identity:model-connection-reader` (na start DI Definition). Bez klucza; listę i sprawdzenie
+    # modelu robi aplikacja na podpisane żądanie konsoli, nigdy DI Identity (AN14 krok 2, DS5, dbqm45/di-identity#57).
 
   - id: di-quality
     name: DI Quality
