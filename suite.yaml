@@ -11,7 +11,7 @@ suite:
   release: "2026.11"
   date: 2026-12-18
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
-  contract: 0.40.0
+  contract: 0.40.1
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
   # historii w contract/README.md; DI Release przeszło z 0.4.0 na 0.14.0 po porównaniu schematów, krok 4 planu).
   # Przypięcie spoza zakresu [contract_compatible_from, contract] jest błędem.
@@ -97,7 +97,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.92
+    version: 0.1.93
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -122,6 +122,10 @@ products:
     # 0.1.92: `GET /api/suite/criteria` — kryteria akceptacji historyjki dla konta usługowego DI Quality (rola
     # `di-definition:items-reader`, tylko organizacja `CI_SUITE_ORGANIZATION`; krok Q4, dbqm45/ci_for_sdlc#182).
     # Bez zmian w kontrakcie.
+    # 0.1.93: model organizacji (AN14 krok 3, DS5): połączenie z DI Identity, wywołania przez gateway organizacji
+    # tokenem klienta `di-definition-model` bez ról albo kluczem `CI_AI_GATEWAY_KEY`, podpisane trasy strony AI model
+    # (`$defs.listing`, `check`, `status` kontraktu 0.40.x, kopia schematu w testach; przypięcie bez zmian,
+    # dbqm45/ci_for_sdlc#184).
 
   - id: di-release
     name: DI Release
@@ -189,7 +193,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.45
+    version: 0.1.46
     version_source: { file: package.json, kind: package-json }
     contract: 0.40.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -221,6 +225,9 @@ products:
     # 0.1.45: przypięty kontrakt 0.40.0; strona AI model w Admin Console i `GET /api/suite/model-connection` dla kont
     # usługowych z rolą `di-identity:model-connection-reader` (na start DI Definition). Bez klucza; listę i sprawdzenie
     # modelu robi aplikacja na podpisane żądanie konsoli, nigdy DI Identity (AN14 krok 2, DS5, dbqm45/di-identity#57).
+    # 0.1.46: klient gatewaya modelu `di-definition-model` (`modelClients`): client_credentials, bez żadnej roli,
+    # tylko audience `di-model-gateway`; jego token aplikacja pokazuje gatewayowi organizacji (AN14 krok 3,
+    # dbqm45/di-identity#58).
 
   - id: di-quality
     name: DI Quality
