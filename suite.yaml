@@ -197,7 +197,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.47
+    version: 0.1.48
     version_source: { file: package.json, kind: package-json }
     contract: 0.40.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -234,11 +234,13 @@ products:
     # dbqm45/di-identity#58).
     # 0.1.47: klient `di-channels-model` (jak `di-definition-model`, bez ról) i rola `di-identity:model-connection-reader`
     # dla konta usługowego DI Channels (AN14, dbqm45/di-identity#60).
+    # 0.1.48: klient `di-quality-model` (bez ról) i rola `di-identity:model-connection-reader` dla konta usługowego
+    # DI Quality, które przekazuje połączenie z modelem `qa --assist` (AN14, dbqm45/di-identity#61).
 
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.2.9
+    version: 0.2.10
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -276,11 +278,15 @@ products:
     # przypadki `@neg` i `@edge` wybranych kryteriów; każdy z cytatem kryterium, sprawdzony (cytat, kroki, `Then`,
     # limit 3 na AC-n) i przyjęty pytaniem; tylko na żądanie, kryteria idą do Anthropic dopiero z `--assist`
     # (krok D5, dbqm45/qa-platform#19). Bez zmian w kontrakcie.
+    # 0.2.10: `--assist` pyta bramkę modeli organizacji, gdy ją wskazała w DI Identity: `qa` czyta połączenie z DI Quality
+    # (`GET /api/v1/model`, ten sam token wysyłki albo `qa login`), protokół Anthropic przez SDK albo OpenAI przez chat
+    # completions, token suity od DI Quality albo `QA_AI_GATEWAY_KEY`; 404 = Anthropic jak dotąd, nieczytelny wybór
+    # organizacji zatrzymuje `--assist` (AN14, dbqm45/qa-platform#21, wymaga DI Quality 0.1.6). Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.1.5
+    version: 0.1.6
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -304,6 +310,10 @@ products:
     # 0.1.5: przebieg wysłany z laptopa po `qa login`, w imieniu osoby i bez tokenu wysyłki (token publicznego
     # klienta `di-quality-cli`, tylko osoba z rolą `editor` albo `admin` w organizacji projektu, nagłówek
     # `X-Quality-Organization`), przewodnik z drogą „laptop” i „CI”, dbqm45/di-quality#6. Bez zmian w kontrakcie.
+    # 0.1.6: `GET /api/v1/model` dla `qa --assist`: połączenie organizacji z jej bramką modeli z DI Identity (rola
+    # `di-identity:model-connection-reader`) i przy `suite_token` krótki token klienta `di-quality-model`; te same
+    # poświadczenia co wysyłka, treść historyjek nie przechodzi przez usługę (AN14, dbqm45/di-quality#7). Bez zmian
+    # w kontrakcie.
 
   - id: sprintdeck
     name: Sprintdeck
