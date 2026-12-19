@@ -51,6 +51,9 @@ products:
     # Od sha-59d7b6e pozycja „zamrozić baseline?” ma krótki tytuł, a miary stoją na stronie bramki jako dowód; po
     # dzisiejszym baseline'ie `/value` nie proponuje drugiego, a nieustawiony ShipScope to „not set”, nie błąd
     # (AN3 krok 4, sprawdzenie na żywo; dbqm45/pdi#342, na serwerze od dbqm45/di-deploy#78).
+    # Od sha-b6cbf09 inwentarz AI zmienia w konsoli tylko admin organizacji (DO4): formularz na `/ai/systems/new` i
+    # `/ai/systems/<id>`, zapis z wykrywaniem konfliktu, historią i commitem w rejestrze, zakładka „Changes” dla
+    # każdej roli (dbqm45/pdi#346–#347, na serwerze od dbqm45/di-deploy#79).
 
   - id: di-agent-factory
     name: DI Agent Factory
