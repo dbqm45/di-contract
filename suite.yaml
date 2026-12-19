@@ -42,6 +42,9 @@ products:
     # podpisane sekretem tf `GET /model` z połączeniem z `GET /api/suite/model-connection` di-identity (rola
     # `di-identity:model-connection-reader`) i, dla gatewaya przyjmującego tokeny suity, krótkim tokenem klienta
     # `di-decision-model` (dbqm45/pdi#336, na serwerze od dbqm45/di-deploy#74).
+    # Od sha-49baa26 pomiar wartości AN3: miary M1–M9 tydzień po tygodniu (MCP `value_report`) i baseline zamrażany
+    # decyzją człowieka `value.baseline` w skrzynce, zapisany w `value/baseline-<data>.yaml` rejestru (MCP
+    # `propose_value_baseline`; dbqm45/pdi#339–#340, na serwerze od dbqm45/di-deploy#76).
 
   - id: di-agent-factory
     name: DI Agent Factory
