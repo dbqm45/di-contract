@@ -29,7 +29,12 @@ What it checks (ported from pdi tests/test_contract.py, where the contract lived
  14. the model connection (0.40.0, AN14, DS5): at most one check per model, a check's model is the default or the fast
      one, and the schema refuses a key or any other secret, an address with credentials, a query, plain http outside
      localhost or /v1 at the end, a protocol outside openai and anthropic, a failed check or listing without a reason
-     and an e-mail; the samples of $defs.listing, $defs.check_request and $defs.status pass.
+     and an e-mail; the samples of $defs.listing, $defs.check_request and $defs.status pass;
+ 15. the incident (0.41.0, AN2, DO7): the record and the payloads of incident.opened and incident.resolved share their
+     fields and definitions, incident.resolved carries every field of incident.opened, the external sender monitor
+     (not a suite app, so outside origin.app and source.kind) sends only incident events, and the schemas refuse a
+     resolved incident without resolved_at, an open one with it, an e-mail, a monitor without its tool, a deployment
+     without a version or ref, a link with credentials or plain http and an unknown severity.
 Exit code: 0 — consistent, 1 — a problem (each one listed). Prints nothing from the files beyond names and paths.
 """
 
@@ -46,6 +51,8 @@ from jsonschema import Draft202012Validator
 CONTRACT = Path(__file__).resolve().parents[1] / "contract"
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 KEY_PATTERN = "^[A-Z][A-Z0-9]+-[0-9]+$"
+# Senders of events that are not suite apps (0.41.0): no origin.app, no decision source.kind.
+EXTERNAL_SOURCES = {"monitor"}
 PREFIXES = {"problem": "PRB", "change": "CHG", "task": "TSK", "decision": "DEC"}
 FIXTURES = {
     "fixtures/story-shape/stories.json": "fixtures/story-shape/stories.schema.json",
@@ -129,6 +136,7 @@ def check() -> list[str]:
     problems += inventory_check()
     problems += audit_check(version)
     problems += model_connection_check()
+    problems += incident_check()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -147,7 +155,7 @@ def origin_problems() -> list[str]:
     problems = []
     if decision != recorded:
         problems.append("origin: decision.schema.json and decision.recorded differ")
-    apps = event["properties"]["source"]["enum"]
+    apps = [a for a in event["properties"]["source"]["enum"] if a not in EXTERNAL_SOURCES]
     if decision.get("properties", {}).get("app", {}).get("enum") != apps:
         problems.append("origin.app: the apps differ from the event source enum")
     kinds = load("decision.schema.json")["properties"]["source"]["properties"]["kind"]["enum"]
@@ -507,6 +515,64 @@ def model_connection_check() -> list[str]:
         errors = list(Draft202012Validator(sub).iter_errors(data))
         if errors:
             out.append(f"model-connection.schema.json: $defs.{name} rejects the sample: {errors[0].message}")
+    return out
+
+
+def _without_refs(props: dict[str, Any]) -> dict[str, Any]:
+    """Field definitions with $ref paths cut to their last segment, so the record and the event compare equal."""
+    return {k: ({"$ref": v["$ref"].rsplit("/", 1)[-1]} if "$ref" in v else v) for k, v in props.items()}
+
+
+def incident_check() -> list[str]:
+    """Record and events agree, monitor sends only incidents, and broken variants are refused (0.41.0, AN2, DO7)."""
+    out: list[str] = []
+    record = load("incident.schema.json")
+    event = load("event.schema.json")
+    opened = event["$defs"]["incident_opened"]["properties"]
+    resolved = event["$defs"]["incident_resolved"]["properties"]
+    shared = {k: v for k, v in opened.items() if k != "incident"}
+    rec = _without_refs(record["properties"])
+    for name, definition in _without_refs(shared).items():
+        if rec.get(name) != definition:
+            out.append(f"incident: {name} differs between incident.schema.json and incident.opened")
+    if record["$defs"] != event["$defs"]["incident_parts"]:
+        out.append("incident: $defs differ between incident.schema.json and event.schema.json incident_parts")
+    missing = sorted(set(opened) - set(resolved))
+    if missing:
+        out.append(f"incident.resolved: lacks the fields of incident.opened: {', '.join(missing)}")
+    for name in ("resolved_at", "response", "report"):
+        if _without_refs(resolved).get(name) != rec.get(name):
+            out.append(f"incident: {name} differs between incident.schema.json and incident.resolved")
+
+    sample = load("examples/incident.json")
+    opened_event = load("examples/event-incident.opened.json")
+    payload = opened_event["payload"]
+    broken = {
+        "a resolved incident without resolved_at": {k: v for k, v in sample.items() if k != "resolved_at"},
+        "an open incident with resolved_at": {**sample, "status": "open"},
+        "an e-mail": {**sample, "detected_by": {"kind": "person", "name": "Ola", "email": "ola@example.com"}},
+        "a monitor without its tool": {**sample, "detected_by": {"kind": "monitor"}},
+        "a deployment without a version or ref": {**sample, "deployment": {"service": "document-processing"}},
+        "a link with credentials": {**sample, "url": "https://ola:secret@alerts.example.com/a/1"},
+        "plain http": {**sample, "url": "http://alerts.example.com/a/1"},
+        "an unknown severity": {**sample, "severity": "critical"},
+        "alert content": {**sample, "alert": "stack trace ..."},
+    }
+    for where, data in broken.items():
+        if not problems_in("incident.schema.json", data, where):
+            out.append(f"incident.schema.json: accepts {where}")
+    events = {
+        "a monitor sending another event type": {**opened_event, "type": "metric.breached",
+            "payload": {"metric": "uptime", "value": 1, "threshold": 2}},
+        "incident.resolved without resolved_at": {**opened_event, "type": "incident.resolved"},
+        "incident.opened without source_id": {**opened_event, "payload": {k: v for k, v in payload.items() if k != "source_id"}},
+    }
+    for where, data in events.items():
+        if not problems_in("event.schema.json", data, where):
+            out.append(f"event.schema.json: accepts {where}")
+    person = {**payload, "detected_by": {"kind": "person", "name": "Ola", "id": "f3a1"}}
+    person.pop("deployment")
+    out += problems_in("event.schema.json", {**opened_event, "source": "pdi", "payload": person}, "an incident opened by a person in pdi")
     return out
 
 
