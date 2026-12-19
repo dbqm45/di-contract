@@ -55,7 +55,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.48.0
+    version: 25.49.0
     version_source: { kind: tag }
     contract: 0.39.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -106,6 +106,8 @@ products:
     # 25.48.0: kontrakt 0.39.0; hook `audit_report.py` trybu mode-pdi zapisuje działania agentów jako `agent-audit-event`
     # w `.tf/logs/agent-audit.jsonl` i wysyła je paczkami na POST /audit/tf DI Decision; włączany przez
     # `PDI_SUITE_ORGANIZATION` (AN15, dbqm45/tf#583).
+    # 25.49.0: drugi przegląd mode-pdi (`second_review.py`) idzie do modelu organizacji: połączenie i token z podpisanego
+    # sekretem tf `GET /model` odbiornika DI Decision, bez niego jak dotąd (AN14, DS5, dbqm45/tf#584). Bez zmian w kontrakcie.
 
   - id: di-definition
     name: DI Definition
