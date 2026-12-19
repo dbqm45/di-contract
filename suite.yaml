@@ -45,6 +45,9 @@ products:
     # Od sha-49baa26 pomiar wartości AN3: miary M1–M9 tydzień po tygodniu (MCP `value_report`) i baseline zamrażany
     # decyzją człowieka `value.baseline` w skrzynce, zapisany w `value/baseline-<data>.yaml` rejestru (MCP
     # `propose_value_baseline`; dbqm45/pdi#339–#340, na serwerze od dbqm45/di-deploy#76).
+    # Od sha-665e098 konsola ma stronę „Value” (`/value`, każda rola): miary obok ostatniego baseline'u, „Propose
+    # baseline” dla ról decydujących, oraz sekcję „Wartość (AN3)” w `pdi-stats` (dbqm45/pdi#341, na serwerze od
+    # dbqm45/di-deploy#77).
 
   - id: di-agent-factory
     name: DI Agent Factory
