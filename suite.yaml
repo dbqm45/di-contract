@@ -48,6 +48,9 @@ products:
     # Od sha-665e098 konsola ma stronę „Value” (`/value`, każda rola): miary obok ostatniego baseline'u, „Propose
     # baseline” dla ról decydujących, oraz sekcję „Wartość (AN3)” w `pdi-stats` (dbqm45/pdi#341, na serwerze od
     # dbqm45/di-deploy#77).
+    # Od sha-59d7b6e pozycja „zamrozić baseline?” ma krótki tytuł, a miary stoją na stronie bramki jako dowód; po
+    # dzisiejszym baseline'ie `/value` nie proponuje drugiego, a nieustawiony ShipScope to „not set”, nie błąd
+    # (AN3 krok 4, sprawdzenie na żywo; dbqm45/pdi#342, na serwerze od dbqm45/di-deploy#78).
 
   - id: di-agent-factory
     name: DI Agent Factory
