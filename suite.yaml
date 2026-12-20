@@ -23,7 +23,7 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.41.0
+    contract: 0.42.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
@@ -58,6 +58,10 @@ products:
     # i `incident.resolved` od monitoringu organizacji na POST /events/monitor (sekret `PDI_MONITOR_SIGNING_SECRET`,
     # pusty = 404) i zapisuje je w `incidents/INC-n.json` rejestru, `pdi-records incident` dla wpisów ręcznych
     # (dbqm45/pdi#350, na serwerze od dbqm45/di-deploy#80).
+    # Od sha-be37949 przypięty kontrakt 0.42.0; konsola ma stronę „Incidents” (zgłoszenie każdej roli, rozwiązanie
+    # i powiązania dla editor i admin), a incydent sev1–sev2 otwiera w skrzynce decyzję chronioną `incident.response`
+    # z decydentem z operating modelu albo właścicielem usługi z katalogu (dbqm45/pdi#351, na serwerze od
+    # dbqm45/di-deploy#81).
 
   - id: di-agent-factory
     name: DI Agent Factory
