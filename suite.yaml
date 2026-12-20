@@ -70,6 +70,10 @@ products:
     # i liczba słów artefaktu bramki (`read`) w pozycji skrzynki i we wpisie `gate.decided` historii zmiany; bez
     # zapisu przy samym odczycie strony i bez pomiaru decyzji ze spotkania (dbqm45/pdi#355, na serwerze od
     # dbqm45/di-deploy#83).
+    # Od sha-e66c843 (kontrakt 0.42.0) pieczątki AN8 w raporcie procesu (DV1): zatwierdzenia szybsze niż
+    # max(30 s, słowa/10) per bramka, nigdy per osoba; propozycja `reduce` w skrzynce dla bramki, która zatrzymuje
+    # zmiany, a w co najmniej połowie zatwierdzeń jest pieczątką, B5 tylko z ostrzeżeniem, kolumna „Too fast to read”
+    # na stronie Flow (dbqm45/pdi#356, na serwerze od dbqm45/di-deploy#84).
 
   - id: di-agent-factory
     name: DI Agent Factory
