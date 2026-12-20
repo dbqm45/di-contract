@@ -66,6 +66,10 @@ products:
     # raport po incydencie `incidents/INC-n.md` z działaniami zgłaszanymi jako PRB, incydenty na śladzie zmiany
     # i narzędzia MCP `incidents` oraz `open_incident` (każda rola i agent) (dbqm45/pdi#352, na serwerze od
     # dbqm45/di-deploy#82).
+    # Od sha-f95a755 (kontrakt 0.42.0) pomiar AN8: czas od pierwszego pokazania formularza decyzji do zapisu
+    # i liczba słów artefaktu bramki (`read`) w pozycji skrzynki i we wpisie `gate.decided` historii zmiany; bez
+    # zapisu przy samym odczycie strony i bez pomiaru decyzji ze spotkania (dbqm45/pdi#355, na serwerze od
+    # dbqm45/di-deploy#83).
 
   - id: di-agent-factory
     name: DI Agent Factory
