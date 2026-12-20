@@ -62,6 +62,10 @@ products:
     # i powiązania dla editor i admin), a incydent sev1–sev2 otwiera w skrzynce decyzję chronioną `incident.response`
     # z decydentem z operating modelu albo właścicielem usługi z katalogu (dbqm45/pdi#351, na serwerze od
     # dbqm45/di-deploy#81).
+    # Od sha-e86542a (kontrakt 0.42.0) MTTR (M10) i liczba incydentów w `/value`, incydenty w „Queue and quality”,
+    # raport po incydencie `incidents/INC-n.md` z działaniami zgłaszanymi jako PRB, incydenty na śladzie zmiany
+    # i narzędzia MCP `incidents` oraz `open_incident` (każda rola i agent) (dbqm45/pdi#352, na serwerze od
+    # dbqm45/di-deploy#82).
 
   - id: di-agent-factory
     name: DI Agent Factory
