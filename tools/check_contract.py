@@ -34,7 +34,9 @@ What it checks (ported from pdi tests/test_contract.py, where the contract lived
      fields and definitions, incident.resolved carries every field of incident.opened, the external sender monitor
      (not a suite app, so outside origin.app and source.kind) sends only incident events, and the schemas refuse a
      resolved incident without resolved_at, an open one with it, an e-mail, a monitor without its tool, a deployment
-     without a version or ref, a link with credentials or plain http and an unknown severity.
+     without a version or ref, a link with credentials or plain http and an unknown severity;
+ 16. the protected decision types (0.42.0): autonomy.protected_types in contract.json is the list autonomy.schema.json
+     holds at level 3, and each protected type is in autonomy.decision_types with protected: true and level 3.
 Exit code: 0 — consistent, 1 — a problem (each one listed). Prints nothing from the files beyond names and paths.
 """
 
@@ -137,6 +139,7 @@ def check() -> list[str]:
     problems += audit_check(version)
     problems += model_connection_check()
     problems += incident_check()
+    problems += protected_types_check()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -574,6 +577,38 @@ def incident_check() -> list[str]:
     person.pop("deployment")
     out += problems_in("event.schema.json", {**opened_event, "source": "pdi", "payload": person}, "an incident opened by a person in pdi")
     return out
+
+
+def protected_types_check() -> list[str]:
+    """contract.json and autonomy.schema.json name the same protected types, each in the catalog (0.42.0)."""
+    out: list[str] = []
+    autonomy = load("contract.json")["autonomy"]
+    protected = autonomy["protected_types"]
+    held = _walk_allof(load("autonomy.schema.json"))
+    if [sorted(enum) for enum in held] != [sorted(protected)]:
+        out.append("autonomy.schema.json: the types held at level 3 are not contract.json autonomy.protected_types")
+    catalog = {t["decision_type"]: t for t in autonomy["decision_types"]}
+    for name in protected:
+        entry = catalog.get(name)
+        if entry is None or entry.get("protected") is not True or entry.get("default_level") != 3:
+            out.append(f"contract.json: protected type {name} is not in decision_types with protected: true, level 3")
+    return out
+
+
+def _walk_allof(node: Any) -> list[list[str]]:
+    """Every decision_type enum that an if/then rule anywhere in the schema holds at level 3."""
+    found: list[list[str]] = []
+    if isinstance(node, dict):
+        for rule in node.get("allOf", []) if isinstance(node.get("allOf"), list) else []:
+            enum = rule.get("if", {}).get("properties", {}).get("decision_type", {}).get("enum")
+            if enum and rule.get("then", {}).get("properties", {}).get("level", {}).get("const") == 3:
+                found.append(enum)
+        for value in node.values():
+            found += _walk_allof(value)
+    elif isinstance(node, list):
+        for value in node:
+            found += _walk_allof(value)
+    return found
 
 
 def main() -> int:
