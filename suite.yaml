@@ -74,6 +74,9 @@ products:
     # max(30 s, słowa/10) per bramka, nigdy per osoba; propozycja `reduce` w skrzynce dla bramki, która zatrzymuje
     # zmiany, a w co najmniej połowie zatwierdzeń jest pieczątką, B5 tylko z ostrzeżeniem, kolumna „Too fast to read”
     # na stronie Flow (dbqm45/pdi#356, na serwerze od dbqm45/di-deploy#84).
+    # Od sha-462969b (kontrakt 0.42.0) miara M11 „zatwierdzenia szybsze niż czytanie” tydzień po tygodniu na stronie
+    # Value, w `value_report` (MCP) i `pdi-stats`, dla całej organizacji (dbqm45/pdi#357, na serwerze od
+    # dbqm45/di-deploy#85).
 
   - id: di-agent-factory
     name: DI Agent Factory
