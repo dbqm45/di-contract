@@ -77,6 +77,10 @@ products:
     # Od sha-462969b (kontrakt 0.42.0) miara M11 „zatwierdzenia szybsze niż czytanie” tydzień po tygodniu na stronie
     # Value, w `value_report` (MCP) i `pdi-stats`, dla całej organizacji (dbqm45/pdi#357, na serwerze od
     # dbqm45/di-deploy#85).
+    # Od sha-27c0d19 (kontrakt 0.42.0) strona Run review (AN9): miesięczna próbka zmian do przeczytania (zatrzymania
+    # na bramkach, rundy `not_met`, incydenty, nieudane przebiegi, koszt, losowe), notatki bez autora i kategorie
+    # liczone przez rundy i zespoły, w rejestrze `run-review/RRRR-MM.yaml` (dbqm45/pdi#360, #361, na serwerze od
+    # dbqm45/di-deploy#86).
 
   - id: di-agent-factory
     name: DI Agent Factory
