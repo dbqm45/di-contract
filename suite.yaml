@@ -379,6 +379,10 @@ products:
     # Menu aplikacji suity (siatka w pasku): lista z `applications.schema.json` (0.38.0) od DI Identity, schemat
     # przypięty jako kopia w src/lib/suite/contract/ (bez pliku przypięcia), jak w DI Release Control
     # (dbqm45/sprintdeck#28); na serwerze obraz sha-a0bc713 (dbqm45/di-deploy#55).
+    # Organizacje (krok 3 planu wielodostępności, dbqm45/sprintdeck#36): logowanie wpuszcza członka każdej organizacji
+    # z rolą `member`, a pokoje należą do organizacji. Serwer podpisuje organizacje osoby sekretem
+    # `SPRINTDECK_ORG_SECRET`, a baza sprawdza podpis tą samą wartością z Vault (poza kontraktem); na serwerze obraz
+    # sha-b47570e (dbqm45/di-deploy#88).
 
 # Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
 links:
