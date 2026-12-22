@@ -81,6 +81,9 @@ products:
     # na bramkach, rundy `not_met`, incydenty, nieudane przebiegi, koszt, losowe), notatki bez autora i kategorie
     # liczone przez rundy i zespoły, w rejestrze `run-review/RRRR-MM.yaml` (dbqm45/pdi#360, #361, na serwerze od
     # dbqm45/di-deploy#86).
+    # Od sha-763c556 (kontrakt 0.42.0) kategoria z naprawą idzie z Run review do fabryki jako jedno zgłoszenie PRB
+    # w kanale `postmortem` ze zmianami, notatkami i linkami do przebiegów; narzędzie MCP `run_review` (tylko odczyt)
+    # i wiersz w `pdi-stats` (dbqm45/pdi#362, na serwerze od dbqm45/di-deploy#87).
 
   - id: di-agent-factory
     name: DI Agent Factory
