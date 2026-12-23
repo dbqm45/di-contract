@@ -223,7 +223,7 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.18
+    version: 0.1.19
     version_source: { file: package.json, kind: package-json }
     contract: 0.40.1
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -246,6 +246,8 @@ products:
     # Od 0.1.18 ustawienia i model AI osobno dla każdej organizacji (`settings/<alias>.json`; dawny `settings.json`
     # przy starcie przechodzi do organizacji domyślnej `SUITE_ORGANIZATION`), krok 1 planu wielu organizacji
     # (dbqm45/di-channels#35).
+    # Od 0.1.19 każda przestrzeń Slacka z własnym tokenem bota i organizacją (`installations.json`, token zaszyfrowany
+    # `DI_CHANNELS_TOKEN_KEY`); `SLACK_BOT_TOKEN` to przestrzeń organizacji domyślnej, krok 2 (dbqm45/di-channels#36).
 
   - id: di-identity
     name: DI Identity
