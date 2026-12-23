@@ -223,7 +223,7 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.17
+    version: 0.1.18
     version_source: { file: package.json, kind: package-json }
     contract: 0.40.1
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -243,6 +243,9 @@ products:
     # z `GET /api/suite/model-connection` di-identity (rola `di-identity:model-connection-reader`), token klienta
     # `di-channels-model` albo klucz dla gatewaya, podpisane trasy strony AI model; bez połączenia organizacji
     # `ANTHROPIC_API_KEY`, przy nieczytelnym połączeniu bez AI (dbqm45/di-channels#33).
+    # Od 0.1.18 ustawienia i model AI osobno dla każdej organizacji (`settings/<alias>.json`; dawny `settings.json`
+    # przy starcie przechodzi do organizacji domyślnej `SUITE_ORGANIZATION`), krok 1 planu wielu organizacji
+    # (dbqm45/di-channels#35).
 
   - id: di-identity
     name: DI Identity
