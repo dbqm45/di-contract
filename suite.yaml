@@ -225,7 +225,7 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.22
+    version: 0.1.23
     version_source: { file: package.json, kind: package-json }
     contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -257,11 +257,13 @@ products:
     # osób; `DI_CHANNELS_APPROVER` tylko dla organizacji domyślnej, krok 5 (dbqm45/di-channels#38).
     # Od 0.1.22 akcje do DI Decision i DI Definition (komenda, skróty, propozycje) tylko w przestrzeni organizacji
     # domyślnej; w innej „This is not set up for your organization yet.”, krok 6 (dbqm45/di-channels#39).
+    # Od 0.1.23 po Slacku przeglądarka wraca (303) na stronę Channels konsoli z kodem wyniku `?slack=…` (adres z
+    # `SUITE_ISSUER`), zamiast na stronę DI Channels; potrzebuje di-identity 0.1.51 (dbqm45/di-channels#40).
 
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.50
+    version: 0.1.51
     version_source: { file: package.json, kind: package-json }
     contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -305,6 +307,8 @@ products:
     # 0.1.50: przypięty kontrakt 0.43.0; strona Channels podłącza i odłącza przestrzeń Slacka organizacji przez
     # DI Channels (krok 4 planu wielodostępności DI Channels, dbqm45/di-identity#63) i znów czyta stan Slacka
     # z DI Channels 0.1.20 (pole `source`).
+    # 0.1.51: strona Channels pokazuje wynik podłączania Slacka (`?slack=<kod>` od DI Channels 0.1.23) stałym tekstem
+    # (dbqm45/di-identity#64).
 
   - id: di-quality
     name: DI Quality
