@@ -86,6 +86,8 @@ products:
     # i wiersz w `pdi-stats` (dbqm45/pdi#362, na serwerze od dbqm45/di-deploy#87).
     # Od sha-82915a1 pokój Sprintdecka z agendy powstaje w organizacji `PDI_SUITE_ORGANIZATION` (link `v: 2` z `org`),
     # a wyniki wracają tylko z pokoju tej organizacji (dbqm45/pdi#365, na serwerze od dbqm45/di-deploy#89).
+    # Od sha-5e60271 każda wiadomość do DI Channels ma w podpisanej treści `organization` z `PDI_SUITE_ORGANIZATION`
+    # (dbqm45/pdi#367, na serwerze od dbqm45/di-deploy#96).
 
   - id: di-agent-factory
     name: DI Agent Factory
@@ -223,7 +225,7 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.20
+    version: 0.1.21
     version_source: { file: package.json, kind: package-json }
     contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -251,6 +253,8 @@ products:
     # Od 0.1.20 przypięty kontrakt 0.43.0: konsola podłącza i odłącza przestrzeń Slacka organizacji (POST/DELETE
     # /api/suite/slack-install, powrót OAuth /slack/oauth/callback; działa z SLACK_CLIENT_ID, SLACK_CLIENT_SECRET,
     # DI_CHANNELS_PUBLIC_URL i DI_CHANNELS_TOKEN_KEY), krok 3 (dbqm45/di-channels#37).
+    # Od 0.1.21 wiadomości od DI Decision idą przez przestrzeń Slacka organizacji z pola `organization` i tylko do jej
+    # osób; `DI_CHANNELS_APPROVER` tylko dla organizacji domyślnej, krok 5 (dbqm45/di-channels#38).
 
   - id: di-identity
     name: DI Identity
