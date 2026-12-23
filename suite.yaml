@@ -255,9 +255,9 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.49
+    version: 0.1.50
     version_source: { file: package.json, kind: package-json }
-    contract: 0.40.0
+    contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
     # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
@@ -296,6 +296,9 @@ products:
     # DI Quality, które przekazuje połączenie z modelem `qa --assist` (AN14, dbqm45/di-identity#61).
     # 0.1.49: klient `di-decision-model` (bez ról) i rola `di-identity:model-connection-reader` dla konta usługowego
     # DI Decision, którego odbiornik przekazuje połączenie z modelem drugiemu przeglądowi tf (AN14, dbqm45/di-identity#62).
+    # 0.1.50: przypięty kontrakt 0.43.0; strona Channels podłącza i odłącza przestrzeń Slacka organizacji przez
+    # DI Channels (krok 4 planu wielodostępności DI Channels, dbqm45/di-identity#63) i znów czyta stan Slacka
+    # z DI Channels 0.1.20 (pole `source`).
 
   - id: di-quality
     name: DI Quality
