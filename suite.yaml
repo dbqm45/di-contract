@@ -387,6 +387,9 @@ products:
     # sha-b47570e (dbqm45/di-deploy#88).
     # Pokój z agendy DI Decision (krok 4) powstaje w organizacji agendy, a wyniki niosą organizację pokoju; link `v: 1`
     # przejściowo jako `SUITE_ORGANIZATION` serwera (dbqm45/sprintdeck#37); obraz sha-0198ef5 (dbqm45/di-deploy#89).
+    # Na serwerze suity tylko pokoje organizacji (krok 6): strona startowa prosi o logowanie przez suitę
+    # (`SPRINTDECK_ANONYMOUS_ROOMS=0`), baza nie zakłada pokoi bez organizacji, a link agendy bez `org` jest odrzucany
+    # (dbqm45/sprintdeck#39); obraz sha-ddb2f1b (dbqm45/di-deploy#90).
 
 # Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
 links:
