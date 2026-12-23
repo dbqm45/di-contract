@@ -209,7 +209,7 @@ products:
   - id: di-release-control
     name: DI Release Control
     repo: dbqm45/evdt-shipscope-flags
-    version: 0.7.13
+    version: 0.7.14
     version_source: { file: package.json, kind: package-json }
     # Nie wymienia zdarzeń kontraktu; ma własny kontrakt dla serwisów (docs/sdk-api.md).
     # 0.7.9: menu aplikacji suity (W5): lista z `applications.schema.json` (0.38.0) od DI Identity, schemat przypięty
@@ -220,6 +220,8 @@ products:
     # 0.7.12: ekran flag według kanwy (F3): liczniki, szybkie filtry, baner „co wymaga uwagi”, tabela z właścicielem,
     # trzy karty; sprawdzanie dostępności (Playwright i axe-core) w CI.
     # 0.7.13: Settings podzielone na strony Rules i Notifications jak w kanwie (F4); `/settings` prowadzi na Rules,
+    # API bez zmian.
+    # 0.7.14: mysql2 (z CLI Prismy, tylko w obrazie migrate) podniesiony nadpisaniem do 3.27.0 (GHSA-f763-mv98-7rv9);
     # API bez zmian.
 
   - id: di-channels
