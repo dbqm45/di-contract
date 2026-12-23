@@ -225,7 +225,7 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.21
+    version: 0.1.22
     version_source: { file: package.json, kind: package-json }
     contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -255,6 +255,8 @@ products:
     # DI_CHANNELS_PUBLIC_URL i DI_CHANNELS_TOKEN_KEY), krok 3 (dbqm45/di-channels#37).
     # Od 0.1.21 wiadomości od DI Decision idą przez przestrzeń Slacka organizacji z pola `organization` i tylko do jej
     # osób; `DI_CHANNELS_APPROVER` tylko dla organizacji domyślnej, krok 5 (dbqm45/di-channels#38).
+    # Od 0.1.22 akcje do DI Decision i DI Definition (komenda, skróty, propozycje) tylko w przestrzeni organizacji
+    # domyślnej; w innej „This is not set up for your organization yet.”, krok 6 (dbqm45/di-channels#39).
 
   - id: di-identity
     name: DI Identity
