@@ -343,7 +343,8 @@ def operating_model_check() -> list[str]:
 
 def channels_settings_check() -> list[str]:
     """The schema rejects the broken variants (an e-mail on the approver, hour 24, a private channel id); a sample
-    answer and update of the suite console pass `$defs.state` and `$defs.update` (0.37.0, AC4)."""
+    answer and update of the suite console pass `$defs.state` and `$defs.update` (0.37.0, AC4), and the Slack install
+    request and answer pass `$defs.install_request` and `$defs.install`, but not an install URL off Slack (0.43.0)."""
     sample = load("examples/channels-settings.json")
     out: list[str] = []
     broken = {
@@ -360,11 +361,26 @@ def channels_settings_check() -> list[str]:
              "editable": True, "slack": {"state": "connected", "team": "CK Global", "missing_scopes": []},
              "history": [{"at": sample["updated_at"], "by": sample["approver"]["name"], "what": "quiet hours"}]}
     update = {"settings": settings, "base": sample["updated_at"], "by": sample["approver"], "what": "quiet hours"}
-    for name, data in (("state", state), ("update", update)):
+    console_slack = {"state": "connected", "team": "Globex", "missing_scopes": [], "source": "console",
+                     "connected_at": sample["updated_at"], "connected_by": sample["approver"]}
+    request = {"by": sample["approver"]}
+    install = {"organization": "globex", "expires_at": sample["updated_at"],
+               "install_url": "https://slack.com/oauth/v2/authorize?client_id=1.2&scope=commands&state=x"}
+    samples = (("state", state), ("state", {**state, "slack": console_slack}), ("update", update),
+               ("install_request", request), ("install", install))
+    for name, data in samples:
         sub = {**schema, "$ref": f"#/$defs/{name}"}
         errors = list(Draft202012Validator(sub).iter_errors(data))
         if errors:
             out.append(f"channels-settings.schema.json: $defs.{name} rejects the sample: {errors[0].message}")
+    for where, name, data in (("an install URL elsewhere than Slack", "install",
+                                {**install, "install_url": "https://evil.example.com/oauth/v2/authorize?x"}),
+                               ("a source other than env or console", "state",
+                                {**state, "slack": {**console_slack, "source": "file"}}),
+                               ("an e-mail on who connects", "install_request",
+                                {"by": {**sample["approver"], "email": "ola@example.com"}})):
+        if not list(Draft202012Validator({**schema, "$ref": f"#/$defs/{name}"}).iter_errors(data)):
+            out.append(f"channels-settings.schema.json: $defs.{name} accepts {where}")
     return out
 
 
