@@ -223,9 +223,9 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.19
+    version: 0.1.20
     version_source: { file: package.json, kind: package-json }
-    contract: 0.40.1
+    contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
     # Od 0.1.8 przypomnienie gate.waiting idzie do osób z pola `to` (model operacyjny pdi, N1), inaczej do zatwierdzającego.
@@ -248,6 +248,9 @@ products:
     # (dbqm45/di-channels#35).
     # Od 0.1.19 każda przestrzeń Slacka z własnym tokenem bota i organizacją (`installations.json`, token zaszyfrowany
     # `DI_CHANNELS_TOKEN_KEY`); `SLACK_BOT_TOKEN` to przestrzeń organizacji domyślnej, krok 2 (dbqm45/di-channels#36).
+    # Od 0.1.20 przypięty kontrakt 0.43.0: konsola podłącza i odłącza przestrzeń Slacka organizacji (POST/DELETE
+    # /api/suite/slack-install, powrót OAuth /slack/oauth/callback; działa z SLACK_CLIENT_ID, SLACK_CLIENT_SECRET,
+    # DI_CHANNELS_PUBLIC_URL i DI_CHANNELS_TOKEN_KEY), krok 3 (dbqm45/di-channels#37).
 
   - id: di-identity
     name: DI Identity
