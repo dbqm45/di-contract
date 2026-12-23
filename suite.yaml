@@ -390,6 +390,8 @@ products:
     # Na serwerze suity tylko pokoje organizacji (krok 6): strona startowa prosi o logowanie przez suitę
     # (`SPRINTDECK_ANONYMOUS_ROOMS=0`), baza nie zakłada pokoi bez organizacji, a link agendy bez `org` jest odrzucany
     # (dbqm45/sprintdeck#39); obraz sha-ddb2f1b (dbqm45/di-deploy#90).
+    # Strona startowa i ekran dołączenia nie obiecują pokoju bez konta tam, gdzie pokój należy do organizacji
+    # (dbqm45/sprintdeck#40); obraz sha-2f01239 (dbqm45/di-deploy#91).
 
 # Kto wysyła komu zdarzenia albo pliki z kontraktu. Typy zdarzeń muszą istnieć w contract/event.schema.json.
 links:
