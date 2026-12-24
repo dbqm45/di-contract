@@ -23,7 +23,7 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.42.0
+    contract: 0.44.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
@@ -97,6 +97,10 @@ products:
     # osobiste leżą w rejestrze swojej organizacji (krok 4, dbqm45/pdi#373).
     # Od sha-0624b3c połączenia organizacji innej niż domyślna w `<rejestr>/.console/connections.json`, sekrety
     # zaszyfrowane `PDI_CONNECTIONS_KEY` (krok 5, dbqm45/pdi#374; klucz i sprawdzenie kopii od dbqm45/di-deploy#112).
+    # Od sha-d99f459 przypięty kontrakt 0.44.0: odbiornik bierze organizację zdarzenia z sekretu, którym zgadza się
+    # podpis (tf, ShipScope, DI Quality, monitoring), a od DI Definition i DI Channels z podpisanego pola
+    # `organization`, bez pola organizacja domyślna; niezgodna, nieznana i nieobsługiwana dostają ten sam 403 bez
+    # zapisu (krok 6, dbqm45/pdi#375).
 
   - id: di-agent-factory
     name: DI Agent Factory
