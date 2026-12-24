@@ -93,6 +93,8 @@ products:
     # działa jak dotąd (dbqm45/pdi#371).
     # Od sha-b0c35fb z `PDI_REGISTRIES_PATH` konsola pracuje w jednej organizacji naraz z przełącznikiem, sesje w
     # `.console/sessions-v2.json` (jedno ponowne logowanie po wdrożeniu; krok 3, dbqm45/pdi#372).
+    # Od sha-7dcbbd5 z `PDI_REGISTRIES_PATH` narzędzia MCP i /api/v1 pracują w organizacji z tokenu, a tokeny
+    # osobiste leżą w rejestrze swojej organizacji (krok 4, dbqm45/pdi#373).
 
   - id: di-agent-factory
     name: DI Agent Factory
@@ -284,7 +286,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.56
+    version: 0.1.57
     version_source: { file: package.json, kind: package-json }
     contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -342,6 +344,8 @@ products:
     # 0.1.56: karta „First steps” na stronie startowej administratora, liczona ze stanu organizacji (drugi
     # administrator, zespół, aplikacje, logowanie firmy, model, Slack); znika, gdy wszystko zrobione (krok 5,
     # dbqm45/di-identity#71). Bez migracji.
+    # 0.1.57: administrator dodaje domenę organizacji potwierdzaną rekordem TXT `_di-suite.<domena>`; do Keycloak
+    # trafia tylko potwierdzona (krok 6, dbqm45/di-identity#72). Migracja 007: nowa tabela `admin_pending_domains`.
 
   - id: di-quality
     name: DI Quality
