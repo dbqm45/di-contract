@@ -162,9 +162,9 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.5.1
+    version: 0.5.2
     version_source: { file: package.json, kind: package-json }
-    contract: 0.38.0
+    contract: 0.44.1
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
     pin: { file: scripts/pdi-contract.json, kind: json-sets-max }
     # Od 0.1.82 refinement R2–R4: brzmienie pytania proponowane przez AI, łączenie pytań o to samo, odłożenie do daty
@@ -214,6 +214,9 @@ products:
     # administrator domyślnej (krok 7, dbqm45/ci_for_sdlc#196). Bez migracji.
     # 0.5.1: przełącznik organizacji w interfejsie przy co najmniej dwóch organizacjach; zapisy niosą
     # `x-ci-organization`, więc organizacja zmieniona w innej karcie daje 409 (krok 8, dbqm45/ci_for_sdlc#197).
+    # 0.5.2: zdarzenia do DI Decision z organizacją (kontrakt pdi 0.44.1): inna organizacja z aliasem suity ma własne
+    # połączenie i wysyła swój alias w `organization`, a `gate.decided` trafia tylko do organizacji z pola; nieznany
+    # alias dostaje 403 bez zapisu (krok 9, dbqm45/ci_for_sdlc#199). Bez migracji.
 
   - id: di-release
     name: DI Release
@@ -314,7 +317,7 @@ products:
     repo: dbqm45/di-identity
     version: 0.1.58
     version_source: { file: package.json, kind: package-json }
-    contract: 0.43.0
+    contract: 0.44.1
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
     # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
@@ -375,6 +378,7 @@ products:
     # 0.1.58: zakres `model-gateway-<alias>` z odbiorcą `di-model-gateway:<alias>` dla każdej organizacji, tylko dla
     # klientów modelu; wspólny `di-model-gateway` zostaje do kroku 8f; strona AI model innej organizacji mówi, że
     # klucze instalacji są tylko dla organizacji suity (krok 8a, dbqm45/di-identity#74). Po wdrożeniu `configure`.
+    # Przypięcie kontraktu 0.44.1 bez wydania (dbqm45/di-identity#75: zmiana tylko opisu `auth`).
 
   - id: di-quality
     name: DI Quality
