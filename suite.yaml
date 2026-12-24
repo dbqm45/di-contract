@@ -156,7 +156,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.3.0
+    version: 0.3.1
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -191,6 +191,8 @@ products:
     # miejsce sprawdzania dostępu, migracja 2 dodaje `organization` do `ci_documents` i `ci_log_entries` z RLS
     # (dbqm45/ci_for_sdlc#189, #191). Logowanie innych organizacji dopiero w kroku 7. Wycofanie wymaga
     # `packages/server/sql/rollback-organizations.sql`. Bez zmian w kontrakcie.
+    # 0.3.1: wspólne tokeny serwera (Figma, Jira, Confluence, klucze AI) tylko dla przestrzeni organizacji domyślnej;
+    # inna organizacja ma własny token Figmy przestrzeni (krok 4, dbqm45/ci_for_sdlc#192). Bez migracji.
 
   - id: di-release
     name: DI Release
