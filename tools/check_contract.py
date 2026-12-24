@@ -37,6 +37,9 @@ What it checks (ported from pdi tests/test_contract.py, where the contract lived
      without a version or ref, a link with credentials or plain http and an unknown severity;
  16. the protected decision types (0.42.0): autonomy.protected_types in contract.json is the list autonomy.schema.json
      holds at level 3, and each protected type is in autonomy.decision_types with protected: true and level 3.
+ 17. the organization of an event (0.44.0): optional, an envelope with an organization alias passes and one without it
+     still does, an alias of the shape the identity service gives (like the incident's organization), and the
+     envelope refuses an empty one, capitals, an e-mail or a domain in its place.
 Exit code: 0 — consistent, 1 — a problem (each one listed). Prints nothing from the files beyond names and paths.
 """
 
@@ -138,6 +141,7 @@ def check() -> list[str]:
     problems += inventory_check()
     problems += audit_check(version)
     problems += model_connection_check()
+    problems += event_organization_check()
     problems += incident_check()
     problems += protected_types_check()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
@@ -592,6 +596,26 @@ def incident_check() -> list[str]:
     person = {**payload, "detected_by": {"kind": "person", "name": "Ola", "id": "f3a1"}}
     person.pop("deployment")
     out += problems_in("event.schema.json", {**opened_event, "source": "pdi", "payload": person}, "an incident opened by a person in pdi")
+    return out
+
+
+def event_organization_check() -> list[str]:
+    """The envelope's optional organization (0.44.0): same alias shape as the incident's, not required, and refused
+    when it is not an alias."""
+    out: list[str] = []
+    event = load("event.schema.json")
+    field = event["properties"].get("organization")
+    if field is None:
+        return ["event.schema.json: no optional organization in the envelope (0.44.0)"]
+    if "organization" in event.get("required", []):
+        out.append("event.schema.json: organization is required, but older senders send none (0.44.0)")
+    if field.get("pattern") != load("incident.schema.json")["properties"]["organization"]["pattern"]:
+        out.append("event.schema.json: organization has another pattern than the incident's alias")
+    sample = load("examples/event-problem.reported.json")
+    out += problems_in("event.schema.json", {**sample, "organization": "globex"}, "an event of organization globex")
+    for bad in ("", "Globex", "ops@globex.example", "globex.example", "-globex"):
+        if not problems_in("event.schema.json", {**sample, "organization": bad}, bad):
+            out.append(f"event.schema.json: accepts {bad!r} as an organization")
     return out
 
 
