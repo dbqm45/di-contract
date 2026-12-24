@@ -162,7 +162,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.5.0
+    version: 0.5.1
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -212,6 +212,8 @@ products:
     # (`POST /api/session/organization`), sesja startuje w organizacji domowej, członkostwa spoza tokenu znikają
     # razem z sesjami; inna organizacja na pustej instalacji dostaje `SUITE_NOT_SET_UP`, dopóki nie zaloguje się
     # administrator domyślnej (krok 7, dbqm45/ci_for_sdlc#196). Bez migracji.
+    # 0.5.1: przełącznik organizacji w interfejsie przy co najmniej dwóch organizacjach; zapisy niosą
+    # `x-ci-organization`, więc organizacja zmieniona w innej karcie daje 409 (krok 8, dbqm45/ci_for_sdlc#197).
 
   - id: di-release
     name: DI Release
@@ -307,7 +309,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.57
+    version: 0.1.58
     version_source: { file: package.json, kind: package-json }
     contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -367,6 +369,9 @@ products:
     # dbqm45/di-identity#71). Bez migracji.
     # 0.1.57: administrator dodaje domenę organizacji potwierdzaną rekordem TXT `_di-suite.<domena>`; do Keycloak
     # trafia tylko potwierdzona (krok 6, dbqm45/di-identity#72). Migracja 007: nowa tabela `admin_pending_domains`.
+    # 0.1.58: zakres `model-gateway-<alias>` z odbiorcą `di-model-gateway:<alias>` dla każdej organizacji, tylko dla
+    # klientów modelu; wspólny `di-model-gateway` zostaje do kroku 8f; strona AI model innej organizacji mówi, że
+    # klucze instalacji są tylko dla organizacji suity (krok 8a, dbqm45/di-identity#74). Po wdrożeniu `configure`.
 
   - id: di-quality
     name: DI Quality
