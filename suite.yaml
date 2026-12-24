@@ -284,7 +284,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.55
+    version: 0.1.56
     version_source: { file: package.json, kind: package-json }
     contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -339,6 +339,9 @@ products:
     # zaproszeń, a `GET /api/suite/applications` je pomija (krok 4, dbqm45/di-identity#69). Bez migracji.
     # 0.1.55: `org invite-admin <alias>` wypisuje jednorazowy link z rolą `di-admin:admin`, ważny 7 dni; osoba loguje
     # się raz i jest administratorem organizacji (krok 7, dbqm45/di-identity#70). Bez migracji.
+    # 0.1.56: karta „First steps” na stronie startowej administratora, liczona ze stanu organizacji (drugi
+    # administrator, zespół, aplikacje, logowanie firmy, model, Slack); znika, gdy wszystko zrobione (krok 5,
+    # dbqm45/di-identity#71). Bez migracji.
 
   - id: di-quality
     name: DI Quality
