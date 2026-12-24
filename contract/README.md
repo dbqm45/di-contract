@@ -4,7 +4,12 @@ Schematy i zasady wspólne dla aplikacji suity: pdi, tf, ci_for_sdlc, ShipScope 
 Wersjonowany wg SemVer 2.0.0 w [`contract.json`](contract.json); zmiana niezgodna wstecz podnosi wersję główną
 (w 0.x — drugą liczbę). Odbiorca zdarzeń przypina wersję przez pole `contract_version`.
 
-Wersja: `0.44.0`. Historia: 0.44.0 — opcjonalne pole `organization` w kopercie zdarzenia
+Wersja: `0.44.1`. Historia: 0.44.1 — poprawka opisu `auth` w
+[`model-connection.schema.json`](model-connection.schema.json), kształt bez zmian, krok 8a
+[planu modelu AI dla wielu firm](https://github.com/dbqm45/di-identity/blob/main/docs/plan-model-wielu-firm.md): przy
+`suite_token` token klienta modelu dla jednej organizacji (`scope=model-gateway-<alias>`, odbiorca
+`di-model-gateway:<alias>`, wspólny `di-model-gateway` do końca przejścia); przy `app_key` klucz instalacji tylko
+dla organizacji suity, dla innej `no_key`. 0.44.0 — opcjonalne pole `organization` w kopercie zdarzenia
 ([`event.schema.json`](event.schema.json)), krok 6
 [planu wielu organizacji DI Decision](https://github.com/dbqm45/pdi/blob/main/docs/plan-wielodostepnosc.md): alias
 organizacji w usłudze tożsamości suity, w której zaszło zdarzenie (kształt jak `organization` incydentu); bez pola
