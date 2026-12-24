@@ -162,7 +162,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.5.2
+    version: 0.5.3
     version_source: { file: package.json, kind: package-json }
     contract: 0.44.1
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -217,6 +217,9 @@ products:
     # 0.5.2: zdarzenia do DI Decision z organizacją (kontrakt pdi 0.44.1): inna organizacja z aliasem suity ma własne
     # połączenie i wysyła swój alias w `organization`, a `gate.decided` trafia tylko do organizacji z pola; nieznany
     # alias dostaje 403 bez zapisu (krok 9, dbqm45/ci_for_sdlc#199). Bez migracji.
+    # 0.5.3: token klienta modelu każdej organizacji z zakresem `model-gateway-<alias>` (odbiorca
+    # `di-model-gateway:<alias>`), osobno dla każdej; `invalid_scope` = brak tokenu i wywołania gatewaya (krok 8c planu
+    # modelu w dbqm45/di-identity, dbqm45/ci_for_sdlc#200). Bez migracji.
 
   - id: di-release
     name: DI Release
