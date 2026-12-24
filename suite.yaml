@@ -209,7 +209,7 @@ products:
   - id: di-release-control
     name: DI Release Control
     repo: dbqm45/evdt-shipscope-flags
-    version: 0.7.15
+    version: 0.7.16
     version_source: { file: package.json, kind: package-json }
     # Nie wymienia zdarzeń kontraktu; ma własny kontrakt dla serwisów (docs/sdk-api.md).
     # 0.7.9: menu aplikacji suity (W5): lista z `applications.schema.json` (0.38.0) od DI Identity, schemat przypięty
@@ -225,6 +225,8 @@ products:
     # API bez zmian.
     # 0.7.15: każda flaga, serwis, powiązanie, wpis dziennika i ustawienia należą do organizacji (krok 1 planu
     # wielodostępności); istniejące dane dostaje przy starcie OIDC_ORGANIZATION, API bez zmian.
+    # 0.7.16: izolacja organizacji w bazie (RLS z FORCE na tabelach API, krok 2 planu); poświadczenie serwisu czyta
+    # flagi swojej organizacji, wspólny SDK_TOKEN tylko domyślnej; API bez zmian.
 
   - id: di-channels
     name: DI Channels
