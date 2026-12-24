@@ -162,7 +162,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.3.2
+    version: 0.4.0
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -203,6 +203,11 @@ products:
     # strony modelu w konsoli dla aliasów wszystkich organizacji; wpisy innych organizacji z domyślnej kolejki pdi
     # przenoszone przy starcie do magazynu ich pierwszej przestrzeni, niewysłane do kroku 9 (krok 5,
     # dbqm45/ci_for_sdlc#194). Bez migracji schematu.
+    # 0.4.0 (niezgodne wstecz tylko w trybie kont): tokeny organizacji (`read`, `criteria`) wystawia Admin firmy w
+    # Settings → Organization tokens, odwoływalne i w audycie przestrzeni; `CI_ADMIN_TOKEN`, `CI_READ_TOKEN` i ogólny
+    # `CI_WEBHOOK_SECRET` sięgają treści tylko w organizacji domyślnej, a token administratora nie czyta przestrzeni
+    # innych organizacji (decyzja 8); webhook DI Channels z opcjonalnym `organization` (krok 6,
+    # dbqm45/ci_for_sdlc#195). Bez migracji.
 
   - id: di-release
     name: DI Release
