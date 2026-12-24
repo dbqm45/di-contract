@@ -282,7 +282,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.53
+    version: 0.1.54
     version_source: { file: package.json, kind: package-json }
     contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -332,6 +332,9 @@ products:
     # na każdej trasie konsoli (#66), odebrana rola `di-admin:admin` kończy dostęp do konsoli od razu, a zaproszenia
     # osoby, która nie jest już administratorem, przestają działać (#67), dodawanie po e-mailu tylko w granicach
     # organizacji (#68). Bez migracji i zmian w realmie.
+    # 0.1.54: aplikacje oznaczone `singleOrganization` w keycloak/suite.json (DI Definition, DI Decision, a z nimi
+    # DI Channels) tylko dla organizacji `SUITE_ORGANIZATION`; inna widzi „Not available”, bez włączenia, ról i
+    # zaproszeń, a `GET /api/suite/applications` je pomija (krok 4, dbqm45/di-identity#69). Bez migracji.
 
   - id: di-quality
     name: DI Quality
