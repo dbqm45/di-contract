@@ -162,7 +162,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.4.0
+    version: 0.5.0
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -208,6 +208,10 @@ products:
     # `CI_WEBHOOK_SECRET` sięgają treści tylko w organizacji domyślnej, a token administratora nie czyta przestrzeni
     # innych organizacji (decyzja 8); webhook DI Channels z opcjonalnym `organization` (krok 6,
     # dbqm45/ci_for_sdlc#195). Bez migracji.
+    # 0.5.0 (niezgodne wstecz): logowanie do każdej organizacji z claimu `organization` i przełączanie
+    # (`POST /api/session/organization`), sesja startuje w organizacji domowej, członkostwa spoza tokenu znikają
+    # razem z sesjami; inna organizacja na pustej instalacji dostaje `SUITE_NOT_SET_UP`, dopóki nie zaloguje się
+    # administrator domyślnej (krok 7, dbqm45/ci_for_sdlc#196). Bez migracji.
 
   - id: di-release
     name: DI Release
