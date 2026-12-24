@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-23
+  date: 2026-12-24
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.43.0
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -88,6 +88,9 @@ products:
     # a wyniki wracają tylko z pokoju tej organizacji (dbqm45/pdi#365, na serwerze od dbqm45/di-deploy#89).
     # Od sha-5e60271 każda wiadomość do DI Channels ma w podpisanej treści `organization` z `PDI_SUITE_ORGANIZATION`
     # (dbqm45/pdi#367, na serwerze od dbqm45/di-deploy#96).
+    # Od sha-8a1474a rejestr i połączenia organizacji z jednego miejsca (`tenancy.py`, krok 2 planu wielodostępności,
+    # dbqm45/pdi docs/plan-wielodostepnosc.md); bez `PDI_REGISTRIES_PATH` jest tylko organizacja domyślna i wszystko
+    # działa jak dotąd (dbqm45/pdi#371).
 
   - id: di-agent-factory
     name: DI Agent Factory
@@ -273,7 +276,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.51
+    version: 0.1.53
     version_source: { file: package.json, kind: package-json }
     contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -319,11 +322,15 @@ products:
     # z DI Channels 0.1.20 (pole `source`).
     # 0.1.51: strona Channels pokazuje wynik podłączania Slacka (`?slack=<kod>` od DI Channels 0.1.23) stałym tekstem
     # (dbqm45/di-identity#64).
+    # 0.1.52–0.1.53: przegląd tego, co administrator firmy robi sam (dbqm45/di-identity#65), test izolacji organizacji
+    # na każdej trasie konsoli (#66), odebrana rola `di-admin:admin` kończy dostęp do konsoli od razu, a zaproszenia
+    # osoby, która nie jest już administratorem, przestają działać (#67), dodawanie po e-mailu tylko w granicach
+    # organizacji (#68). Bez migracji i zmian w realmie.
 
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.2.10
+    version: 0.2.11
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -365,11 +372,13 @@ products:
     # (`GET /api/v1/model`, ten sam token wysyłki albo `qa login`), protokół Anthropic przez SDK albo OpenAI przez chat
     # completions, token suity od DI Quality albo `QA_AI_GATEWAY_KEY`; 404 = Anthropic jak dotąd, nieczytelny wybór
     # organizacji zatrzymuje `--assist` (AN14, dbqm45/qa-platform#21, wymaga DI Quality 0.1.6). Bez zmian w kontrakcie.
+    # 0.2.11: `qa login --organization <alias>` prosi o `openid organization:<alias>`, pokazuje organizację sesji
+    # i nie wysyła przebiegu, gdy `QA_QUALITY_ORG` wskazuje inną (dbqm45/qa-platform#22). Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.1.6
+    version: 0.1.8
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -397,6 +406,9 @@ products:
     # `di-identity:model-connection-reader`) i przy `suite_token` krótki token klienta `di-quality-model`; te same
     # poświadczenia co wysyłka, treść historyjek nie przechodzi przez usługę (AN14, dbqm45/di-quality#7). Bez zmian
     # w kontrakcie.
+    # 0.1.7–0.1.8: test izolacji organizacji w CI (dbqm45/di-quality#9), log bez adresu żądania i wartości z bazy
+    # (#10), sesja pracuje w jednej organizacji naraz z przełącznikiem w górnym pasku, migracja `004` dodaje do
+    # `sessions` pustą kolumnę `organization` (#11). Bez zmian w kontrakcie.
 
   - id: sprintdeck
     name: Sprintdeck
