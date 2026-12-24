@@ -386,7 +386,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.2.11
+    version: 0.2.12
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -430,11 +430,14 @@ products:
     # organizacji zatrzymuje `--assist` (AN14, dbqm45/qa-platform#21, wymaga DI Quality 0.1.6). Bez zmian w kontrakcie.
     # 0.2.11: `qa login --organization <alias>` prosi o `openid organization:<alias>`, pokazuje organizację sesji
     # i nie wysyła przebiegu, gdy `QA_QUALITY_ORG` wskazuje inną (dbqm45/qa-platform#22). Bez zmian w kontrakcie.
+    # 0.2.12: `QA_AI_GATEWAY_KEY` idzie tylko do bramki organizacji, którą wskazuje `QA_AI_GATEWAY_KEY_ORGANIZATION`,
+    # a bez tej zmiennej tylko przy poświadczeniu jednej organizacji (decyzja M4, krok 8e planu modelu w
+    # dbqm45/di-identity, dbqm45/qa-platform#23). Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.1.8
+    version: 0.1.9
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -465,6 +468,9 @@ products:
     # 0.1.7–0.1.8: test izolacji organizacji w CI (dbqm45/di-quality#9), log bez adresu żądania i wartości z bazy
     # (#10), sesja pracuje w jednej organizacji naraz z przełącznikiem w górnym pasku, migracja `004` dodaje do
     # `sessions` pustą kolumnę `organization` (#11). Bez zmian w kontrakcie.
+    # 0.1.9: token bramki modeli dla `qa` z zakresem `model-gateway-<alias>` organizacji żądania, osobny dla każdej;
+    # organizacja bez zakresu dostaje 503 (krok 8e planu modelu w dbqm45/di-identity, dbqm45/di-quality#12). Bez
+    # zmian w kontrakcie.
 
   - id: sprintdeck
     name: Sprintdeck
