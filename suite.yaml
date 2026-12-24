@@ -271,7 +271,7 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.23
+    version: 0.1.24
     version_source: { file: package.json, kind: package-json }
     contract: 0.43.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -305,6 +305,9 @@ products:
     # domyślnej; w innej „This is not set up for your organization yet.”, krok 6 (dbqm45/di-channels#39).
     # Od 0.1.23 po Slacku przeglądarka wraca (303) na stronę Channels konsoli z kodem wyniku `?slack=…` (adres z
     # `SUITE_ISSUER`), zamiast na stronę DI Channels; potrzebuje di-identity 0.1.51 (dbqm45/di-channels#40).
+    # 0.1.24: token klienta modelu z zakresem `model-gateway-<alias>` organizacji (odbiorca `di-model-gateway:<alias>`),
+    # osobno dla każdej; `DI_CHANNELS_AI_GATEWAY_KEY` tylko dla `SUITE_ORGANIZATION`, inna organizacja dostaje `no_key`
+    # (krok 8b, dbqm45/di-channels#42); potrzebuje di-identity 0.1.58 po `configure`.
 
   - id: di-identity
     name: DI Identity
