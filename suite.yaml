@@ -152,7 +152,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.1.93
+    version: 0.3.0
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -181,6 +181,12 @@ products:
     # tokenem klienta `di-definition-model` bez ról albo kluczem `CI_AI_GATEWAY_KEY`, podpisane trasy strony AI model
     # (`$defs.listing`, `check`, `status` kontraktu 0.40.x, kopia schematu w testach; przypięcie bez zmian,
     # dbqm45/ci_for_sdlc#184).
+    # 0.1.94: nocny przebieg regresji znów przechodzi (dbqm45/ci_for_sdlc#186).
+    # 0.2.0–0.3.0: kroki 2–3 planu wielodostępności (docs/plan-wielodostepnosc.md): osoba z członkostwem w kilku
+    # organizacjach, alias organizacji suity przy organizacji domyślnej, przestrzenie z końcówką `~<alias>`; jedno
+    # miejsce sprawdzania dostępu, migracja 2 dodaje `organization` do `ci_documents` i `ci_log_entries` z RLS
+    # (dbqm45/ci_for_sdlc#189, #191). Logowanie innych organizacji dopiero w kroku 7. Wycofanie wymaga
+    # `packages/server/sql/rollback-organizations.sql`. Bez zmian w kontrakcie.
 
   - id: di-release
     name: DI Release
