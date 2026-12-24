@@ -95,6 +95,8 @@ products:
     # `.console/sessions-v2.json` (jedno ponowne logowanie po wdrożeniu; krok 3, dbqm45/pdi#372).
     # Od sha-7dcbbd5 z `PDI_REGISTRIES_PATH` narzędzia MCP i /api/v1 pracują w organizacji z tokenu, a tokeny
     # osobiste leżą w rejestrze swojej organizacji (krok 4, dbqm45/pdi#373).
+    # Od sha-0624b3c połączenia organizacji innej niż domyślna w `<rejestr>/.console/connections.json`, sekrety
+    # zaszyfrowane `PDI_CONNECTIONS_KEY` (krok 5, dbqm45/pdi#374; klucz i sprawdzenie kopii od dbqm45/di-deploy#112).
 
   - id: di-agent-factory
     name: DI Agent Factory
