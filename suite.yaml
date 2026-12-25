@@ -280,9 +280,9 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.24
+    version: 0.1.25
     version_source: { file: package.json, kind: package-json }
-    contract: 0.43.0
+    contract: 0.44.2
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
     # Od 0.1.8 przypomnienie gate.waiting idzie do osób z pola `to` (model operacyjny pdi, N1), inaczej do zatwierdzającego.
@@ -317,6 +317,10 @@ products:
     # 0.1.24: token klienta modelu z zakresem `model-gateway-<alias>` organizacji (odbiorca `di-model-gateway:<alias>`),
     # osobno dla każdej; `DI_CHANNELS_AI_GATEWAY_KEY` tylko dla `SUITE_ORGANIZATION`, inna organizacja dostaje `no_key`
     # (krok 8b, dbqm45/di-channels#42); potrzebuje di-identity 0.1.58 po `configure`.
+    # 0.1.25: przypięty kontrakt 0.44.2; zdarzenia do DI Decision i pytania do DI Definition z przestrzeni organizacji
+    # innej niż domyślna mają podpisane pole `organization` (domyślna bez pola, jak dotąd); akcje działają w każdej
+    # podłączonej przestrzeni, a odmowa odbiorcy daje „not set up for your organization yet”, krok 9
+    # (dbqm45/di-channels#43).
 
   - id: di-identity
     name: DI Identity
