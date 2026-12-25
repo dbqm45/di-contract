@@ -396,7 +396,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.2.12
+    version: 0.3.0
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -443,11 +443,14 @@ products:
     # 0.2.12: `QA_AI_GATEWAY_KEY` idzie tylko do bramki organizacji, którą wskazuje `QA_AI_GATEWAY_KEY_ORGANIZATION`,
     # a bez tej zmiennej tylko przy poświadczeniu jednej organizacji (decyzja M4, krok 8e planu modelu w
     # dbqm45/di-identity, dbqm45/qa-platform#23). Bez zmian w kontrakcie.
+    # 0.3.0: `qa` nie wysyła nagłówka `X-Quality-Organization`; `QA_QUALITY_ORG` tylko sprawdza logowanie
+    # `qa login --organization`, a przy logowaniu do wszystkich organizacji przebieg nie idzie (krok 6 planu
+    # wielodostępności DI Quality, dbqm45/qa-platform#24, razem z DI Quality 0.2.0). Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.1.10
+    version: 0.2.0
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -484,6 +487,9 @@ products:
     # 0.1.10: organizacja inna niż organizacja suity DI Definition czyta kryteria własnym tokenem kryteriów (`dit_…`),
     # który admin DI Quality wkleja na stronie organizacji; zaszyfrowany kluczem `QUALITY_TOKEN_KEY`, migracja `005`
     # (krok 7 planu wielodostępności, dbqm45/di-quality#13). Bez zmian w kontrakcie.
+    # 0.2.0: token osoby z `qa login` działa w jednej organizacji: przy roli `editor`/`admin` w kilku 409
+    # z podpowiedzią `qa login --organization`, nagłówek `X-Quality-Organization` niczego nie wybiera (krok 6 planu
+    # wielodostępności, decyzja 2, dbqm45/di-quality#14). Bez zmian w kontrakcie.
 
   - id: sprintdeck
     name: Sprintdeck
