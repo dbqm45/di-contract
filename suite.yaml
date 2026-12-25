@@ -447,7 +447,7 @@ products:
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.1.9
+    version: 0.1.10
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -481,6 +481,9 @@ products:
     # 0.1.9: token bramki modeli dla `qa` z zakresem `model-gateway-<alias>` organizacji żądania, osobny dla każdej;
     # organizacja bez zakresu dostaje 503 (krok 8e planu modelu w dbqm45/di-identity, dbqm45/di-quality#12). Bez
     # zmian w kontrakcie.
+    # 0.1.10: organizacja inna niż organizacja suity DI Definition czyta kryteria własnym tokenem kryteriów (`dit_…`),
+    # który admin DI Quality wkleja na stronie organizacji; zaszyfrowany kluczem `QUALITY_TOKEN_KEY`, migracja `005`
+    # (krok 7 planu wielodostępności, dbqm45/di-quality#13). Bez zmian w kontrakcie.
 
   - id: sprintdeck
     name: Sprintdeck
