@@ -165,7 +165,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.5.3
+    version: 0.5.4
     version_source: { file: package.json, kind: package-json }
     contract: 0.44.1
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -223,11 +223,13 @@ products:
     # 0.5.3: token klienta modelu każdej organizacji z zakresem `model-gateway-<alias>` (odbiorca
     # `di-model-gateway:<alias>`), osobno dla każdej; `invalid_scope` = brak tokenu i wywołania gatewaya (krok 8c planu
     # modelu w dbqm45/di-identity, dbqm45/ci_for_sdlc#200). Bez migracji.
+    # 0.5.4: bez kont pytanie z kanału, które wskazuje organizację, dostaje 404 zamiast trafić do domyślnej przestrzeni
+    # (dbqm45/ci_for_sdlc#202). Serwer suity działa z kontami, więc u niego bez zmian. Bez migracji.
 
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.93
+    version: 0.2.94
     version_source: { file: package.json, kind: package-json }
     contract: 0.38.0
     # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.38.0.schema.json). Przypięcie liczy się po
@@ -249,6 +251,8 @@ products:
     # (dbqm45/evdt-service-shipscope#166). Bez zmian w kontrakcie.
     # 0.2.93: wszystkie kopie schematów z 0.38.0 (`*.v0.38.0.schema.json`); wychodzące zdarzenia niosą 0.38.0, pola
     # bez zmian (dbqm45/evdt-service-shipscope#167).
+    # 0.2.94: zdarzenie wychodzące dodane do kolejki w tej samej milisekundzie co przebieg dostarczania idzie w nim
+    # (dbqm45/evdt-service-shipscope#163). Bez zmian w kontrakcie.
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
