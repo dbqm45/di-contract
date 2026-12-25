@@ -4,7 +4,11 @@ Schematy i zasady wspólne dla aplikacji suity: pdi, tf, ci_for_sdlc, ShipScope 
 Wersjonowany wg SemVer 2.0.0 w [`contract.json`](contract.json); zmiana niezgodna wstecz podnosi wersję główną
 (w 0.x — drugą liczbę). Odbiorca zdarzeń przypina wersję przez pole `contract_version`.
 
-Wersja: `0.44.1`. Historia: 0.44.1 — poprawka opisu `auth` w
+Wersja: `0.44.2`. Historia: 0.44.2 — poprawka opisu `auth` w
+[`model-connection.schema.json`](model-connection.schema.json), kształt bez zmian: przejście się skończyło (krok 8f
+[planu modelu AI dla wielu firm](https://github.com/dbqm45/di-identity/blob/main/docs/plan-model-wielu-firm.md),
+DI Identity 0.1.59), więc token klienta modelu ma tylko odbiorcę `di-model-gateway:<alias>` jednej organizacji, a
+wspólnego `di-model-gateway` już nie ma. 0.44.1 — poprawka opisu `auth` w
 [`model-connection.schema.json`](model-connection.schema.json), kształt bez zmian, krok 8a
 [planu modelu AI dla wielu firm](https://github.com/dbqm45/di-identity/blob/main/docs/plan-model-wielu-firm.md): przy
 `suite_token` token klienta modelu dla jednej organizacji (`scope=model-gateway-<alias>`, odbiorca
