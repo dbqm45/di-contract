@@ -101,6 +101,9 @@ products:
     # podpis (tf, ShipScope, DI Quality, monitoring), a od DI Definition i DI Channels z podpisanego pola
     # `organization`, bez pola organizacja domyślna; niezgodna, nieznana i nieobsługiwana dostają ten sam 403 bez
     # zapisu (krok 6, dbqm45/pdi#375).
+    # Od sha-2ad7522 odbiornik prosi o token bramki modeli z zakresem `model-gateway-<alias>` organizacji przebiegu;
+    # organizacja bez zakresu dostaje 503 `no_gateway_scope` (krok 8d planu modelu w dbqm45/di-identity,
+    # dbqm45/pdi#377).
 
   - id: di-agent-factory
     name: DI Agent Factory
