@@ -321,7 +321,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.58
+    version: 0.1.59
     version_source: { file: package.json, kind: package-json }
     contract: 0.44.1
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -385,6 +385,9 @@ products:
     # klientów modelu; wspólny `di-model-gateway` zostaje do kroku 8f; strona AI model innej organizacji mówi, że
     # klucze instalacji są tylko dla organizacji suity (krok 8a, dbqm45/di-identity#74). Po wdrożeniu `configure`.
     # Przypięcie kontraktu 0.44.1 bez wydania (dbqm45/di-identity#75: zmiana tylko opisu `auth`).
+    # 0.1.59: `configure` zdejmuje z klientów modelu wspólny odbiorcę `di-model-gateway` (token bez zakresu nie ma
+    # odbiorcy), a punkt modelu AI w pierwszych krokach dostaje każda organizacja (krok 8f, dbqm45/di-identity#78).
+    # Bez migracji; po wdrożeniu `configure`.
 
   - id: di-quality
     name: DI Quality
