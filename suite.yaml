@@ -329,7 +329,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.59
+    version: 0.1.60
     version_source: { file: package.json, kind: package-json }
     contract: 0.44.1
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -396,6 +396,10 @@ products:
     # 0.1.59: `configure` zdejmuje z klientów modelu wspólny odbiorcę `di-model-gateway` (token bez zakresu nie ma
     # odbiorcy), a punkt modelu AI w pierwszych krokach dostaje każda organizacja (krok 8f, dbqm45/di-identity#78).
     # Bez migracji; po wdrożeniu `configure`.
+    # 0.1.60: DI Definition bez `singleOrganization` (wiele organizacji od 0.5.0), więc inna organizacja włącza je,
+    # a z nim DI Channels; DI Decision zostaje tylko dla `SUITE_ORGANIZATION` do czasu `PDI_REGISTRIES_PATH`
+    # (dbqm45/di-identity#82; test tokenu `qa login --organization` na prawdziwym Keycloaku, #81). Bez migracji
+    # i bez `configure`: pole nie trafia do Keycloak.
 
   - id: di-quality
     name: DI Quality
