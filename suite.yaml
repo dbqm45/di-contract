@@ -404,7 +404,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.3.1
+    version: 0.3.2
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -457,6 +457,9 @@ products:
     # 0.3.1: polecenie `--assist` mówi, że pusta lista przypadków jest dobrą odpowiedzią, i wymienia, co nie jest
     # przypadkiem; na zestawie wzorcowym kontrolne czyste 12 z 12, znalezione 73%, zmyślone 0; nadal tylko na
     # żądanie (dbqm45/qa-platform#26). Bez zmian w kontrakcie.
+    # 0.3.2: reguła `--assist` zakazuje tylko działań, osób i sytuacji, których kryterium nie wymienia; policzone próby
+    # i wymienione osoby mogą dać przypadek. Zestaw wzorcowy: znalezione 78%, zmyślone 0, kontrolne 12 z 12; nadal
+    # tylko na żądanie (dbqm45/qa-platform#27). Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
