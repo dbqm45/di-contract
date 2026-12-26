@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-24
+  date: 2026-12-26
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.44.2
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -404,7 +404,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.3.0
+    version: 0.3.1
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -454,6 +454,9 @@ products:
     # 0.3.0: `qa` nie wysyła nagłówka `X-Quality-Organization`; `QA_QUALITY_ORG` tylko sprawdza logowanie
     # `qa login --organization`, a przy logowaniu do wszystkich organizacji przebieg nie idzie (krok 6 planu
     # wielodostępności DI Quality, dbqm45/qa-platform#24, razem z DI Quality 0.2.0). Bez zmian w kontrakcie.
+    # 0.3.1: polecenie `--assist` mówi, że pusta lista przypadków jest dobrą odpowiedzią, i wymienia, co nie jest
+    # przypadkiem; na zestawie wzorcowym kontrolne czyste 12 z 12, znalezione 73%, zmyślone 0; nadal tylko na
+    # żądanie (dbqm45/qa-platform#26). Bez zmian w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
