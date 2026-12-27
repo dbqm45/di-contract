@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-26
+  date: 2026-12-27
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.44.2
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -404,7 +404,7 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.3.2
+    version: 0.3.3
     version_source: { file: pyproject.toml, kind: pyproject }
     contract: 0.38.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -460,6 +460,10 @@ products:
     # 0.3.2: reguła `--assist` zakazuje tylko działań, osób i sytuacji, których kryterium nie wymienia; policzone próby
     # i wymienione osoby mogą dać przypadek. Zestaw wzorcowy: znalezione 78%, zmyślone 0, kontrolne 12 z 12; nadal
     # tylko na żądanie (dbqm45/qa-platform#27). Bez zmian w kontrakcie.
+    # 0.3.3: nowy szkic bez `--assist` prosi o przypadki bramkę modeli organizacji, gdy ta ją ma w DI Identity; nie
+    # z `--yes` ani przy synchronizacji, nigdy Anthropic wprost, błąd tylko pomija przypadki; `--no-assist` albo
+    # `project.assist: off` w `qa.yaml` wyłącza (dbqm45/qa-platform#29, plan-assist-default.pl.md). Bez zmian
+    # w kontrakcie.
 
   - id: di-quality-service
     name: DI Quality (service)
