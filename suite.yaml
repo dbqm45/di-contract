@@ -331,7 +331,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.60
+    version: 0.1.61
     version_source: { file: package.json, kind: package-json }
     contract: 0.44.1
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -402,6 +402,9 @@ products:
     # a z nim DI Channels; DI Decision zostaje tylko dla `SUITE_ORGANIZATION` do czasu `PDI_REGISTRIES_PATH`
     # (dbqm45/di-identity#82; test tokenu `qa login --organization` na prawdziwym Keycloaku, #81). Bez migracji
     # i bez `configure`: pole nie trafia do Keycloak.
+    # 0.1.61: polecenia `keys status|add|promote|retire` zmieniają klucz podpisu realmu bez odrzuconych tokenów (nowy
+    # klucz w JWKS co najmniej godzinę przed podpisywaniem, stary pasywny co najmniej dobę; krok 2 planu DO3,
+    # dbqm45/di-identity#86). Bez migracji i bez `configure`; samą zmianę klucza na serwerze robi właściciel (krok 4).
 
   - id: di-quality
     name: DI Quality
