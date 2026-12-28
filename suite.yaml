@@ -9,7 +9,7 @@
 
 suite:
   release: "2026.11"
-  date: 2026-12-27
+  date: 2026-12-28
   # Bieżąca wersja kontraktu: musi być równa contract/contract.json.
   contract: 0.44.2
   # Od tej wersji zmiany kontraktu są dla odbiorców zgodne wstecz (tylko pola opcjonalne i nowe typy zdarzeń, wg
@@ -104,6 +104,8 @@ products:
     # Od sha-2ad7522 odbiornik prosi o token bramki modeli z zakresem `model-gateway-<alias>` organizacji przebiegu;
     # organizacja bez zakresu dostaje 503 `no_gateway_scope` (krok 8d planu modelu w dbqm45/di-identity,
     # dbqm45/pdi#377).
+    # Od sha-8ad9790 serwer MCP trzyma klucze z JWKS suity najwyżej godzinę, więc klucz usunięty przy zmianie klucza
+    # podpisu przestaje działać bez restartu (krok 1 planu DO3 w dbqm45/di-identity, dbqm45/pdi#380).
 
   - id: di-agent-factory
     name: DI Agent Factory
