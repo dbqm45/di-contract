@@ -106,6 +106,8 @@ products:
     # dbqm45/pdi#377).
     # Od sha-8ad9790 serwer MCP trzyma klucze z JWKS suity najwyżej godzinę, więc klucz usunięty przy zmianie klucza
     # podpisu przestaje działać bez restartu (krok 1 planu DO3 w dbqm45/di-identity, dbqm45/pdi#380).
+    # Od sha-da4ae41 decyzje automatu, które człowiek zawetował albo zastąpił, podnoszą poziom autonomii typu o jeden
+    # i blokują propozycję obniżenia; /autonomy pokazuje pełny raport (krok 1 AN10, dbqm45/pdi#383).
 
   - id: di-agent-factory
     name: DI Agent Factory
