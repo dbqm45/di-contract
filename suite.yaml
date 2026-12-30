@@ -179,9 +179,9 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.5.4
+    version: 0.5.6
     version_source: { file: package.json, kind: package-json }
-    contract: 0.44.1
+    contract: 0.46.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
     pin: { file: scripts/pdi-contract.json, kind: json-sets-max }
     # Od 0.1.82 refinement R2–R4: brzmienie pytania proponowane przez AI, łączenie pytań o to samo, odłożenie do daty
@@ -239,6 +239,12 @@ products:
     # modelu w dbqm45/di-identity, dbqm45/ci_for_sdlc#200). Bez migracji.
     # 0.5.4: bez kont pytanie z kanału, które wskazuje organizację, dostaje 404 zamiast trafić do domyślnej przestrzeni
     # (dbqm45/ci_for_sdlc#202). Serwer suity działa z kontami, więc u niego bez zmian. Bez migracji.
+    # 0.5.5–0.5.6: ustalenia z komentarzy Jiry (AN12 kroki 3a–3b): filtr szumu wg `fixtures/comment-noise/`
+    # kontraktu 0.46.0 (kopia w testach), model proponuje odrzucone opcje, poza zakresem i decyzje z cytatem, a osoba
+    # z rolą Member przyjmuje albo skreśla je na ekranie historyjki; przechowywane tylko ustalenia, bez treści
+    # komentarzy. Domyślnie wyłączone (Settings → Jira → Read the stories' comments; dbqm45/ci_for_sdlc#203, #205).
+    # Najnowszy zestaw przypięcia to teraz 0.46.0 (szum komentarzy, `story.schema.json`); zdarzenia do DI Decision
+    # nadal wg zestawu 0.44.1. Bez migracji.
 
   - id: di-release
     name: DI Release
