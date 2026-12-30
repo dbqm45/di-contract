@@ -140,6 +140,7 @@ def check() -> list[str]:
     problems += applications_check()
     problems += inventory_check()
     problems += audit_check(version)
+    problems += permissions_check(version)
     problems += model_connection_check()
     problems += event_organization_check()
     problems += incident_check()
@@ -476,6 +477,53 @@ def audit_check(version: str) -> list[str]:
     for where, record in broken.items():
         if not problems_in("agent-audit-event.schema.json", record, where):
             out.append(f"agent-audit-event.schema.json: accepts {where}")
+    return out
+
+
+def permissions_problems(matrix: dict[str, Any], where: str) -> list[str]:
+    """Agent names are unique without case, so one agent has one row and `*` appears at most once."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for row in matrix.get("agents", []):
+        name = str(row["agent"]).lower()
+        if name in seen:
+            out.append(f"{where}: agent {row['agent']} has more than one row")
+        seen.add(name)
+    return out
+
+
+def permissions_check(version: str) -> list[str]:
+    """The sample carries the current version and the audit vocabulary; the schema refuses the broken variants (0.45.0, AN16)."""
+    sample = load("examples/agent-permissions.json")
+    out = permissions_problems(sample, "examples/agent-permissions.json")
+    if sample.get("contract_version") != version:
+        out.append(f"examples/agent-permissions.json: contract_version is not {version}")
+    schema = load("agent-permissions.schema.json")
+    audit = load("agent-audit-event.schema.json")
+    levels = schema["$defs"]["level"]["enum"]
+    if levels != ["none", *audit["properties"]["action"]["properties"]["kind"]["enum"]]:
+        out.append("agent-permissions.schema.json: the levels are not none plus the audit's action.kind, in order")
+    star, named = sample["agents"][0], sample["agents"][1]
+    if not permissions_problems({**sample, "agents": [named, {**named, "agent": named["agent"].upper()}]}, "twice"):
+        out.append("check_contract.py: an agent with two rows is not caught")
+    if not permissions_problems({**sample, "agents": [star, star]}, "two stars"):
+        out.append("check_contract.py: two `*` rows are not caught")
+    broken = {
+        "an unknown level": {**sample, "agents": [{**named, "systems": {"repo": "admin"}}]},
+        "a system name with capitals": {**sample, "agents": [{**named, "systems": {"GitHub": "read"}}]},
+        "an owner on the `*` row": {**sample, "agents": [{**star, "owner": named["owner"]}]},
+        "an owner's e-mail": {**sample, "agents": [{**named, "owner": {"name": "Marek", "email": "marek@example.com"}}]},
+        "a row without systems": {**sample, "agents": [{"agent": named["agent"]}]},
+        "an agent name with a space": {**sample, "agents": [{**named, "agent": "kuba backend"}]},
+        "no updated_by": {k: v for k, v in sample.items() if k != "updated_by"},
+        "an unknown field": {**sample, "default": "read"},
+    }
+    for where, matrix in broken.items():
+        if not problems_in("agent-permissions.schema.json", matrix, where):
+            out.append(f"agent-permissions.schema.json: accepts {where}")
+    out += problems_in("agent-permissions.schema.json", {**sample, "agents": []}, "an empty matrix")
+    plugin = {**named, "agent": "brand-voice:content-generation", "systems": {}}
+    out += problems_in("agent-permissions.schema.json", {**sample, "agents": [plugin]}, "a plugin subagent without entries")
     return out
 
 
