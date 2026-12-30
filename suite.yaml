@@ -110,6 +110,8 @@ products:
     # i blokują propozycję obniżenia; /autonomy pokazuje pełny raport (krok 1 AN10, dbqm45/pdi#383).
     # Od sha-b935d57 notatka przeglądu przebiegów może zaznaczyć, że agent powinien był zapytać na bramce; liczby per
     # bramka i repozytorium na /run-review, w MCP run_review i pdi-stats (krok 2 AN10, dbqm45/pdi#384).
+    # Od sha-f1c3e94 find_decisions dopasowuje rdzenie słów i odpowiedniki po polsku i angielsku, a obowiązującą
+    # decyzję stawia przed zastąpioną (krok 2 AN11, dbqm45/pdi#387).
 
   - id: di-agent-factory
     name: DI Agent Factory
