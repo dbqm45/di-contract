@@ -40,6 +40,10 @@ What it checks (ported from pdi tests/test_contract.py, where the contract lived
  17. the organization of an event (0.44.0): optional, an envelope with an organization alias passes and one without it
      still does, an alias of the shape the identity service gives (like the incident's organization), and the
      envelope refuses an empty one, capitals, an e-mail or a domain in its place.
+ 18. the story's findings from issue comments (0.46.0, AN12): the reference comment filter below, driven by
+     fixtures/comment-noise/rules.json, gives the expected result for every case in cases.json (the same rules tf's
+     intake and DI Definition apply), and the story schema refuses a finding nobody accepted, an author's e-mail, an
+     unknown kind, a comment number 0 or without #, and a criterion from a comment without its number.
 Exit code: 0 — consistent, 1 — a problem (each one listed). Prints nothing from the files beyond names and paths.
 """
 
@@ -62,6 +66,8 @@ PREFIXES = {"problem": "PRB", "change": "CHG", "task": "TSK", "decision": "DEC"}
 FIXTURES = {
     "fixtures/story-shape/stories.json": "fixtures/story-shape/stories.schema.json",
     "fixtures/story-shape/expected.json": "fixtures/story-shape/expected.schema.json",
+    "fixtures/comment-noise/rules.json": "fixtures/comment-noise/rules.schema.json",
+    "fixtures/comment-noise/cases.json": "fixtures/comment-noise/cases.schema.json",
 }
 
 
@@ -145,6 +151,8 @@ def check() -> list[str]:
     problems += event_organization_check()
     problems += incident_check()
     problems += protected_types_check()
+    problems += comment_noise_check()
+    problems += story_findings_check()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -680,6 +688,95 @@ def protected_types_check() -> list[str]:
         entry = catalog.get(name)
         if entry is None or entry.get("protected") is not True or entry.get("default_level") != 3:
             out.append(f"contract.json: protected type {name} is not in decision_types with protected: true, level 3")
+    return out
+
+
+def filter_comments(raw: list[dict[str, Any]], rules: dict[str, Any]) -> tuple[list[dict[str, Any]], dict[str, int]]:
+    """The reference noise filter (0.46.0, AN12): kept comments [{n, author, date, body}] and the dropped ones by reason.
+
+    n is the comment's place at the source, counted before dropping. A bot is flagged by the tracker or named like one;
+    quoted lines (`>`) go, and so does everything from the first signature line; an empty remainder is `empty`; one line
+    of at most status_max_chars matching status_line is `status`; at most ack_max_words words (runs of letters, digits
+    or _), all in ack_words, is `ack`; past max_comments kept comments the rest is `limit`.
+    """
+    flags = re.IGNORECASE if rules["case_insensitive"] else 0
+    bot, status, signature = (re.compile(rules[k], flags) for k in ("bot_author", "status_line", "signature"))
+    ack = set(rules["ack_words"])
+
+    def clean(body: str) -> str:
+        out = []
+        for line in str(body or "").replace("\r\n", "\n").splitlines():
+            if signature.match(line.strip()):
+                break
+            if not line.lstrip().startswith(rules["quote_prefix"]):
+                out.append(line.rstrip())
+        return "\n".join(out).strip()
+
+    def reason(comment: dict[str, Any], kept: int) -> str | None:
+        if comment.get("bot") or bot.search(str(comment.get("author") or "").strip()):
+            return "bot"
+        text = clean(comment.get("body") or "")
+        if not text:
+            return "empty"
+        if len([ln for ln in text.splitlines() if ln.strip()]) == 1 and len(text) <= rules["status_max_chars"] and status.match(text):
+            return "status"
+        words = re.findall(r"\w+", text.lower())
+        if len(words) <= rules["ack_max_words"] and all(w in ack for w in words):
+            return "ack"
+        return "limit" if kept >= rules["max_comments"] else None
+
+    kept: list[dict[str, Any]] = []
+    dropped: dict[str, int] = {}
+    for n, comment in enumerate(raw, 1):
+        why = reason(comment, len(kept))
+        if why:
+            dropped[why] = dropped.get(why, 0) + 1
+            continue
+        body, limit = clean(comment.get("body") or ""), rules["max_comment_chars"]
+        if len(body) > limit:
+            body = body[:limit].rstrip() + rules["cut_marker"].replace("{max}", str(limit))
+        author = " ".join(str(comment.get("author") or "?").replace("·", "-").replace("#", "").split())
+        kept.append({"n": n, "author": author[: rules["author_max_chars"]] or "?", "date": str(comment.get("date") or "")[:10], "body": body})
+    return kept, dropped
+
+
+def comment_noise_check() -> list[str]:
+    """Every case of fixtures/comment-noise gives its expected kept comments and dropped counts (0.46.0, AN12)."""
+    rules = load("fixtures/comment-noise/rules.json")
+    out = []
+    for case in load("fixtures/comment-noise/cases.json")["cases"]:
+        kept, dropped = filter_comments(case["comments"], {**rules, **case.get("rules", {})})
+        if kept != case["kept"] or dropped != case["dropped"]:
+            out.append(f"comment-noise case {case['name']!r}: kept {[c['n'] for c in kept]} dropped {dropped}, "
+                       f"expected {[c['n'] for c in case['kept']]} {case['dropped']}")
+    return out
+
+
+def story_findings_check() -> list[str]:
+    """The story's findings and criterion source (0.46.0, AN12): the schema refuses the broken variants."""
+    sample = load("examples/story.json")
+    finding, scenario = sample["findings"][0], sample["scenarios"][0]
+    out = []
+    if len({(f["kind"], f["text"]) for f in sample["findings"]}) != len(sample["findings"]):
+        out.append("examples/story.json: a finding appears twice")
+    unaccepted = {k: v for k, v in finding.items() if k not in ("accepted_by", "accepted_at")}
+    broken = {
+        "a finding nobody accepted": {**sample, "findings": [unaccepted]},
+        "an author's e-mail": {**sample, "findings": [{**finding, "source": {**finding["source"], "author": "anna@example.com"}}]},
+        "an e-mail of the person who accepted": {**sample, "findings": [{**finding, "accepted_by": {"name": "Marek", "email": "m@example.com"}}]},
+        "an unknown kind": {**sample, "findings": [{**finding, "kind": "idea"}]},
+        "comment number 0": {**sample, "findings": [{**finding, "source": {**finding["source"], "ref": "#0"}}]},
+        "a comment number without #": {**sample, "findings": [{**finding, "source": {**finding["source"], "ref": "2"}}]},
+        "a finding without a quote": {**sample, "findings": [{**finding, "source": {k: v for k, v in finding["source"].items() if k != "quote"}}]},
+        "a criterion from a comment without its number": {**sample, "scenarios": [{**scenario, "source": {"kind": "comment"}}]},
+        "a number on a criterion from the description": {**sample, "scenarios": [{**scenario, "source": {"kind": "description", "ref": "#1"}}]},
+    }
+    for where, story in broken.items():
+        if not problems_in("story.schema.json", story, where):
+            out.append(f"story.schema.json: accepts {where}")
+    plain = {k: v for k, v in sample.items() if k != "findings"}
+    plain["scenarios"] = [{k: v for k, v in sc.items() if k != "source"} for sc in sample["scenarios"]]
+    out += problems_in("story.schema.json", plain, "a story without findings or sources (as before 0.46.0)")
     return out
 
 
