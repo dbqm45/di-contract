@@ -179,7 +179,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.5.6
+    version: 0.5.7
     version_source: { file: package.json, kind: package-json }
     contract: 0.46.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -245,6 +245,10 @@ products:
     # komentarzy. Domyślnie wyłączone (Settings → Jira → Read the stories' comments; dbqm45/ci_for_sdlc#203, #205).
     # Najnowszy zestaw przypięcia to teraz 0.46.0 (szum komentarzy, `story.schema.json`); zdarzenia do DI Decision
     # nadal wg zestawu 0.44.1. Bez migracji.
+    # 0.5.7: trasa dla fabryki `GET /api/suite/stories/<KLUCZ>` (AN12 krok 5): token osoby z `tf login` (klient
+    # `di-agent-factory-cli`, publiczność `di-definition` bez ról, DI Identity 0.1.63), tylko organizacja z tokenu;
+    # kryteria jako `$defs/scenario` i tylko przyjęte ustalenia (`$defs/finding`) kontraktu 0.46.0
+    # (dbqm45/ci_for_sdlc#206). Bez migracji.
 
   - id: di-release
     name: DI Release
