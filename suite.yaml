@@ -23,7 +23,7 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.44.0
+    contract: 0.45.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
@@ -112,11 +112,14 @@ products:
     # bramka i repozytorium na /run-review, w MCP run_review i pdi-stats (krok 2 AN10, dbqm45/pdi#384).
     # Od sha-f1c3e94 find_decisions dopasowuje rdzenie słów i odpowiedniki po polsku i angielsku, a obowiązującą
     # decyzję stawia przed zastąpioną (krok 2 AN11, dbqm45/pdi#387).
+    # Od sha-bc7896f przypięty kontrakt 0.45.0: dziennik agentów na stronie AI inventory oznacza działania powyżej
+    # poziomu agenta według macierzy organizacji z GET /api/suite/agent-permissions di-identity (rola
+    # `di-identity:agent-permissions-reader`), z liczbą w `pdi-stats` (krok 4 AN16, dbqm45/pdi#390).
 
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.49.0
+    version: 25.50.0
     version_source: { kind: tag }
     contract: 0.39.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -169,6 +172,9 @@ products:
     # `PDI_SUITE_ORGANIZATION` (AN15, dbqm45/tf#583).
     # 25.49.0: drugi przegląd mode-pdi (`second_review.py`) idzie do modelu organizacji: połączenie i token z podpisanego
     # sekretem tf `GET /model` odbiornika DI Decision, bez niego jak dotąd (AN14, DS5, dbqm45/tf#584). Bez zmian w kontrakcie.
+    # 25.50.0: `tf permissions pull|show` i krok w `tf update` pobierają macierz uprawnień agentów organizacji z DI
+    # Identity (token `tf login`) do `.tf/config/permissions.yaml`; hook `permissions_guard.py` w mode-pdi blokuje
+    # działanie powyżej poziomu agenta, bez kopii jak dotąd (krok 3 AN16, dbqm45/tf#585). Przypięty kontrakt bez zmian.
 
   - id: di-definition
     name: DI Definition
