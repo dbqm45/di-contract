@@ -349,7 +349,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.62
+    version: 0.1.63
     version_source: { file: package.json, kind: package-json }
     contract: 0.45.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -428,6 +428,9 @@ products:
     # z rolą `di-identity:agent-permissions-reader` (DI Decision), sekcja Permissions na stronie Agents w Admin Console
     # (dbqm45/di-identity#89). Po wdrożeniu `configure`: rola dla DI Decision i drugi odbiorca `di-identity` bez ról
     # klienta `di-agent-factory-cli`.
+    # 0.1.63: token `tf login` (klient `di-agent-factory-cli`) z dodatkowym odbiorcą `di-definition` bez żadnej roli,
+    # jak `di-identity` w AN16; intake tf czyta nim przyjęte ustalenia historyjki (AN12 krok 4, dbqm45/di-identity#90).
+    # Działa po `configure` na serwerze. Przypięty kontrakt bez zmian, bez migracji.
 
   - id: di-quality
     name: DI Quality
