@@ -119,7 +119,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.50.0
+    version: 25.51.0
     version_source: { kind: tag }
     contract: 0.39.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -175,6 +175,11 @@ products:
     # 25.50.0: `tf permissions pull|show` i krok w `tf update` pobierają macierz uprawnień agentów organizacji z DI
     # Identity (token `tf login`) do `.tf/config/permissions.yaml`; hook `permissions_guard.py` w mode-pdi blokuje
     # działanie powyżej poziomu agenta, bez kopii jak dotąd (krok 3 AN16, dbqm45/tf#585). Przypięty kontrakt bez zmian.
+    # 25.51.0: `intake.py definition <KLUCZ>` pobiera z DI Definition (`GET /api/suite/stories/<KLUCZ>`, token `tf login`,
+    # adres tylko z `TF_DEFINITION_URL`) ustalenia z komentarzy przyjęte przez człowieka, zapisuje `definition.json`
+    # i wpisuje je do `spec.md` ze znacznikiem `[DI Definition, comment #N, …]`; SPEC-011 sprawdza je względem tego
+    # pliku, Checkpoint pokazuje je osobno; bez DI Definition `--comments` jak dotąd (krok 6 AN12, dbqm45/tf#587).
+    # Przypięty kontrakt bez zmian (kształt ustalenia z 0.46.0 sprawdza sam skrypt).
 
   - id: di-definition
     name: DI Definition
