@@ -23,7 +23,7 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.47.0
+    contract: 0.48.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
@@ -124,6 +124,10 @@ products:
     # Od sha-3852d7f raport „ryzyko a wynik bramki” (krok 1 DV2 części 2): na stronie Flow „Risk and gate outcome”,
     # w `pdi-stats` i w MCP `risk_outcomes_report`; tylko dane, każda zmiana dalej przechodzi przez wszystkie bramki
     # (dbqm45/pdi#399).
+    # Od sha-8876bb9 przypięty kontrakt 0.48.0 i polityka bramek w cieniu (krok 3 DV2 części 2): `gate-policy.yaml`
+    # w rejestrze zmienia tylko decyzja `policy.gates` w Skrzynce, przy każdym `gate.requested` pozycja zapisuje
+    # werdykt każdej reguły bez wpływu na bramkę, strona Flow „Gate policy”, `pdi-stats`, MCP `gate_policy_report`
+    # i `propose_gate_policy_activations`; reguły jeszcze niczego nie przepuszczają (dbqm45/pdi#400).
 
   - id: di-agent-factory
     name: DI Agent Factory
