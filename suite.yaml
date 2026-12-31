@@ -23,7 +23,7 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.46.0
+    contract: 0.47.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
@@ -117,6 +117,10 @@ products:
     # `di-identity:agent-permissions-reader`), z liczbą w `pdi-stats` (krok 4 AN16, dbqm45/pdi#390).
     # Od sha-917ab23 przypięty kontrakt 0.46.0 (ustalenia z komentarzy w historyjce, AN12); pdi ich nie czyta, zmiana
     # wyprzedza pin 0.46.0 w tf, bo `pdi validate` odrzuca zapis według nowszego kontraktu niż własny (dbqm45/pdi#394).
+    # Od sha-9101742 przypięty kontrakt 0.47.0 (krok 5 DV8): porażka z `failures[].flaky` ma przy wyniku testów na
+    # bramce i w śladzie zmiany „Known flaky” z odnośnikiem do przypadku w DI Quality; rozwiązany sev1–sev2 bez wyniku
+    # `passed` z `INC-n` w `items` (test z tagiem `@INC-n`) pokazuje „No regression test yet” na stronach incydentów,
+    # na /flow po 7 dniach, w `pdi-stats` i w MCP `incidents` (dbqm45/pdi#396, na serwerze od dbqm45/di-deploy#145).
 
   - id: di-agent-factory
     name: DI Agent Factory
