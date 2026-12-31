@@ -44,6 +44,9 @@ What it checks (ported from pdi tests/test_contract.py, where the contract lived
      fixtures/comment-noise/rules.json, gives the expected result for every case in cases.json (the same rules tf's
      intake and DI Definition apply), and the story schema refuses a finding nobody accepted, an author's e-mail, an
      unknown kind, a comment number 0 or without #, and a criterion from a comment without its number.
+ 19. a known flaky failure in tests.completed (0.47.0, DV8): failures[].flaky is optional and only a boolean; the
+     example carries a flaky failure and one without the field, an event without any flaky field still passes, and
+     the schema refuses a string or a number in its place and any other new field on a failure.
 Exit code: 0 — consistent, 1 — a problem (each one listed). Prints nothing from the files beyond names and paths.
 """
 
@@ -153,6 +156,7 @@ def check() -> list[str]:
     problems += protected_types_check()
     problems += comment_noise_check()
     problems += story_findings_check()
+    problems += flaky_check()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -777,6 +781,32 @@ def story_findings_check() -> list[str]:
     plain = {k: v for k, v in sample.items() if k != "findings"}
     plain["scenarios"] = [{k: v for k, v in sc.items() if k != "source"} for sc in sample["scenarios"]]
     out += problems_in("story.schema.json", plain, "a story without findings or sources (as before 0.46.0)")
+    return out
+
+
+def flaky_check() -> list[str]:
+    """failures[].flaky in tests.completed (0.47.0, DV8): optional, a boolean only; broken variants are refused."""
+    sample = load("examples/event-tests.completed.json")
+    failures = sample["payload"]["failures"]
+    out = []
+    if not any(f.get("flaky") is True for f in failures) or not any("flaky" not in f for f in failures):
+        out.append("examples/event-tests.completed.json: needs a flaky failure and one without the field")
+    flaky = next((f for f in failures if f.get("flaky") is True), failures[0])
+
+    def with_failure(failure: dict[str, Any]) -> dict[str, Any]:
+        return {**sample, "payload": {**sample["payload"], "failures": [failure]}}
+
+    broken = {
+        "flaky as a string": with_failure({**flaky, "flaky": "yes"}),
+        "flaky as a number": with_failure({**flaky, "flaky": 1}),
+        "flaky as null": with_failure({**flaky, "flaky": None}),
+        "another new field on a failure": with_failure({**flaky, "flaky_since": "2026-12-01"}),
+    }
+    for where, event in broken.items():
+        if not problems_in("event.schema.json", event, where):
+            out.append(f"event.schema.json: accepts {where}")
+    plain = with_failure({k: v for k, v in flaky.items() if k != "flaky"})
+    out += problems_in("event.schema.json", plain, "a failure without flaky (as before 0.47.0)")
     return out
 
 
