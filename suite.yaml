@@ -125,9 +125,9 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.52.0
+    version: 25.52.1
     version_source: { kind: tag }
-    contract: 0.46.0
+    contract: 0.47.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
     # Od 24.41.0 mode-pdi czyta skrzynkę i kopię decyzji suity z API pdi (`PDI_URL`, token z `TF_PDI_TOKEN_CMD`, DA4).
     # Od 24.42.0 `tf login` (kod urządzenia, sesja offline suity): mode-pdi bierze token z tej sesji, gdy nie ma
@@ -189,13 +189,15 @@ products:
     # 25.52.0: przypięty kontrakt 0.46.0 (z 0.39.0): 31 kopii z tagu, zestaw `comment-noise` w pinie zamiast ręcznej
     # kopii, pięć emiterów mode-pdi stempluje 0.46.0, a test pilnuje, żeby emitery szły za pinem; po pinie 0.46.0 w pdi
     # (sha-917ab23), bo `pdi validate` odrzuca zapis według nowszego kontraktu niż własny (dbqm45/tf#589).
+    # 25.52.1: przypięty kontrakt 0.47.0 (z 0.46.0): 31 kopii z tagu, pięć emiterów mode-pdi stempluje 0.47.0; zmiana
+    # zgodna wstecz, a `failures[].flaky` tf nie wysyła (dbqm45/tf#590).
 
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
     version: 0.5.7
     version_source: { file: package.json, kind: package-json }
-    contract: 0.46.0
+    contract: 0.47.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
     pin: { file: scripts/pdi-contract.json, kind: json-sets-max }
     # Od 0.1.82 refinement R2–R4: brzmienie pytania proponowane przez AI, łączenie pytań o to samo, odłożenie do daty
@@ -263,13 +265,16 @@ products:
     # `di-agent-factory-cli`, publiczność `di-definition` bez ról, DI Identity 0.1.63), tylko organizacja z tokenu;
     # kryteria jako `$defs/scenario` i tylko przyjęte ustalenia (`$defs/finding`) kontraktu 0.46.0
     # (dbqm45/ci_for_sdlc#206). Bez migracji.
+    # Najnowszy zestaw przypięcia to teraz 0.47.0 (`event.schema.json` i cztery przykłady zdarzeń; test zgodności
+    # zdarzeń biegnie też według niego, dbqm45/ci_for_sdlc#208, bez nowego wydania). Zdarzenia nadal niosą najniższą
+    # wersję potrzebną danej funkcji.
 
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.94
+    version: 0.2.95
     version_source: { file: package.json, kind: package-json }
-    contract: 0.38.0
+    contract: 0.47.0
     # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.38.0.schema.json). Przypięcie liczy się po
     # kopii schematu zdarzeń; od 0.2.83 wszystkie kopie (zdarzenia, plan wydania, podsumowanie połączeń, katalog
     # usług AN4) były z 0.34.0, a od 0.2.85 doszła kopia aplikacji (przełącznik aplikacji) z 0.38.0.
@@ -291,6 +296,8 @@ products:
     # bez zmian (dbqm45/evdt-service-shipscope#167).
     # 0.2.94: zdarzenie wychodzące dodane do kolejki w tej samej milisekundzie co przebieg dostarczania idzie w nim
     # (dbqm45/evdt-service-shipscope#163). Bez zmian w kontrakcie.
+    # 0.2.95: wszystkie kopie schematów z 0.47.0 (`*.v0.47.0.schema.json`); wychodzące zdarzenia niosą 0.47.0, pola
+    # bez zmian (dbqm45/evdt-service-shipscope#168).
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
@@ -322,9 +329,9 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.25
+    version: 0.1.26
     version_source: { file: package.json, kind: package-json }
-    contract: 0.44.2
+    contract: 0.47.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
     # Od 0.1.8 przypomnienie gate.waiting idzie do osób z pola `to` (model operacyjny pdi, N1), inaczej do zatwierdzającego.
@@ -363,13 +370,14 @@ products:
     # innej niż domyślna mają podpisane pole `organization` (domyślna bez pola, jak dotąd); akcje działają w każdej
     # podłączonej przestrzeni, a odmowa odbiorcy daje „not set up for your organization yet”, krok 9
     # (dbqm45/di-channels#43).
+    # 0.1.26: przypięty kontrakt 0.47.0; zdarzenia i decyzje niosą 0.47.0, pola bez zmian (dbqm45/di-channels#44).
 
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.63
+    version: 0.1.64
     version_source: { file: package.json, kind: package-json }
-    contract: 0.45.0
+    contract: 0.47.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
     # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
@@ -449,6 +457,8 @@ products:
     # 0.1.63: token `tf login` (klient `di-agent-factory-cli`) z dodatkowym odbiorcą `di-definition` bez żadnej roli,
     # jak `di-identity` w AN16; intake tf czyta nim przyjęte ustalenia historyjki (AN12 krok 4, dbqm45/di-identity#90).
     # Działa po `configure` na serwerze. Przypięty kontrakt bez zmian, bez migracji.
+    # 0.1.64: przypięty kontrakt 0.47.0; macierz uprawnień agentów zapisuje `contract_version` 0.47.0
+    # (dbqm45/di-identity#91). Bez migracji i bez `configure`.
 
   - id: di-quality
     name: DI Quality
