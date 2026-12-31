@@ -449,9 +449,9 @@ products:
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.3.3
+    version: 0.3.4
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.38.0
+    contract: 0.47.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # `qa login` / `qa whoami` / `qa logout` przez DI Identity; `qa test` wysyła `started_by` (kontrakt 0.35.0).
     # Od 0.2.0 `report.html` w wyglądzie suity: przypięte `design/` (tools/design-pin.json), nadal jeden plik bez
@@ -509,6 +509,9 @@ products:
     # z `--yes` ani przy synchronizacji, nigdy Anthropic wprost, błąd tylko pomija przypadki; `--no-assist` albo
     # `project.assist: off` w `qa.yaml` wyłącza (dbqm45/qa-platform#29, plan-assist-default.pl.md). Bez zmian
     # w kontrakcie.
+    # 0.3.4: przypięty kontrakt 0.38.0 → 0.47.0; nieudane przypadki, które DI Quality w odpowiedzi na wysyłkę nazwała
+    # niestabilnymi już wcześniej, dostają `failures[].flaky: true` w `tests.completed`; bez odpowiedzi DI Quality pola
+    # nie ma (krok 4 DV8, dbqm45/pdi docs/plan-dv8-zaufanie-do-testow.md, dbqm45/qa-platform#31).
 
   - id: di-quality-service
     name: DI Quality (service)
