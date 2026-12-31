@@ -121,6 +121,9 @@ products:
     # bramce i w śladzie zmiany „Known flaky” z odnośnikiem do przypadku w DI Quality; rozwiązany sev1–sev2 bez wyniku
     # `passed` z `INC-n` w `items` (test z tagiem `@INC-n`) pokazuje „No regression test yet” na stronach incydentów,
     # na /flow po 7 dniach, w `pdi-stats` i w MCP `incidents` (dbqm45/pdi#396, na serwerze od dbqm45/di-deploy#145).
+    # Od sha-3852d7f raport „ryzyko a wynik bramki” (krok 1 DV2 części 2): na stronie Flow „Risk and gate outcome”,
+    # w `pdi-stats` i w MCP `risk_outcomes_report`; tylko dane, każda zmiana dalej przechodzi przez wszystkie bramki
+    # (dbqm45/pdi#399).
 
   - id: di-agent-factory
     name: DI Agent Factory
