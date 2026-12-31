@@ -23,7 +23,7 @@ products:
     repo: dbqm45/pdi
     version: 0.10.0
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.45.0
+    contract: 0.46.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # API do odczytu przyjmuje też tokeny osób z publicznego klienta `di-agent-factory-cli` (`tf login`, dbqm45/pdi#288).
     # Z `PDI_SUITE_ADMIN_SECRET` odbiornik daje konsoli suity GET/PUT /api/suite/operating-model (AC3, kontrakt 0.36.0).
@@ -115,6 +115,8 @@ products:
     # Od sha-bc7896f przypięty kontrakt 0.45.0: dziennik agentów na stronie AI inventory oznacza działania powyżej
     # poziomu agenta według macierzy organizacji z GET /api/suite/agent-permissions di-identity (rola
     # `di-identity:agent-permissions-reader`), z liczbą w `pdi-stats` (krok 4 AN16, dbqm45/pdi#390).
+    # Od sha-917ab23 przypięty kontrakt 0.46.0 (ustalenia z komentarzy w historyjce, AN12); pdi ich nie czyta, zmiana
+    # wyprzedza pin 0.46.0 w tf, bo `pdi validate` odrzuca zapis według nowszego kontraktu niż własny (dbqm45/pdi#394).
 
   - id: di-agent-factory
     name: DI Agent Factory
