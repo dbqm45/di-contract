@@ -125,7 +125,7 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.52.1
+    version: 25.52.2
     version_source: { kind: tag }
     contract: 0.47.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
@@ -191,6 +191,9 @@ products:
     # (sha-917ab23), bo `pdi validate` odrzuca zapis według nowszego kontraktu niż własny (dbqm45/tf#589).
     # 25.52.1: przypięty kontrakt 0.47.0 (z 0.46.0): 31 kopii z tagu, pięć emiterów mode-pdi stempluje 0.47.0; zmiana
     # zgodna wstecz, a `failures[].flaky` tf nie wysyła (dbqm45/tf#590).
+    # 25.52.2: `tf code --container` przypina w /etc/hosts tylko publiczny adres domeny; domenę z adresem lokalnym albo
+    # prywatnym rozwiązuje zapora w kontenerze (runner CI dawał `api.github.com` 127.0.0.2; dbqm45/tf#591).
+    # Przypięty kontrakt bez zmian.
 
   - id: di-definition
     name: DI Definition
