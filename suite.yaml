@@ -513,9 +513,9 @@ products:
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.2.0
+    version: 0.2.1
     version_source: { file: package.json, kind: package-json }
-    contract: 0.38.0
+    contract: 0.47.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa DI Quality ze stroną w suicie (krok Q1 planu dbqm45/qa-platform docs/plan-quality-service.pl.md);
     # z szablonu dbqm45/di-service-template. Logowanie przez DI Identity (poufny klient `di-quality`, PKCE, bez
@@ -553,6 +553,10 @@ products:
     # 0.2.0: token osoby z `qa login` działa w jednej organizacji: przy roli `editor`/`admin` w kilku 409
     # z podpowiedzią `qa login --organization`, nagłówek `X-Quality-Organization` niczego nie wybiera (krok 6 planu
     # wielodostępności, decyzja 2, dbqm45/di-quality#14). Bez zmian w kontrakcie.
+    # 0.2.1: każdy przypadek każdego przebiegu w `test_results` (migracja `006`, uzupełnia zapisane przebiegi), reguły
+    # zaufania do testów i odpowiedź na wysyłkę `{ url, flaky }` z nieudanymi przypadkami, które wcześniejsze przebiegi
+    # pokazały jako niestabilne (krok 2 DV8, dbqm45/pdi docs/plan-dv8-zaufanie-do-testow.md, dbqm45/di-quality#16);
+    # pin kontraktu 0.38.0 → 0.47.0.
 
   - id: sprintdeck
     name: Sprintdeck
