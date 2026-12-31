@@ -4,7 +4,7 @@ Schematy i zasady wspólne dla aplikacji suity: pdi, tf, ci_for_sdlc, ShipScope 
 Wersjonowany wg SemVer 2.0.0 w [`contract.json`](contract.json); zmiana niezgodna wstecz podnosi wersję główną
 (w 0.x — drugą liczbę). Odbiorca zdarzeń przypina wersję przez pole `contract_version`.
 
-Wersja: `0.46.0`. Historia: 0.46.0 — ustalenia z komentarzy zgłoszenia w historyjce (AN12, decyzje 1–7
+Wersja: `0.47.0`. Historia: 0.47.0 — opcjonalne pole `flaky` (wartość logiczna) w `failures[]` zdarzenia `tests.completed` (DV8, decyzja 5 [planu](https://github.com/dbqm45/pdi/blob/main/docs/plan-dv8-zaufanie-do-testow.md) z 2026-12-31): `true`, gdy DI Quality uznała nieudany test za niestabilny już przed tym przebiegiem (ten sam test z tymi samymi krokami dał na tym samym commicie i w tym samym środowisku i wynik pozytywny, i negatywny); DI Quality zwraca tę listę w odpowiedzi na wysyłkę, a `qa` wpisuje ją do zdarzenia; pole nie zmienia `outcome`, a odbiorca pokazuje taki test przy bramce jako znany niestabilny, bez blokowania; bez pola o niestabilności nic nie wiadomo; odrzucane warianty (tekst, liczba, `null`, inne nowe pole) sprawdza `tools/check_contract.py`; zgodnie wstecz; 0.46.0 — ustalenia z komentarzy zgłoszenia w historyjce (AN12, decyzje 1–7
 [planu](https://github.com/dbqm45/pdi/blob/main/docs/plan-an12-ustalenia-z-komentarzy.md) z 2026-12-30): w
 [`story.schema.json`](story.schema.json) opcjonalne `findings` — `kind` `rejected` (odrzucony wariant) / `non_goal`
 (czego nie robimy) / `decision` (ustalenie zmieniające sposób wykonania), `text`, `source` (komentarz: `ref` `#N` =
