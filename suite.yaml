@@ -121,9 +121,9 @@ products:
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.51.0
+    version: 25.52.0
     version_source: { kind: tag }
-    contract: 0.39.0
+    contract: 0.46.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
     # Od 24.41.0 mode-pdi czyta skrzynkę i kopię decyzji suity z API pdi (`PDI_URL`, token z `TF_PDI_TOKEN_CMD`, DA4).
     # Od 24.42.0 `tf login` (kod urządzenia, sesja offline suity): mode-pdi bierze token z tej sesji, gdy nie ma
@@ -182,6 +182,9 @@ products:
     # i wpisuje je do `spec.md` ze znacznikiem `[DI Definition, comment #N, …]`; SPEC-011 sprawdza je względem tego
     # pliku, Checkpoint pokazuje je osobno; bez DI Definition `--comments` jak dotąd (krok 6 AN12, dbqm45/tf#587).
     # Przypięty kontrakt bez zmian (kształt ustalenia z 0.46.0 sprawdza sam skrypt).
+    # 25.52.0: przypięty kontrakt 0.46.0 (z 0.39.0): 31 kopii z tagu, zestaw `comment-noise` w pinie zamiast ręcznej
+    # kopii, pięć emiterów mode-pdi stempluje 0.46.0, a test pilnuje, żeby emitery szły za pinem; po pinie 0.46.0 w pdi
+    # (sha-917ab23), bo `pdi validate` odrzuca zapis według nowszego kontraktu niż własny (dbqm45/tf#589).
 
   - id: di-definition
     name: DI Definition
