@@ -47,6 +47,13 @@ What it checks (ported from pdi tests/test_contract.py, where the contract lived
  19. a known flaky failure in tests.completed (0.47.0, DV8): failures[].flaky is optional and only a boolean; the
      example carries a flaky failure and one without the field, an event without any flaky field still passes, and
      the schema refuses a string or a number in its place and any other new field on a failure.
+ 20. the gate policy (0.48.0, DV2 part 2): the reference verdict below (gate_policy_verdict) gives the expected result
+     for every case in fixtures/gate-policy/cases.json and keeps every must_stay_human example of the example policy
+     with a person; the policy's gates are contract.json gate_policy.gates, its risk shape is gate.requested's, rule ids
+     are unique, and the schema refuses another gate, the level high, an active rule without its activating decision, a
+     rule without must_stay_human or a veto window; gate.decided.policy appears only with outcome approved, and a
+     decision with authority policy (decision and decision.recorded) is an automation at level 2 with its rule, the
+     policy version and the end of the veto window.
 Exit code: 0 — consistent, 1 — a problem (each one listed). Prints nothing from the files beyond names and paths.
 """
 
@@ -157,6 +164,9 @@ def check() -> list[str]:
     problems += comment_noise_check()
     problems += story_findings_check()
     problems += flaky_check()
+    problems += gate_policy_check(version)
+    problems += gate_decided_policy_check()
+    problems += policy_authority_check()
     status = load("decision.schema.json")["properties"]["status"].get("enum")
     if status != ["recorded", "superseded"]:
         problems.append(f"decision.schema.json: status is {status}, expected recorded and superseded (0.23.0)")
@@ -807,6 +817,169 @@ def flaky_check() -> list[str]:
             out.append(f"event.schema.json: accepts {where}")
     plain = with_failure({k: v for k, v in flaky.items() if k != "flaky"})
     out += problems_in("event.schema.json", plain, "a failure without flaky (as before 0.47.0)")
+    return out
+
+
+def gate_policy_verdict(rule: dict[str, Any], gate: str, risk: dict[str, Any] | None, repo: str | None) -> str:
+    """The reference verdict of one gate policy rule (0.48.0, DV2 part 2): `pass` or `human`. Closed by default: no risk,
+    no base, the level high, a high item or a category of the suite's fixed list or of the rule's own list keeps the gate
+    with a person; so does a gate outside the suite's policy gates or the rule's, and a repository outside its list."""
+    settings = load("contract.json")["gate_policy"]
+    when = rule["when"]
+    if gate not in settings["gates"] or gate not in rule["gates"]:
+        return "human"
+    if not isinstance(risk, dict) or not risk.get("base") or risk.get("level") not in when["levels"]:
+        return "human"
+    held = set(settings["human_categories"]) | set(when.get("exclude_categories", []))
+    for item in risk.get("items", []):
+        if item.get("level") == "high" or item.get("category") in held:
+            return "human"
+    repos = when.get("repos")
+    if repos is not None and (not repo or repo.lower() not in {r.lower() for r in repos}):
+        return "human"
+    return "pass"
+
+
+def _without_description(node: Any) -> Any:
+    if isinstance(node, dict):
+        return {k: _without_description(v) for k, v in node.items() if k != "description"}
+    if isinstance(node, list):
+        return [_without_description(v) for v in node]
+    return node
+
+
+def gate_policy_problems(policy: dict[str, Any], where: str) -> list[str]:
+    """Rule ids are unique and no rule lets a must_stay_human example through."""
+    out: list[str] = []
+    seen: set[str] = set()
+    for rule in policy.get("rules", []):
+        if rule["id"] in seen:
+            out.append(f"{where}: rule {rule['id']} appears more than once")
+        seen.add(rule["id"])
+        for n, example in enumerate(rule.get("must_stay_human", [])):
+            if gate_policy_verdict(rule, example["gate"], example.get("risk"), example.get("repo")) != "human":
+                out.append(f"{where}: rule {rule['id']} lets must_stay_human[{n}] through")
+    return out
+
+
+def gate_policy_check(version: str) -> list[str]:
+    """The example policy, the shared verdict cases and the refused variants (0.48.0, DV2 part 2)."""
+    sample = load("examples/gate-policy.json")
+    out = gate_policy_problems(sample, "examples/gate-policy.json")
+    if sample.get("contract_version") != version:
+        out.append(f"examples/gate-policy.json: contract_version is not {version}")
+    schema = load("gate-policy.schema.json")
+    settings = load("contract.json")["gate_policy"]
+    if schema["$defs"]["rule"]["properties"]["gates"]["items"]["enum"] != settings["gates"]:
+        out.append("gate-policy.schema.json: the rule's gates are not contract.json gate_policy.gates")
+    event_risk = load("event.schema.json")["$defs"]["gate_requested"]["properties"]["risk"]
+    if _without_description(schema["$defs"]["risk"]) != _without_description(event_risk):
+        out.append("gate-policy.schema.json: $defs.risk differs from gate.requested's risk")
+    rules = {r["id"]: r for r in sample["rules"]}
+    if {r["mode"] for r in sample["rules"]} != {"shadow", "active"}:
+        out.append("examples/gate-policy.json: needs a shadow rule and an active one")
+    path = CONTRACT / "fixtures/gate-policy/cases.json"
+    if not path.exists():
+        return [*out, "fixtures/gate-policy/cases.json: missing (0.48.0)"]
+    example_shape = {"$defs": schema["$defs"], "$ref": "#/$defs/example"}
+    for n, case in enumerate(load("fixtures/gate-policy/cases.json")["cases"]):
+        where = f"gate-policy case {n} ({case['why']})"
+        rule = rules.get(case["rule"])
+        if rule is None:
+            out.append(f"{where}: no rule {case['rule']} in examples/gate-policy.json")
+            continue
+        request = {k: case[k] for k in ("gate", "risk", "repo") if k in case}
+        found = sorted(Draft202012Validator(example_shape).iter_errors({**request, "why": case["why"]}), key=str)
+        out += [f"{where}: {e.validator}" for e in found]
+        got = gate_policy_verdict(rule, case["gate"], case.get("risk"), case.get("repo"))
+        if got != case["expected"]:
+            out.append(f"{where}: {got}, expected {case['expected']}")
+    shadow = next(r for r in sample["rules"] if r["mode"] == "shadow")
+    leaky = {**shadow, "must_stay_human": [{"gate": shadow["gates"][0], "risk": {"level": "low", "items": [], "base": "main"}, "why": "x"}]}
+    if not gate_policy_problems({**sample, "rules": [leaky]}, "leaky"):
+        out.append("check_contract.py: a must_stay_human example that passes is not caught")
+    if not gate_policy_problems({**sample, "rules": [shadow, shadow]}, "twice"):
+        out.append("check_contract.py: a rule id used twice is not caught")
+
+    def with_rule(**changes: Any) -> dict[str, Any]:
+        rule = {k: v for k, v in {**shadow, **changes}.items() if v is not None}
+        return {**sample, "rules": [rule]}
+
+    broken = {
+        "the gate B3": with_rule(gates=["B3"]),
+        "the gate B5": with_rule(gates=["B1", "B5"]),
+        "the level high": with_rule(when={"levels": ["low", "high"]}),
+        "an active rule without activated": with_rule(mode="active"),
+        "an unknown mode": with_rule(mode="auto"),
+        "no must_stay_human": with_rule(must_stay_human=[]),
+        "no veto window": with_rule(veto_window=None),
+        "a veto window that is not a duration": with_rule(veto_window="4h"),
+        "a rule id with capitals": with_rule(id="Low-Risk"),
+        "a repository without its owner": with_rule(when={"levels": ["low"], "repos": ["shop"]}),
+        "an unknown field on a rule": with_rule(level=1),
+        "no deciding decision": {k: v for k, v in sample.items() if k != "decision"},
+    }
+    for where, policy in broken.items():
+        if not problems_in("gate-policy.schema.json", policy, where):
+            out.append(f"gate-policy.schema.json: accepts {where}")
+    out += problems_in("gate-policy.schema.json", {**sample, "rules": []}, "a policy without rules")
+    return out
+
+
+def gate_decided_policy_check() -> list[str]:
+    """gate.decided.policy (0.48.0): optional, only with outcome approved; the example carries it."""
+    sample = load("examples/event-gate.decided.json")
+    policy = sample["payload"].get("policy")
+    if policy is None:
+        return ["examples/event-gate.decided.json: needs policy (0.48.0)"]
+    out: list[str] = []
+
+    def with_payload(**changes: Any) -> dict[str, Any]:
+        payload = {k: v for k, v in {**sample["payload"], **changes}.items() if v is not None}
+        return {**sample, "payload": payload}
+
+    plain = with_payload(policy=None)
+    out += problems_in("event.schema.json", plain, "gate.decided without policy (as before 0.48.0)")
+    out += problems_in("event.schema.json", with_payload(policy=None, outcome="rejected"), "a person's rejection")
+    broken = {
+        "policy with changes_requested": with_payload(outcome="changes_requested"),
+        "policy with rejected": with_payload(outcome="rejected"),
+        "policy without version": with_payload(policy={k: v for k, v in policy.items() if k != "version"}),
+        "policy without veto_until": with_payload(policy={k: v for k, v in policy.items() if k != "veto_until"}),
+        "a version that is not SHA-256": with_payload(policy={**policy, "version": "v3"}),
+        "an unknown field in policy": with_payload(policy={**policy, "decided_by": "bot"}),
+    }
+    for where, event in broken.items():
+        if not problems_in("event.schema.json", event, where):
+            out.append(f"event.schema.json: accepts {where}")
+    return out
+
+
+def policy_authority_check() -> list[str]:
+    """authority policy (0.48.0) in the decision and in decision.recorded: automation level 2 with rule, version, veto."""
+    out: list[str] = []
+    automation = {"level": 2, "rule": "low-risk-intent", "veto_until": "2026-10-23T14:00:00Z",
+                  "policy_version": "3a7bd3e2360a3d29eea436fcfb7e44c735d117c42d1c1835420b6b9942dd4f1b"}
+    decision = {k: v for k, v in load("examples/decision.json").items() if k not in ("authority", "draft_edited")}
+    recorded = load("examples/event-decision.recorded.json")
+    payload = {k: v for k, v in recorded["payload"].items() if k not in ("authority", "draft_edited")}
+    shapes = {
+        "decision.schema.json": lambda extra: {**decision, **extra},
+        "event.schema.json": lambda extra: {**recorded, "payload": {**payload, **extra}},
+    }
+    for rel, build in shapes.items():
+        out += problems_in(rel, build({"authority": "policy", "automation": automation}), f"{rel}: a policy decision")
+        broken = {
+            "authority policy without automation": {"authority": "policy"},
+            "authority policy at level 1": {"authority": "policy", "automation": {**automation, "level": 1}},
+            "authority policy without policy_version": {
+                "authority": "policy", "automation": {k: v for k, v in automation.items() if k != "policy_version"}},
+            "authority policy without its rule": {
+                "authority": "policy", "automation": {k: v for k, v in automation.items() if k != "rule"}},
+        }
+        for where, extra in broken.items():
+            if not problems_in(rel, build(extra), where):
+                out.append(f"{rel}: accepts {where}")
     return out
 
 
