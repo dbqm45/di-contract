@@ -128,6 +128,9 @@ products:
     # w rejestrze zmienia tylko decyzja `policy.gates` w Skrzynce, przy każdym `gate.requested` pozycja zapisuje
     # werdykt każdej reguły bez wpływu na bramkę, strona Flow „Gate policy”, `pdi-stats`, MCP `gate_policy_report`
     # i `propose_gate_policy_activations`; reguły jeszcze niczego nie przepuszczają (dbqm45/pdi#400).
+    # Od sha-90d992f reguły włączone (krok 4 DV2 części 2): bramka przechodzi po oknie weta z `authority: policy`
+    # i `gate.decided` z `policy`, jeśli decydent jej nie zatrzyma; weto albo notatka AN10 zawiesza regułę dla bramki
+    # i repozytorium do wznowienia decyzją `policy.gates`; okna rozlicza `pdi-receiver` co minutę (dbqm45/pdi#401).
 
   - id: di-agent-factory
     name: DI Agent Factory
