@@ -218,7 +218,7 @@ products:
     repo: dbqm45/ci_for_sdlc
     version: 0.5.7
     version_source: { file: package.json, kind: package-json }
-    contract: 0.47.0
+    contract: 0.48.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
     pin: { file: scripts/pdi-contract.json, kind: json-sets-max }
     # Od 0.1.82 refinement R2–R4: brzmienie pytania proponowane przez AI, łączenie pytań o to samo, odłożenie do daty
@@ -289,13 +289,15 @@ products:
     # Najnowszy zestaw przypięcia to teraz 0.47.0 (`event.schema.json` i cztery przykłady zdarzeń; test zgodności
     # zdarzeń biegnie też według niego, dbqm45/ci_for_sdlc#208, bez nowego wydania). Zdarzenia nadal niosą najniższą
     # wersję potrzebną danej funkcji.
+    # Najnowszy zestaw przypięcia to teraz 0.48.0 (te same pliki; przykład `gate.decided` od pdi niesie `policy`, które
+    # `parseGateDecided` pomija; dbqm45/ci_for_sdlc#209, bez nowego wydania).
 
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.95
+    version: 0.2.96
     version_source: { file: package.json, kind: package-json }
-    contract: 0.47.0
+    contract: 0.48.0
     # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.38.0.schema.json). Przypięcie liczy się po
     # kopii schematu zdarzeń; od 0.2.83 wszystkie kopie (zdarzenia, plan wydania, podsumowanie połączeń, katalog
     # usług AN4) były z 0.34.0, a od 0.2.85 doszła kopia aplikacji (przełącznik aplikacji) z 0.38.0.
@@ -319,6 +321,8 @@ products:
     # (dbqm45/evdt-service-shipscope#163). Bez zmian w kontrakcie.
     # 0.2.95: wszystkie kopie schematów z 0.47.0 (`*.v0.47.0.schema.json`); wychodzące zdarzenia niosą 0.47.0, pola
     # bez zmian (dbqm45/evdt-service-shipscope#168).
+    # 0.2.96: wszystkie kopie schematów z 0.48.0 (`*.v0.48.0.schema.json`); wychodzące zdarzenia niosą 0.48.0, pola
+    # bez zmian; `policy` w `gate.decided` ShipScope nie dotyczy (dbqm45/evdt-service-shipscope#170).
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
@@ -350,9 +354,9 @@ products:
   - id: di-channels
     name: DI Channels
     repo: dbqm45/di-channels
-    version: 0.1.26
+    version: 0.1.27
     version_source: { file: package.json, kind: package-json }
-    contract: 0.47.0
+    contract: 0.48.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Przyjmuje gate.waiting z pdi i wysyła pytania do webhooka DI Definition (własne API); od kontraktu 0.31.0 wysyła do pdi problem.reported, a od 0.32.0 także decision.recorded.
     # Od 0.1.8 przypomnienie gate.waiting idzie do osób z pola `to` (model operacyjny pdi, N1), inaczej do zatwierdzającego.
@@ -392,13 +396,14 @@ products:
     # podłączonej przestrzeni, a odmowa odbiorcy daje „not set up for your organization yet”, krok 9
     # (dbqm45/di-channels#43).
     # 0.1.26: przypięty kontrakt 0.47.0; zdarzenia i decyzje niosą 0.47.0, pola bez zmian (dbqm45/di-channels#44).
+    # 0.1.27: przypięty kontrakt 0.48.0; zdarzenia i decyzje niosą 0.48.0, pola bez zmian (dbqm45/di-channels#45).
 
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.64
+    version: 0.1.65
     version_source: { file: package.json, kind: package-json }
-    contract: 0.47.0
+    contract: 0.48.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa tożsamości suity na Keycloak (krok 14, ADR 17); z szablonu dbqm45/di-service-template.
     # Od 0.1.26 klienci DI Quality: `di-quality` (role) i publiczny `di-quality-cli` z device grant (RFC 8628, PKCE)
@@ -480,13 +485,15 @@ products:
     # Działa po `configure` na serwerze. Przypięty kontrakt bez zmian, bez migracji.
     # 0.1.64: przypięty kontrakt 0.47.0; macierz uprawnień agentów zapisuje `contract_version` 0.47.0
     # (dbqm45/di-identity#91). Bez migracji i bez `configure`.
+    # 0.1.65: przypięty kontrakt 0.48.0; macierz uprawnień agentów zapisuje `contract_version` 0.48.0
+    # (dbqm45/di-identity#93). Bez migracji i bez `configure`.
 
   - id: di-quality
     name: DI Quality
     repo: dbqm45/qa-platform
-    version: 0.3.4
+    version: 0.3.5
     version_source: { file: pyproject.toml, kind: pyproject }
-    contract: 0.47.0
+    contract: 0.48.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # `qa login` / `qa whoami` / `qa logout` przez DI Identity; `qa test` wysyła `started_by` (kontrakt 0.35.0).
     # Od 0.2.0 `report.html` w wyglądzie suity: przypięte `design/` (tools/design-pin.json), nadal jeden plik bez
@@ -547,13 +554,14 @@ products:
     # 0.3.4: przypięty kontrakt 0.38.0 → 0.47.0; nieudane przypadki, które DI Quality w odpowiedzi na wysyłkę nazwała
     # niestabilnymi już wcześniej, dostają `failures[].flaky: true` w `tests.completed`; bez odpowiedzi DI Quality pola
     # nie ma (krok 4 DV8, dbqm45/pdi docs/plan-dv8-zaufanie-do-testow.md, dbqm45/qa-platform#31).
+    # 0.3.5: przypięty kontrakt 0.48.0; `tests.completed` niesie 0.48.0, pola bez zmian (dbqm45/qa-platform#33).
 
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.2.2
+    version: 0.2.3
     version_source: { file: package.json, kind: package-json }
-    contract: 0.47.0
+    contract: 0.48.0
     pin: { file: tools/contract-pin.json, kind: json-version }
     # Usługa DI Quality ze stroną w suicie (krok Q1 planu dbqm45/qa-platform docs/plan-quality-service.pl.md);
     # z szablonu dbqm45/di-service-template. Logowanie przez DI Identity (poufny klient `di-quality`, PKCE, bez
@@ -598,6 +606,7 @@ products:
     # 0.2.2: strona „Test trust” projektu (liczby per środowisko, niestabilne przypadki z dowodem, propozycje testów
     # zbędnych z „Ignore” i „List again”, zapis w `trust_ignores`, migracja `007`, i najwolniejsze przypadki jako koszt)
     # oraz strona przypadku testowego (krok 3 DV8, dbqm45/di-quality#17). Bez zmian w kontrakcie.
+    # 0.2.3: przypięty kontrakt 0.48.0, bez zmian w stronach i bazie (dbqm45/di-quality#19).
 
   - id: sprintdeck
     name: Sprintdeck
