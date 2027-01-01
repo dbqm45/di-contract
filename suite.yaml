@@ -295,7 +295,7 @@ products:
   - id: di-release
     name: DI Release
     repo: dbqm45/evdt-service-shipscope
-    version: 0.2.96
+    version: 0.2.97
     version_source: { file: package.json, kind: package-json }
     contract: 0.48.0
     # Kopie schematów z wersją w nazwie pliku (server/schemas/event.v0.38.0.schema.json). Przypięcie liczy się po
@@ -323,6 +323,9 @@ products:
     # bez zmian (dbqm45/evdt-service-shipscope#168).
     # 0.2.96: wszystkie kopie schematów z 0.48.0 (`*.v0.48.0.schema.json`); wychodzące zdarzenia niosą 0.48.0, pola
     # bez zmian; `policy` w `gate.decided` ShipScope nie dotyczy (dbqm45/evdt-service-shipscope#170).
+    # 0.2.97: `server/scripts/delete-organization.js`, krok 2 usuwania organizacji (dbqm45/pdi
+    # docs/plan-usuwanie-organizacji.md, dbqm45/evdt-service-shipscope#171); bez migracji. Operator uruchamia go
+    # w kontenerze `shipscope-worker`, który dostaje `SUITE_ORGANIZATION` (dbqm45/di-deploy#153).
     pin: { file: server/schemas, kind: schema-filename }
 
   - id: di-release-control
