@@ -331,7 +331,7 @@ products:
   - id: di-release-control
     name: DI Release Control
     repo: dbqm45/evdt-shipscope-flags
-    version: 0.7.18
+    version: 0.7.19
     version_source: { file: package.json, kind: package-json }
     # Nie wymienia zdarzeń kontraktu; ma własny kontrakt dla serwisów (docs/sdk-api.md).
     # 0.7.9: menu aplikacji suity (W5): lista z `applications.schema.json` (0.38.0) od DI Identity, schemat przypięty
@@ -353,6 +353,9 @@ products:
     # (krok 3 planu); OIDC_ORGANIZATION jest organizacją domyślną, a nie jedyną wpuszczaną.
     # 0.7.18: przełącznik organizacji w górnym pasku dashboardu, organizacja w okruchach i przy roli (krok 4 planu);
     # API bez zmian.
+    # 0.7.19: `dist/db/delete-organization.js`, krok 3 usuwania organizacji (dbqm45/pdi
+    # docs/plan-usuwanie-organizacji.md, dbqm45/evdt-shipscope-flags#30); bez migracji. Operator uruchamia go
+    # w kontenerze `release-control-api` (dbqm45/di-deploy#154).
 
   - id: di-channels
     name: DI Channels
