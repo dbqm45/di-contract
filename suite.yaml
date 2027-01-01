@@ -216,7 +216,7 @@ products:
   - id: di-definition
     name: DI Definition
     repo: dbqm45/ci_for_sdlc
-    version: 0.5.7
+    version: 0.5.8
     version_source: { file: package.json, kind: package-json }
     contract: 0.48.0
     # Kilka zestawów przypięcia (każdy dla innej wersji); liczy się najnowszy.
@@ -291,6 +291,10 @@ products:
     # wersję potrzebną danej funkcji.
     # Najnowszy zestaw przypięcia to teraz 0.48.0 (te same pliki; przykład `gate.decided` od pdi niesie `policy`, które
     # `parseGateDecided` pomija; dbqm45/ci_for_sdlc#209, bez nowego wydania).
+    # 0.5.8: polecenie operatora `erase-org-cli.ts <alias> --dry-run | --confirm <alias>` (krok 5 planu usuwania
+    # organizacji w dbqm45/pdi) przez działającą usługę i trasę `POST /api/orgs/:id/erase`, która dostała `dryRun`;
+    # odmawia organizacji domyślnej; vite, parse5 i semver podniesione w lockfile (dbqm45/ci_for_sdlc#210). Bez
+    # migracji i bez zmian w kontrakcie.
 
   - id: di-release
     name: DI Release
