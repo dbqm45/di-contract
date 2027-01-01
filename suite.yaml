@@ -569,7 +569,7 @@ products:
   - id: di-quality-service
     name: DI Quality (service)
     repo: dbqm45/di-quality
-    version: 0.2.3
+    version: 0.2.4
     version_source: { file: package.json, kind: package-json }
     contract: 0.48.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -617,6 +617,9 @@ products:
     # zbędnych z „Ignore” i „List again”, zapis w `trust_ignores`, migracja `007`, i najwolniejsze przypadki jako koszt)
     # oraz strona przypadku testowego (krok 3 DV8, dbqm45/di-quality#17). Bez zmian w kontrakcie.
     # 0.2.3: przypięty kontrakt 0.48.0, bez zmian w stronach i bazie (dbqm45/di-quality#19).
+    # 0.2.4: `src/db/delete-organization-cli.ts`, krok 4 usuwania organizacji (dbqm45/pdi
+    # docs/plan-usuwanie-organizacji.md, dbqm45/di-quality#20); bez migracji. Operator uruchamia go w kontenerze
+    # `quality`, który dostaje `SUITE_ORGANIZATION` (dbqm45/di-deploy#155).
 
   - id: sprintdeck
     name: Sprintdeck
