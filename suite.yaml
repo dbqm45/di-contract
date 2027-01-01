@@ -131,13 +131,16 @@ products:
     # Od sha-90d992f reguły włączone (krok 4 DV2 części 2): bramka przechodzi po oknie weta z `authority: policy`
     # i `gate.decided` z `policy`, jeśli decydent jej nie zatrzyma; weto albo notatka AN10 zawiesza regułę dla bramki
     # i repozytorium do wznowienia decyzją `policy.gates`; okna rozlicza `pdi-receiver` co minutę (dbqm45/pdi#401).
+    # Od sha-bbe68aa bramka przepuszczona regułą idzie do tf z regułą i wersją polityki: wejście `policy` przy
+    # uruchomieniu następnej fazy (także lokalnie i przy ponowieniu; starszy szablon bez niego, z ostrzeżeniem)
+    # i `automation` w skrzynce sesji; tf 25.53.0 zapisuje je w `decisions.md` (krok 5 DV2 części 2, dbqm45/pdi#402).
 
   - id: di-agent-factory
     name: DI Agent Factory
     repo: dbqm45/tf
-    version: 25.52.2
+    version: 25.53.0
     version_source: { kind: tag }
-    contract: 0.47.0
+    contract: 0.48.0
     pin: { file: tools/pdi-contract.json, kind: json-version }
     # Od 24.41.0 mode-pdi czyta skrzynkę i kopię decyzji suity z API pdi (`PDI_URL`, token z `TF_PDI_TOKEN_CMD`, DA4).
     # Od 24.42.0 `tf login` (kod urządzenia, sesja offline suity): mode-pdi bierze token z tej sesji, gdy nie ma
@@ -204,6 +207,11 @@ products:
     # 25.52.2: `tf code --container` przypina w /etc/hosts tylko publiczny adres domeny; domenę z adresem lokalnym albo
     # prywatnym rozwiązuje zapora w kontenerze (runner CI dawał `api.github.com` 127.0.0.2; dbqm45/tf#591).
     # Przypięty kontrakt bez zmian.
+    # 25.53.0: przypięty kontrakt 0.48.0 (z 0.47.0): 31 kopii z tagu, pięć emiterów mode-pdi stempluje 0.48.0;
+    # `decision_record.py decision gate --policy` zapisuje bramkę przepuszczoną regułą polityki bramek
+    # (`authority: policy`, `policy_rule`, `policy_version`, `veto_until`; tylko `approved` na B1, B2 i design-review),
+    # z wejścia `policy` szablonu `sdlc-phase.yml` albo z `automation` w skrzynce (`inbox_sync.py`); krok 5 DV2
+    # części 2, dbqm45/tf#592.
 
   - id: di-definition
     name: DI Definition
