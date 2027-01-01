@@ -401,7 +401,7 @@ products:
   - id: di-identity
     name: DI Identity
     repo: dbqm45/di-identity
-    version: 0.1.65
+    version: 0.1.66
     version_source: { file: package.json, kind: package-json }
     contract: 0.48.0
     pin: { file: tools/contract-pin.json, kind: json-version }
@@ -487,6 +487,10 @@ products:
     # (dbqm45/di-identity#91). Bez migracji i bez `configure`.
     # 0.1.65: przypięty kontrakt 0.48.0; macierz uprawnień agentów zapisuje `contract_version` 0.48.0
     # (dbqm45/di-identity#93). Bez migracji i bez `configure`.
+    # 0.1.66: `org freeze`, `org delete` i `org unblock` w CLI, krok 1 usuwania organizacji (dbqm45/pdi
+    # docs/plan-usuwanie-organizacji.md, dbqm45/di-identity#94); migracja `009` (zablokowane aliasy, ślad), bez
+    # `configure`. `org create` odmawia zablokowanego aliasu; `identity-admin` dostaje `SUITE_ORGANIZATION`
+    # (dbqm45/di-deploy#152).
 
   - id: di-quality
     name: DI Quality
